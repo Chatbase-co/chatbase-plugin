@@ -6,7 +6,7 @@
     {
       "name": "chatbase",
       "source": "./plugins/chatbase",
-      "description": "Manage Chatbase agents, sources, conversations and help-desk tickets from your editor."
+      "description": "Manage Chatbase AI agents and the help desk, run customer support workflows (reports, policy changes, knowledge gaps, shift handoffs), and turn website conversations into qualified sales leads."
     }
   ]
 }

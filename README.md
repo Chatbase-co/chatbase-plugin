@@ -3,6 +3,24 @@
 Manage Chatbase agents, sources, conversations, and help-desk tickets from your editor, via the
 Model Context Protocol.
 
+## What it does
+
+One plugin with skills for each part of running a Chatbase agent:
+
+- **Build and manage agents:** create an agent from a website, teach it new facts, change its
+  instructions and settings, fix wrong answers, check its health, and work the help desk queue.
+- **Customer support:** weekly or monthly support reports, rolling a policy change out everywhere
+  the agent answers from, grouping customers who hit the same bug into one issue, finding the
+  questions the agent couldn't answer, writing procedures, end-of-shift handoffs, and updating the
+  agent for a product launch.
+- **Sales:** a ranked digest of new leads, handing a hot lead to a rep (CRM note, Slack message,
+  first email draft), setting the agent up to qualify visitors and book demos, finding buying
+  intent, fixing how the agent handles objections, call prep, follow-up drafts, and a pipeline
+  report.
+
+Every change is shown before it's made and applied only after you approve it. Emails are saved as
+drafts and never sent.
+
 ## Install
 
 ### Claude Code
