@@ -1,7 +1,7 @@
 {
   "name": "chatbase",
   "version": "0.1.13",
-  "description": "Manage Chatbase AI agents and the help desk, run customer support workflows (reports, policy changes, knowledge gaps, shift handoffs), and turn website conversations into qualified sales leads.",
+  "description": "Manage Chatbase agents, sources, conversations and help-desk tickets from your editor.",
   "author": { "name": "Chatbase", "url": "https://www.chatbase.co" },
   "homepage": "https://www.chatbase.co",
   "license": "MIT",

@@ -10,7 +10,7 @@ Never wait for a crawl or for training: start it, finish the setup, and let the 
 ## From a website
 
 1. Confirm the name and URL. A sitemap URL gives a cleaner crawl than the homepage.
-2. Ask in one message, skipping what you already know: what the business does, the tone, what the bot must never do, and where to send people who need a human (email or phone). If you can browse, read the homepage instead of asking what the business does.
+2. Ask in one message, skipping what you already know: what the business does, the tone, what the bot must never do, and where to send people who need a human (email, phone, or a demo or booking link). If you can browse, read the homepage instead of asking what the business does.
 3. `chatbase_create_agent` with `name` and `url`. This already adds the site as a source and starts the crawl — don't add it again. If `pendingSteps` contains `ADD_SOURCE`, add the site with `chatbase_create_source` (`type: "link"`, `linkType: "sitemap"` or `"crawl"`).
 4. The new agent has generic instructions. Draft real ones (role, scope, tone, handoff, never-do rules; about 15 lines), a greeting and three starter questions. Show them; on approval, `chatbase_update_agent` with `instructions`, `initialMessages` and `suggestedMessages`.
 5. `chatbase_list_sources` once (the create call returns no source id) and read the site row's `metadata.crawlStatus`. Still fetching: "Your site is being read, usually for a few minutes. Ask me 'is my bot ready?' later." Done: offer three test questions with `chatbase_chat`.

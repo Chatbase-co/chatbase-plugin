@@ -6,7 +6,17 @@
     {
       "name": "chatbase",
       "source": "./plugins/chatbase",
-      "description": "Manage Chatbase AI agents and the help desk, run customer support workflows (reports, policy changes, knowledge gaps, shift handoffs), and turn website conversations into qualified sales leads."
+      "description": "Manage Chatbase agents, sources, conversations and help-desk tickets from your editor."
+    },
+    {
+      "name": "chatbase-customer-support",
+      "source": "./plugins/chatbase-customer-support",
+      "description": "For support and CX teams: work the Chatbase help desk, fix wrong answers, roll out policy changes, turn bug reports into one issue, and send a weekly support report."
+    },
+    {
+      "name": "chatbase-sales",
+      "source": "./plugins/chatbase-sales",
+      "description": "For sales and RevOps teams: a daily lead digest, hot-lead handoffs to your CRM and reps, call prep and follow-ups from the chat, and a weekly pipeline report."
     }
   ]
 }

@@ -9,7 +9,7 @@ Read-only. Window: the last 30 days unless the user names one. About 10 calls.
 
 ## A specific question
 
-1. One `chatbase_search_conversations` call with up to five `searches`, each with `updatedAfter`: the main term, two synonyms, the term in the customers' other main language, and the main term with a matching filter (`feedback: "negative"` for complaints). Add `chatbase_search_tickets` with the main term when tickets matter.
+1. One `chatbase_search_conversations` call with up to five `searches`, each with `updatedAfter`: the main term, two synonyms, the term in the customers' other main language, and the main term with a matching filter (`feedback: "negative"` for complaints, `actionType: "collect-leads"` for visitors who left their details). Add `chatbase_search_tickets` with the main term when tickets matter.
 2. Page only the search that found the most, up to two more pages. Read the five most relevant conversations in full, together (`chatbase_export_conversations`, `include: "messages"`). Snippets alone don't say what happened.
 3. Answer with themes, "at least N conversations" per theme, and one or two example conversation ids each. Paraphrase; no customer names, emails or phone numbers.
 
