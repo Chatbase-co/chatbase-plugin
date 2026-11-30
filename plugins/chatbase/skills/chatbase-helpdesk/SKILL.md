@@ -26,7 +26,7 @@ Summarise in three lines: what the customer needs, what the bot already said or 
 
 ## Reply
 
-1. Draft in the customer's language from the ticket, the bot conversation and what the user tells you. No refund, discount or policy promise the user hasn't confirmed. Show the exact text.
+1. Draft in the customer's language from the ticket, the bot conversation and what the user tells you. No refund, discount, amount, date or policy promise the user hasn't confirmed: a timeline found in an internal note or a usual processing time is offered to the user as an option to add, not written into the draft. Show the exact text.
 2. On approval of that one reply: `chatbase_create_ticket_message` with `type: "reply"` and `authorId` = the user id from `chatbase_whoami` (call it once per conversation).
 3. `CONVERSATION_NOT_TAKEN_OVER` means the customer is still talking to the bot on that channel. Tell the user to take the conversation over in the dashboard, then send again. Don't retry in a loop.
 4. Tell the user the reply was recorded and, if the ticket was unassigned, that it is now assigned to them. Offer to set `statusCategory: "on_customer"` with `chatbase_update_ticket`.

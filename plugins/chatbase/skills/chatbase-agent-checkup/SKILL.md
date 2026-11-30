@@ -13,7 +13,7 @@ Window: the last 7 days unless the user names one ("today" = since midnight). Ca
 
 - `chatbase_get_agent`
 - `chatbase_list_sources`, first page
-- `chatbase_export_conversations` with `startDate`/`endDate` = the window and `limit: 1`. `pagination.total` is the exact conversation count. Make the same call for the previous window to get the trend.
+- `chatbase_export_conversations` with `startDate`/`endDate` = the window and `limit: 1`. `pagination.total` is the exact conversation count. Make the same call for the previous window to get the trend. If either comes back without a `total`, get the volume from `chatbase_get_agent_analytics` for each window instead (the sum of the buckets' `conversations`, counted by last activity) and say which you used: the verdict always has a volume.
 - `chatbase_search_conversations`, one call, five entries in `searches`, each with `updatedAfter` = the window start:
   - `feedback: "negative"`
   - `escalated: "true"`
