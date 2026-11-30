@@ -22,8 +22,7 @@ jobs:
               .codex-plugin/plugin.json \
               .mcp.json \
               assets/icon.png \
-              skills/chatbase/SKILL.md \
-              skills/chatbase/SKILL.md.sha256; do
+              skills/chatbase/SKILL.md; do
                 test -f "$dir/$f" || { echo "missing required file: $dir/$f"; exit 1; }
             done
           done
@@ -74,18 +73,17 @@ jobs:
       - name: Generated skills have not been hand-edited, and every core copy matches
         run: |
           # Every skill under plugins/*/skills/ is generated in the chatbase repo
-          # (docs/mcp/) and synced here with a checksum sidecar.
+          # (docs/mcp/) and synced here with its checksum in skill-checksums.txt.
+          # The checksums live at the repo root, outside the plugin folders,
+          # because the plugin directory rejects .sha256 files.
           status=0
+          sha256sum --check --quiet skill-checksums.txt || status=1
           for f in plugins/*/skills/*/SKILL.md; do
-            test -f "$f.sha256" || { echo "$f has no checksum sidecar"; status=1; continue; }
-            if [ "$(cat "$f.sha256")" != "$(sha256sum "$f" | cut -d' ' -f1)" ]; then
-              echo "$f does not match its checksum."
-              status=1
-            fi
+            grep -q "  $f\$" skill-checksums.txt || { echo "$f has no entry in skill-checksums.txt"; status=1; }
           done
-          core=$(cat plugins/chatbase/skills/chatbase/SKILL.md.sha256)
-          for f in plugins/*/skills/chatbase/SKILL.md.sha256; do
-            [ "$(cat "$f")" = "$core" ] || { echo "$f differs from plugins/chatbase's core skill"; status=1; }
+          core=$(sha256sum plugins/chatbase/skills/chatbase/SKILL.md | cut -d' ' -f1)
+          for f in plugins/*/skills/chatbase/SKILL.md; do
+            [ "$(sha256sum "$f" | cut -d' ' -f1)" = "$core" ] || { echo "$f differs from plugins/chatbase's core skill"; status=1; }
           done
           if [ "$status" != 0 ]; then
             echo "These files are generated from docs/mcp/ in the chatbase repo."
