@@ -1,4 +1,4 @@
-# Chatbase for Customer Support
+# Customer Support Skills by Chatbase
 
 Run your Chatbase AI support agent and your Chatbase help desk from Claude. Built for support leads and CX operations teams: ask in plain words and Claude does the work in your Chatbase account, showing every change before it makes it.
 
@@ -24,7 +24,7 @@ Replies to customers are sent one at a time, each after you approve it. Deletes 
 
 ## Install
 
-In Claude (claude.ai, desktop, Cowork): find **Chatbase for Customer Support** in the plugin directory and install it.
+In Claude (claude.ai, desktop, Cowork): find **Customer Support Skills by Chatbase** in the plugin directory and install it.
 
 In Claude Code:
 

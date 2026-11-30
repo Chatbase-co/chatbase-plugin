@@ -1,4 +1,4 @@
-# Chatbase for Sales
+# Sales Skills by Chatbase
 
 Turn the Chatbase agent on your website into pipeline, from Claude. Built for sales, SDR and RevOps teams: ask in plain words and Claude reads your leads and the conversations behind them, then works with the CRM, Slack, email and calendar tools you already connected to Claude. Every change and every message is shown to you before it happens.
 
@@ -23,7 +23,7 @@ Nothing is sent to a prospect, posted in Slack or written to your CRM without yo
 
 ## Install
 
-In Claude (claude.ai, desktop, Cowork): find **Chatbase for Sales** in the plugin directory and install it.
+In Claude (claude.ai, desktop, Cowork): find **Sales Skills by Chatbase** in the plugin directory and install it.
 
 In Claude Code:
 
