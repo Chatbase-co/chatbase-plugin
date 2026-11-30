@@ -1,6 +1,6 @@
 ---
 name: lead-follow-up
-description: Drafts a personal follow-up email to a lead from what they asked a Chatbase website agent, answering their actual questions and offering one next step, in the rep's voice; saves it as an email draft only after approval and never sends it. Use for "draft a follow-up to Dana", "write to the leads from yesterday", "follow up with everyone who asked about enterprise pricing", "email Marcus about the API question he asked the bot".
+description: Drafts a personal follow-up email to a lead from what they asked a Chatbase website agent, answering their actual questions and offering one next step, in the rep's voice; saves it as an email draft only after approval and never sends it. Use for "draft a follow-up to Jordan", "write to the leads from yesterday", "follow up with everyone who asked about enterprise pricing", "email this lead about the API question they asked the bot".
 ---
 
 # Lead follow-up

@@ -1,6 +1,6 @@
 ---
 name: call-prep
-description: Prepares a sales rep for a call with a prospect from everything that person and their company said to the Chatbase website agent — who they are, what they need, what they asked, objections, what the bot promised, and the questions to ask. Adds CRM history when a CRM connector is available. Use for "prep me for my call with Marcus", "I'm meeting Northgate Electric in an hour", "what do we know about this lead", "brief me on priya@acme.com before the demo".
+description: Prepares a sales rep for a call with a prospect from everything that person and their company said to the Chatbase website agent — who they are, what they need, what they asked, objections, what the bot promised, and the questions to ask. Adds CRM history when a CRM connector is available. Use for "prep me for my call with Jordan", "I'm meeting a prospect's team in an hour", "what do we know about this lead", "brief me on lead@example.com before the demo".
 ---
 
 # Call prep

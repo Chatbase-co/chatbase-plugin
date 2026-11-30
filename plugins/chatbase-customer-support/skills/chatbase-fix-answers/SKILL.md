@@ -16,7 +16,7 @@ Evidence first, then the smallest fix, then a check that it worked. Window: the 
 
 ## Round 2: read and diagnose
 
-Read up to 5 conversations in full, together (`chatbase_export_conversations`, `include: "messages"`). For each, note the customer's question, the bot's answer and the cause:
+Read up to 5 conversations in full, together (`chatbase_export_conversations` with `include: "messages"` and one `conversationId` per call). For each, note the customer's question, the bot's answer and the cause:
 
 | Cause | Fix |
 | --- | --- |
