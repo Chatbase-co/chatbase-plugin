@@ -7,6 +7,8 @@ description: Finds customers hitting the same bug or product problem across Chat
 
 Two parts: **find and file** an issue, and later **close the loop** when it's fixed. Window: the last 14 days unless the user names one.
 
+For a recurring report instead of a one-off search, and if `events/list` is available, subscribe to `chatbase.product_report.ready` for the agent: Chatbase then finds bugs and feature requests on a schedule, and `chatbase_get_product_report` returns them.
+
 ## Find and file
 
 ### Round 1 (together)

@@ -1,6 +1,6 @@
 {
   "name": "chatbase-customer-support",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Run your Chatbase AI support agent and help desk: work the ticket queue, find and fix wrong answers, roll out policy changes, turn bug reports into one issue, and send leadership a weekly support report.",
   "author": { "name": "Chatbase", "url": "https://www.chatbase.co" },
   "privacyPolicyUrl": "https://www.chatbase.co/legal/privacy"
