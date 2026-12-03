@@ -1,7 +1,6 @@
-# Chatbase MCP Plugin
+# Chatbase MCP Server and Plugin for Claude Code, Codex and Cursor
 
-Manage Chatbase agents, sources, conversations, and help-desk tickets from your editor, via the
-Model Context Protocol.
+The Chatbase MCP plugin lets you manage Chatbase agents, sources, conversations, and help-desk tickets from your editor, via the Model Context Protocol (MCP). It works in Claude Code, Codex and Cursor. The plugin connects to the Chatbase MCP server at `https://mcp.chatbase.co/api/mcp` and signs you in with OAuth, so there is no API key or token to configure.
 
 ## Plugins
 
@@ -55,3 +54,29 @@ the existing manual `chatbase` entry first, then install the plugin.
 Authentication is **OAuth** — you'll be prompted to sign in to your Chatbase account the first
 time a tool from this plugin is used. There is no API key or token to configure, and none is
 shipped in this repository.
+
+## Frequently asked questions
+
+### What is the Chatbase MCP plugin?
+
+It lets you manage Chatbase agents, sources, conversations, and help-desk tickets from your editor, via the Model Context Protocol. It adds the Chatbase MCP server (`https://mcp.chatbase.co/api/mcp`) and general skills for agents, sources, conversations and the help desk.
+
+### How do I install the Chatbase MCP plugin in Claude Code?
+
+Run `/plugin marketplace add Chatbase-co/chatbase-plugin`, then `/plugin install chatbase@chatbase`. To install a role plugin instead, replace `chatbase@chatbase` with `chatbase-customer-support@chatbase` or `chatbase-sales@chatbase`.
+
+### How do I install it in Codex or Cursor?
+
+In Codex, run `codex plugin marketplace add Chatbase-co/chatbase-plugin`, then `codex plugin add chatbase@chatbase`. In Cursor, install Chatbase from the Cursor Marketplace, or copy `plugins/chatbase` to `~/.cursor/plugins/local/chatbase` and reload Cursor.
+
+### How does authentication work?
+
+Authentication is OAuth. You are prompted to sign in to your Chatbase account the first time a tool from this plugin is used. There is no API key or token to configure.
+
+### Which plugin should I install?
+
+Use `chatbase` for anyone using Chatbase from an editor. Use `chatbase-customer-support` for support and CX teams, and `chatbase-sales` for sales, SDR and RevOps teams. Each includes the general skills its team needs, so install one.
+
+### Why does the plugin install look like it did nothing?
+
+If a server named `chatbase` is already configured at the same URL, installing the plugin will not add a second entry. Clients de-duplicate server definitions by name, so the existing manual entry wins. Remove the existing manual `chatbase` entry first, then install the plugin.
