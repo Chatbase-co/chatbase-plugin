@@ -154,7 +154,6 @@ Call `chatbase_whoami` first. Every tool is always listed; a call refused for pe
 
 Absence from this tool surface is not absence of the capability — point the user at the CLI. These are permanent CLI-only capabilities:
 - File-source upload — `chatbase sources create --file <path> -a <agentId>` / `chatbase sources update <sourceId> --file <path>`. A remote MCP server has no filesystem to read from.
-- `updateAgentStyles` — `chatbase agents styles <agentId> --data '<json>'`.
 - WhatsApp template send — `chatbase whatsapp send-template <name> --to <phone> -a <agentId>` — sends a real message with no delivery confirmation, so keep it at a human's terminal.
 - WhatsApp template list — `chatbase whatsapp templates -a <agentId>` is CLI-only alongside the send operation.
 

@@ -1,6 +1,6 @@
 ---
 name: chatbase-edit-agent
-description: Change how a Chatbase agent behaves or is configured — tone, language, rules, per-channel instructions, greeting and starter questions, temporary notices like holidays, model, security and cost limits, voice settings. Always shows the change before applying it. Use for "make it friendlier", "reply in Arabic", "we're closed Dec 24 to 26", "stop spam", "cap my credits", "switch the model".
+description: Change how a Chatbase agent behaves or is configured — tone, language, rules, per-channel instructions, greeting and starter questions, temporary notices like holidays, model, security and cost limits, voice settings, colors and avatar. Always shows the change before applying it. Use for "make it friendlier", "reply in Arabic", "we're closed Dec 24 to 26", "stop spam", "cap my credits", "switch the model".
 ---
 
 # Edit the agent
@@ -20,6 +20,7 @@ One read, one write, one re-read.
 | Add or remove one allowed domain or blocked country | `allowedDomains`, `blockedCountries` — send the full arrays with the existing entries kept |
 | Model, creativity | `model`, `temp` |
 | Bot used on someone else's site, spam, one user flooding, regions, spend | `allowedDomains`, `spamSettings`, `ipRateLimits`, `blockedCountries`, `creditLimit` |
+| Look of the chat (colors, avatar, brand) | `chatbase_update_agent_styles`, see Branding |
 | Voice | `voiceSettings` (merged into the current settings) and the `voice` values in `channelInstructions` |
 | Faster voice replies, or more languages and custom voices | `voiceSettings.mode`: `live` replies almost instantly but covers fewer languages (check the agent's `voiceSettings.transcriber.language` first); `classic` covers more languages and custom voices. `voiceSettings.liveVoice` picks the Live voice; `voiceSettings.liveInstructions` sets how it sounds (tone, pace, formality, emotion — not what it says) |
 
@@ -44,6 +45,10 @@ If you can schedule tasks, schedule the revert. Otherwise give the end date and 
 - Show `creditsUsed` (this month) next to any new `creditLimit`. The bot stops answering at the limit.
 - Blocking a country blocks everyone there.
 - Setting `visibility` to `private` takes the bot offline for the public: confirm twice.
+
+## Branding
+
+Find the site's logo or favicon URL and its brand color, then `chatbase_update_agent_styles` with `styles.chat.brandColor` (the color as is; message, launcher and surface colors are derived from it) and `styles.chat.profilePictureUrl`. Leave `headerColor` out. Re-read with `chatbase_get_agent`.
 
 ## Model switch
 
