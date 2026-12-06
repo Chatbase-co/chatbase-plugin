@@ -53,6 +53,19 @@ The reply may contain `tool-call` and `tool-result` parts from actions the agent
 
 Only the fields you send change, but list fields (`initialMessages`, `suggestedMessages`, `allowedDomains`, `blockedCountries`) and the whole `channelInstructions` record are replaced, not merged. Read the current value with `chatbase_get_agent`, change it, and send the full result. `channelInstructions` needs every channel key (`chat_widget`, `help_page`, `center_stage`, `side_panel`, `slack`, `whatsapp`, `messenger`, `instagram`, `salesforce`, `zendesk`, `zendesk_messaging`, `api`, `email`, `android_sdk`, `ios_sdk`, `phone`, `search`): keep stored overrides and send `{}` for a channel with none. An override is the instruction string, or `{"chat": "...", "voice": "..."}`; no other fields. An empty string is an empty override, not "use the main instructions". Show the user the before and after of any instruction or setting change, and re-read with `chatbase_get_agent` afterwards: the write only returns `success`.
 
+## Widgets: you write the code, and it goes live
+
+A Widget is the UI an Action shows in the chat. You write its code yourself.
+
+- Read `chatbase_get_widget_reference` before you create or change one: the `overview` topic first, then the topics the widget needs. Never guess a component, prop or icon name.
+- Check first with `dryRun: true`. A refused call lists every error and saves nothing; fix them all, then send it again.
+- Writes go live at once: `chatbase_update_widget` changes the widget in every Action that uses it, listed in `liveInActions`. The dashboard's draft is updated to match. If the user has unpublished dashboard changes to the widget, the write is refused with `WIDGET_HAS_DRAFT`.
+- A new widget shows to nobody until an Action uses it. Attach it with an action tool that sets an Action's widget, if this server has one; otherwise give the user the `dashboardUrl` and ask them to pick the widget in the Action's settings.
+- Function header, parameter and URL-query values come back as `[set]`, never in the clear. Send `[set]` back to keep the stored value, or a real value to replace it. A `[set]` with no stored value behind it is dropped and named in `warnings`. Ask the user for a secret only when they want to change it.
+- `expectedUpdatedAt` is the `updatedAt` you last read. On `WIDGET_CHANGED`, read the widget again and reapply your change to it; never resend the same payload.
+- `functions` on an update replaces the whole map: a function left out is removed.
+- Deleting a widget leaves the Actions that used it with their type but nothing to show; the response lists them in `detachedActions`. Tell the user each one needs another widget attached or its type changed.
+
 ## Pagination discipline
 
 - Read one page, report what's in it, and stop. Never loop pages to "get everything" unless the user asked for that.
@@ -84,6 +97,8 @@ Ask the user before calling any of:
 - `chatbase_delete_procedure` — its run history goes with it, and no tool restores either.
 - `chatbase_update_source` — a content change overwrites the source and retrains it at once, discarding the previous text and its embeddings. It does not "delete" anything by name, which is exactly why it is easy to under-estimate.
 - `chatbase_update_action` with `fields` and `chatbase_update_procedure` with `steps` — each replaces the whole list, so fields or steps left out are gone.
+- `chatbase_delete_widget` — no tool restores it, and the Actions that used it show nothing afterwards.
+- `chatbase_update_widget` on a widget an enabled Action uses — customers see the change at once.
 - `chatbase_update_conversation` with `status: 'ended'` — on conversation-billing accounts the conversation is billed and cannot be resumed.
 - `chatbase_create_ticket_message` with `type: 'reply'` — every reply reaches the customer and can't be taken back. Get approval for each reply; never send several under one approval. A `note` stays internal to the team.
 - `chatbase_update_ticket` to a closed status — closing can email the customer a satisfaction survey and run help-desk triggers.
@@ -97,6 +112,10 @@ Ask the user before calling any of:
 - `SOURCE_PENDING_DELETION` — the source is mid-purge and cannot be edited. It is not recoverable: create a new source instead of waiting for it to come back.
 - `SOURCE_IS_TRAINING` — a training run owns the source right now, so the edit would be overwritten by the run's own write. Wait and retry the edit; deleting is still allowed.
 - `CONVERSATION_NOT_TAKEN_OVER` — the ticket's customer is still talking to the agent on that channel. The user takes the conversation over in the Chatbase dashboard first; this server can't. Don't retry until they have.
+- `WIDGET_INVALID` — the message lists every error the dashboard's Widget editor would show. Fix all of them and send again; nothing was saved.
+- `WIDGET_CHANGED` — someone changed the widget since you read it. Read it again with `chatbase_get_widget` and reapply your change.
+- `WIDGET_NOT_EDITABLE` — the widget was made outside the editor and has no code to edit. Create a new widget instead.
+- `WIDGET_HAS_DRAFT` — the user has unpublished changes to this widget in the dashboard, so nothing was saved. Ask them to publish or discard those changes, then read the widget again. Never ask them to discard without saying their changes will be lost.
 - 5xx from `chatbase_update_ticket` — do not assume the update was rejected. Fields are validated together but written independently, so some may have applied. Re-read with `chatbase_get_ticket` and report actual state before retrying; never retry the whole payload blind.
 
 ## Ticket attachments
