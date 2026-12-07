@@ -53,6 +53,22 @@ The reply may contain `tool-call` and `tool-result` parts from actions the agent
 
 Only the fields you send change, but list fields (`initialMessages`, `suggestedMessages`, `allowedDomains`, `blockedCountries`) and the whole `channelInstructions` record are replaced, not merged. Read the current value with `chatbase_get_agent`, change it, and send the full result. `channelInstructions` needs every channel key (`chat_widget`, `help_page`, `center_stage`, `side_panel`, `slack`, `whatsapp`, `messenger`, `instagram`, `salesforce`, `zendesk`, `zendesk_messaging`, `api`, `email`, `android_sdk`, `ios_sdk`, `phone`, `search`): keep stored overrides and send `{}` for a channel with none. An override is the instruction string, or `{"chat": "...", "voice": "..."}`; no other fields. An empty string is an empty override, not "use the main instructions". Show the user the before and after of any instruction or setting change, and re-read with `chatbase_get_agent` afterwards: the write only returns `success`.
 
+## Creating and configuring an action
+
+The order is create, configure, test, enable. Nothing is ever enabled for you.
+
+- `chatbase_create_action` adds the action as a draft or disabled. Pass `whenToUse` now; most types are not complete without it.
+- Call `chatbase_get_action_config` before the first `chatbase_patch_action_config`. It returns the inputs you may write as `json_schema`, and the action's current configuration. A null `json_schema` means the type has nothing to configure here.
+- Every header, query-parameter and response-field value reads as `[set]`. A list input replaces the whole list, so copy `[set]` for each value you keep. A stored credential left out of the list is refused.
+- Never put an API key, token or password in a patch, and never ask for one in chat. Give the user `configUrl` and have them enter it in the dashboard.
+- For a custom action, set `url` in the first patch, and declare each `{{placeholder}}` in `inputs` in the same patch that uses it.
+- A custom action that calls a server is complete only after `chatbase_test_action_endpoint` has stored its response fields. It runs GET endpoints only and returns field names, never values. For any other method, the user runs the test in the dashboard. Testing again replaces the stored response fields with every field the endpoint returns, as the dashboard test does, so tell the user first.
+- `widgetId` on `chatbase_create_action` or `chatbase_patch_action_config` attaches a Widget to a custom action. It can change the action: a server action becomes server-with-widget, and attaching a different Widget to a widget-only action resets its inputs to the new Widget's. To collect only some variables, patch `sync_widget_inputs: false` with the `inputs` you want. It can be sent together with `config`. On an enabled action customers see the Widget at once, so tell the user before you attach one.
+- A custom button's `url` and `buttonText`, a phone transfer's `phoneNumber`, `transferMessage` and `failureMessage`, and the web-search and suggested-message settings are patched the same way. They are listed in `json_schema`.
+- Enable with `chatbase_update_action` and `status: 'enabled'`. Name, `whenToUse`, channels and the fields a collect-leads or collect-data action collects are also on `chatbase_update_action`.
+- A patch to an enabled action reaches customers at once, so tell the user before you send it. Changing the request of an enabled custom action clears its response fields and turns it back into a draft until it is tested again.
+- These writes go to the live agent. When a result carries `draftNote`, the agent has unpublished dashboard changes that would undo your write if published: tell the user.
+
 ## Widgets: you write the code, and it goes live
 
 A Widget is the UI an Action shows in the chat. You write its code yourself.
@@ -97,6 +113,8 @@ Ask the user before calling any of:
 - `chatbase_delete_procedure` — its run history goes with it, and no tool restores either.
 - `chatbase_update_source` — a content change overwrites the source and retrains it at once, discarding the previous text and its embeddings. It does not "delete" anything by name, which is exactly why it is easy to under-estimate.
 - `chatbase_update_action` with `fields` and `chatbase_update_procedure` with `steps` — each replaces the whole list, so fields or steps left out are gone.
+- `chatbase_patch_action_config` — it overwrites the action's configuration, and a list you send replaces the stored one.
+- `chatbase_test_action_endpoint` — it calls the user's own API with their stored credentials. Say which URL before you call it.
 - `chatbase_delete_widget` — no tool restores it, and the Actions that used it show nothing afterwards.
 - `chatbase_update_widget` on a widget an enabled Action uses — customers see the change at once.
 - `chatbase_update_conversation` with `status: 'ended'` — on conversation-billing accounts the conversation is billed and cannot be resumed.
