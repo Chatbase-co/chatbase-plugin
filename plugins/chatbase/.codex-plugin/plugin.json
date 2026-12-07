@@ -1,7 +1,65 @@
 {
   "name": "chatbase",
-  "version": "1.0.5",
-  "description": "Manage Chatbase agents, sources, conversations and help-desk tickets from your editor.",
+  "version": "1.0.6",
+  "description": "AI agents for customer support and sales: build, train and run Chatbase agents, capture leads, and work the help desk.",
   "author": { "name": "Chatbase", "url": "https://www.chatbase.co" },
-  "privacyPolicyUrl": "https://www.chatbase.co/legal/privacy"
+  "homepage": "https://www.chatbase.co",
+  "repository": "https://github.com/Chatbase-co/chatbase-plugin",
+  "license": "MIT",
+  "privacyPolicyUrl": "https://www.chatbase.co/legal/privacy",
+  "keywords": [
+    "customer support",
+    "customer experience",
+    "customer service",
+    "helpdesk",
+    "help desk",
+    "support tickets",
+    "ticketing",
+    "ai agent",
+    "ai chatbot",
+    "website chatbot",
+    "live chat",
+    "chat widget",
+    "sales",
+    "ai sales agent",
+    "lead generation",
+    "lead capture",
+    "qualify leads",
+    "book demos",
+    "knowledge base",
+    "faq",
+    "whatsapp",
+    "conversation analytics"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Chatbase",
+    "shortDescription": "AI agents for support & sales",
+    "longDescription": "Chatbase builds AI agents that run your customer experience end to end: answering support questions, capturing and qualifying leads, and helping visitors buy, 24/7 on your website, WhatsApp, Messenger, Instagram and Slack. Agents learn from your help center, docs, website, product pages and policies, take action for customers, and hand off to your team in a built-in helpdesk when a human is needed.\n\nFrom ChatGPT, you can run your customer experience in plain language:\n- Build a new AI agent, or clone one, for support, sales or both, and train it on your docs, website, product info and FAQs\n- Update what the agent knows the moment a policy, price or product changes\n- See the leads your agent captured and what prospects are asking before they buy\n- Find the questions customers ask most, and the ones the agent couldn't answer\n- Work your support inbox: search tickets, reply to customers, assign, and change status\n- Set up actions and procedures so the agent follows your playbooks, from handling a refund to booking a demo\n- Review conversations and analytics across support and sales\n- Change your agent's instructions, tone, branding and where it's deployed\n\nChatbase works inside your own Chatbase workspace. Changes follow your workspace permissions, and changes to the agent's knowledge take effect immediately. Requires a Chatbase account.",
+    "developerName": "Chatbase, Inc.",
+    "category": "Business & Operations",
+    "capabilities": [
+      "Build and train AI agents for customer support and sales on your docs, website, product info and FAQs",
+      "Update your AI agent's knowledge when policies, prices or products change",
+      "Review leads and contact details your AI agent captured from website visitors",
+      "Find the top customer and prospect questions, and the ones your AI agent could not answer",
+      "Search, reply to, assign and resolve helpdesk support tickets",
+      "Search and export customer conversations across support and sales",
+      "Set up actions and procedures so your AI agent follows your support and sales playbooks",
+      "Review customer experience analytics: conversation volume, trends and topics",
+      "Change your AI agent's instructions, tone and branding",
+      "See where your AI agent is deployed: website chat widget, WhatsApp, Messenger, Instagram, Slack"
+    ],
+    "defaultPrompt": [
+      "Add our new refund policy to the agent",
+      "Which leads did the agent capture this week, and what were they asking about?",
+      "Show every support ticket still waiting on a reply"
+    ],
+    "websiteURL": "https://www.chatbase.co",
+    "supportURL": "https://www.chatbase.co/docs/developer-guides/mcp",
+    "privacyPolicyURL": "https://www.chatbase.co/legal/privacy",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png"
+  }
 }
