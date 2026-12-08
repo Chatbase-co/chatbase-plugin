@@ -1,6 +1,6 @@
 {
   "name": "chatbase-sales",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "description": "Turn your Chatbase website agent into a pipeline: a daily digest of new leads with what they asked, hot leads handed to your CRM and reps, call prep and follow-ups from the chat, buying signals, objections the bot handles badly, and a weekly pipeline report.",
   "author": { "name": "Chatbase", "url": "https://www.chatbase.co" },
   "privacyPolicyUrl": "https://www.chatbase.co/legal/privacy"

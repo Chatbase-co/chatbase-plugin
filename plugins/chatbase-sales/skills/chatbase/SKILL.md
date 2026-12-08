@@ -82,6 +82,19 @@ A Widget is the UI an Action shows in the chat. You write its code yourself.
 - `functions` on an update replaces the whole map: a function left out is removed.
 - Deleting a widget leaves the Actions that used it with their type but nothing to show; the response lists them in `detachedActions`. Tell the user each one needs another widget attached or its type changed.
 
+## Deployments and integrations: read here, change in the dashboard
+
+A deployment is one agent's setup on one channel: the Chat Bubble, the Help Page, Email, WhatsApp, Slack, the API and the rest.
+
+- `chatbase_list_deployments` gives every channel the workspace has and its status. `chatbase_get_deployment` adds one channel's connections, such as its WhatsApp numbers or Slack workspaces.
+- Only `enabled` means end users get replies on that channel. `disabled` is set up but not answering, and `not_set_up` is nothing configured. Never call a channel live because it is connected.
+- WhatsApp, Messenger, Instagram, Phone and SMS are `enabled` only when at least one of their numbers or pages answers. `connectionCount` is how many are linked, answering or not. A WhatsApp number with `isVerified: false` does not answer until the user reconnects it.
+- Shopify is `enabled` when the store is connected and the Chat Bubble is public. That does not show the Chat Bubble is on the storefront: the store owner also has to switch on the Chatbase app embed in their theme, and no tool can see that. Ask them to check their store before you call it live.
+- WordPress and Zapier are never in `chatbase_list_deployments`: they are set up from the WordPress plugin and the Zapier app, outside Chatbase. Any other channel missing from it is not available in this workspace. Don't offer it. A channel with `isAvailableOnPlan: false` is not in the workspace's plan: the user has to change plan before setting it up.
+- No tool sets up a channel, switches it on or off, or connects an integration, and none returns embed code, credentials or channel settings. Give the user the deployment's `dashboardUrl` and say what to do on that page.
+- `chatbase_list_integrations` covers the third-party tools linked to one agent (Stripe, Zendesk, Calendly) and the ones linked to the whole workspace. `isAvailableOnPlan: false` means the user has to change plan before connecting it. A `needs_reconnect` status means the connection has stopped working and the user has to reconnect it in the dashboard; only Zendesk and Linear report it.
+- `chatbase_list_integrations`, and the connections of every channel except Email, need the `integrations:read` scope. A connection approved without it has to be reconnected.
+
 ## Pagination discipline
 
 - Read one page, report what's in it, and stop. Never loop pages to "get everything" unless the user asked for that.
