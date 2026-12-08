@@ -1,6 +1,6 @@
 # Chatbase Missions
 
-Create Chatbase Missions and follow their runs from Claude, Codex or ChatGPT. A Mission gives your Chatbase AI agent a goal to reach with a contact or a company, and a run is the Mission working on one of them. Ask in plain words and the assistant reads your Missions and runs, or drafts a new Mission for you.
+Create Chatbase Missions and follow their runs from ChatGPT. A Mission gives your Chatbase AI agent a goal to reach with a contact or a company, and a run is the Mission working on one of them. Ask in plain words and the assistant reads your Missions and runs, or drafts a new Mission for you.
 
 ## What you can ask
 

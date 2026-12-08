@@ -13,18 +13,20 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Every plugin in the marketplace has its layout files
+      - name: Every plugin has its layout files
         run: |
           test -f .claude-plugin/marketplace.json || { echo "missing required file: .claude-plugin/marketplace.json"; exit 1; }
-          for dir in $(node -e "for (const p of JSON.parse(require('fs').readFileSync('.claude-plugin/marketplace.json','utf8')).plugins) console.log(p.source)"); do
+          for dir in plugins/*/; do
             for f in \
               .claude-plugin/plugin.json \
               .codex-plugin/plugin.json \
               .mcp.json \
-              assets/icon.png \
-              skills/chatbase/SKILL.md; do
-                test -f "$dir/$f" || { echo "missing required file: $dir/$f"; exit 1; }
+              assets/icon.png; do
+                test -f "$dir$f" || { echo "missing required file: $dir$f"; exit 1; }
             done
+          done
+          for dir in $(node -e "for (const p of JSON.parse(require('fs').readFileSync('.claude-plugin/marketplace.json','utf8')).plugins) console.log(p.source)"); do
+            test -f "$dir/skills/chatbase/SKILL.md" || { echo "missing required file: $dir/skills/chatbase/SKILL.md"; exit 1; }
           done
 
       - name: Every JSON parses
@@ -40,6 +42,10 @@ jobs:
           const fs = require('fs');
           const market = JSON.parse(fs.readFileSync('.claude-plugin/marketplace.json','utf8'));
           for (const p of market.plugins) {
+            if (p.source !== './plugins/' + p.name) { console.error(p.name + ': marketplace source is ' + p.source); process.exit(1); }
+          }
+          for (const name of fs.readdirSync('plugins')) {
+            const p = { name, source: 'plugins/' + name };
             const cc = JSON.parse(fs.readFileSync(p.source + '/.claude-plugin/plugin.json','utf8'));
             const cx = JSON.parse(fs.readFileSync(p.source + '/.codex-plugin/plugin.json','utf8'));
             for (const [label, m] of [['claude', cc], ['codex', cx]]) {
@@ -57,12 +63,15 @@ jobs:
         run: |
           node -e "
           const fs = require('fs');
-          const market = JSON.parse(fs.readFileSync('.claude-plugin/marketplace.json','utf8'));
-          for (const p of market.plugins) {
+          const missions = { key: 'chatbase-missions', url: 'https://mcp.chatbase.co/api/mcp/missions' };
+          const main = { key: 'chatbase', url: 'https://mcp.chatbase.co/api/mcp' };
+          for (const name of fs.readdirSync('plugins')) {
+            const p = { name, source: 'plugins/' + name };
+            const expected = name === missions.key ? missions : main;
             const cfg = JSON.parse(fs.readFileSync(p.source + '/.mcp.json','utf8'));
-            const s = cfg.mcpServers && cfg.mcpServers.chatbase;
-            if (!s) { console.error(p.name + ': no chatbase server entry'); process.exit(1); }
-            if (s.url !== 'https://mcp.chatbase.co/api/mcp') { console.error(p.name + ': wrong url: ' + s.url); process.exit(1); }
+            const s = cfg.mcpServers && cfg.mcpServers[expected.key];
+            if (!s) { console.error(p.name + ': no ' + expected.key + ' server entry'); process.exit(1); }
+            if (s.url !== expected.url) { console.error(p.name + ': wrong url: ' + s.url); process.exit(1); }
             const blob = JSON.stringify(cfg).toLowerCase();
             for (const bad of ['authorization','token','bearer','api_key','apikey','secret']) {
               if (blob.includes(bad)) { console.error(p.name + ': config appears to carry a credential: ' + bad); process.exit(1); }
