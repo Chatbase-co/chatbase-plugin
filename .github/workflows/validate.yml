@@ -72,14 +72,16 @@ jobs:
 
       - name: Generated skills have not been hand-edited, and every core copy matches
         run: |
-          # Every skill under plugins/*/skills/ is generated in the chatbase repo
+          # Every skill of a marketplace plugin is generated in the chatbase repo
           # (docs/mcp/) and synced here with its checksum in skill-checksums.txt.
           # The checksums live at the repo root, outside the plugin folders,
           # because the plugin directory rejects .sha256 files.
           status=0
           sha256sum --check --quiet skill-checksums.txt || status=1
-          for f in plugins/*/skills/*/SKILL.md; do
-            grep -q "  $f\$" skill-checksums.txt || { echo "$f has no entry in skill-checksums.txt"; status=1; }
+          for dir in $(node -e "for (const p of JSON.parse(require('fs').readFileSync('.claude-plugin/marketplace.json','utf8')).plugins) console.log(p.source.replace(/^\.\//, ''))"); do
+            for f in "$dir"/skills/*/SKILL.md; do
+              grep -q "  $f\$" skill-checksums.txt || { echo "$f has no entry in skill-checksums.txt"; status=1; }
+            done
           done
           core=$(sha256sum plugins/chatbase/skills/chatbase/SKILL.md | cut -d' ' -f1)
           for f in plugins/*/skills/chatbase/SKILL.md; do
