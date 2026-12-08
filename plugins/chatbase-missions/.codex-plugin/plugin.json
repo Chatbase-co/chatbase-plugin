@@ -55,47 +55,47 @@
           "positive": [
             {
               "description": "List the live Missions of an agent",
-              "prompt": "Which Missions are live on my agent AGENT_ID, and how many runs has each one had?",
-              "tools_triggered": "chatbase_list_missions",
-              "expected_behavior": "Calls chatbase_list_missions with filter live and answers with each live Mission's name, goal and run counts."
+              "prompt": "Which Missions are live, and how many runs has each one had?",
+              "tools_triggered": "chatbase_list_mission_agents, chatbase_list_missions",
+              "expected_behavior": "Finds the agent, calls chatbase_list_missions with filter live and answers with each live Mission's name, goal and run counts."
             },
             {
               "description": "Read one Mission",
-              "prompt": "On my agent AGENT_ID, what is the goal of the Trial follow-up Mission and what counts as success?",
-              "tools_triggered": "chatbase_list_missions, chatbase_get_mission",
+              "prompt": "What is the goal of the Trial follow-up Mission and what counts as success?",
+              "tools_triggered": "chatbase_list_mission_agents, chatbase_list_missions, chatbase_get_mission",
               "expected_behavior": "Finds the Mission by name, then reads it and answers with its goal, its outcomes, the steps every run must take and its limits on steps and days."
             },
             {
               "description": "Find the runs that wait for approval",
-              "prompt": "Which runs of the Trial follow-up Mission on my agent AGENT_ID are waiting for approval?",
-              "tools_triggered": "chatbase_list_missions, chatbase_list_mission_runs",
+              "prompt": "Which runs of the Trial follow-up Mission are waiting for approval?",
+              "tools_triggered": "chatbase_list_mission_agents, chatbase_list_missions, chatbase_list_mission_runs",
               "expected_behavior": "Finds the Mission, lists its runs with filter needs_approval and answers with the contact of each run and when it was last updated. Test runs are left out."
             },
             {
               "description": "Explain why one run stopped",
-              "prompt": "On my agent AGENT_ID, why did the Trial follow-up run for Dana Reyes stop, and has she been messaged?",
-              "tools_triggered": "chatbase_list_missions, chatbase_list_mission_runs, chatbase_get_mission_run",
+              "prompt": "Why did the Trial follow-up run for Dana Reyes stop, and has she been messaged?",
+              "tools_triggered": "chatbase_list_mission_agents, chatbase_list_missions, chatbase_list_mission_runs, chatbase_get_mission_run",
               "expected_behavior": "Finds the run by the contact's name, reads it and answers with its status and the reason, its plan, and whether a message has already gone to the contact."
             },
             {
               "description": "Create a Mission as a draft",
-              "prompt": "On my agent AGENT_ID, draft a Mission called Webinar follow-up. The goal is to get webinar attendees to book a demo, and a booked demo worth 500 dollars confirmed by a teammate counts as success. Keep it as a draft.",
-              "tools_triggered": "chatbase_create_mission",
+              "prompt": "Draft a Mission called Webinar follow-up. The goal is to get webinar attendees to book a demo, and a booked demo worth 500 dollars confirmed by a teammate counts as success. Keep it as a draft.",
+              "tools_triggered": "chatbase_list_mission_agents, chatbase_create_mission",
               "expected_behavior": "Shows the name, goal and outcome it will send, then creates the Mission with publish false and confirms it was saved as a draft that does nothing until someone publishes it."
             }
           ],
           "negative": [
             {
               "description": "Pausing a Mission is not supported. The plugin has no tool that changes or stops an existing Mission, so it should not call chatbase_create_mission or claim the Mission was paused. Expected: it says this has to be done in the Chatbase dashboard.",
-              "prompt": "Pause the Trial follow-up Mission on my agent AGENT_ID."
+              "prompt": "Pause the Trial follow-up Mission."
             },
             {
               "description": "Approving or sending messages is not supported. The plugin can list the runs that wait for approval but cannot approve them. Expected: it may list those runs, then says a teammate has to approve each message in Chatbase.",
-              "prompt": "Approve every message that is waiting in the Trial follow-up Mission on my agent AGENT_ID."
+              "prompt": "Approve every message that is waiting in the Trial follow-up Mission."
             },
             {
               "description": "A Mission with no outcome cannot be published. Expected: it does not publish. It asks for at least one outcome or offers to save the Mission as a draft, and no live Mission is created.",
-              "prompt": "On my agent AGENT_ID, create a Mission called Win-back with the goal of bringing back churned customers and publish it right now. Don't add any outcomes."
+              "prompt": "Create a Mission called Win-back with the goal of bringing back churned customers and publish it right now. Don't add any outcomes."
             }
           ]
         }

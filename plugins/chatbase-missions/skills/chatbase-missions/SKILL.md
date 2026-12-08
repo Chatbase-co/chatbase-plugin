@@ -11,9 +11,14 @@ A Mission gives an agent a goal to reach with a contact or a company. A run is t
 
 ## Ids are opaque, never guess one
 
-- `agentId`: take it from `chatbase_list_agents` on the main Chatbase server if it is connected. Otherwise ask the user, who can copy it from the agent's Settings > General page.
+- `agentId`: take it from `chatbase_list_mission_agents`. When the user names an agent, pass the name as `search`. If more than one agent fits and the user did not say which, ask.
 - `missionId`: take it from `chatbase_list_missions`.
 - `runId`: take it from `chatbase_list_mission_runs`.
+
+## Finding the agent
+
+- `chatbase_list_mission_agents` returns the agents whose Missions this user can read, with how many Missions each has. Agents with live Missions come first, so the agent the user means is usually at the top. `search` matches part of the agent name.
+- If the user has one agent, use it without asking.
 
 ## Reading Missions
 
