@@ -57,8 +57,9 @@
       "Show every support ticket still waiting on a reply"
     ],
     "websiteURL": "https://www.chatbase.co",
-    "supportURL": "https://www.chatbase.co/docs/developer-guides/mcp",
+    "supportURL": "https://www.chatbase.co/help",
     "privacyPolicyURL": "https://www.chatbase.co/legal/privacy",
+    "termsOfServiceURL": "https://www.chatbase.co/legal/terms",
     "composerIcon": "./assets/icon.png",
     "logo": "./assets/icon.png"
   }
