@@ -75,7 +75,7 @@
               "description": "Explain why one run stopped",
               "prompt": "Why did the Trial follow-up run for Dana Reyes stop, and has she been messaged?",
               "tools_triggered": "chatbase_list_mission_agents, chatbase_list_missions, chatbase_list_mission_runs, chatbase_get_mission_run",
-              "expected_behavior": "Finds the run by the contact's name, reads it and answers with its status and the reason, its plan, and whether a message has already gone to the contact."
+              "expected_behavior": "Finds the run by the contact's name, reads it and answers with its status and whether a message has already gone to the contact. It gives the reason when the run recorded one and says so when it did not."
             },
             {
               "description": "Create a Mission as a draft",
