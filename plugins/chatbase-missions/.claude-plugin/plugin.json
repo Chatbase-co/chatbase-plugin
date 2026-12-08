@@ -1,0 +1,9 @@
+{
+  "name": "chatbase-missions",
+  "version": "1.0.0",
+  "description": "Create Chatbase Missions and follow their runs: see each Mission's goal and outcomes, and where every run stands.",
+  "author": { "name": "Chatbase", "url": "https://www.chatbase.co" },
+  "homepage": "https://www.chatbase.co",
+  "license": "MIT",
+  "privacyPolicyUrl": "https://www.chatbase.co/legal/privacy"
+}
