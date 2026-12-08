@@ -2,7 +2,26 @@
   "mcpServers": {
     "chatbase-missions": {
       "type": "http",
-      "url": "https://mcp.chatbase.co/api/mcp/missions"
+      "url": "https://mcp.chatbase.co/api/mcp/missions",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://www.chatbase.co/oauth/authorize/missions",
+            "tokenUrl": "https://www.chatbase.co/api/oauth/token",
+            "registrationUrl": "https://www.chatbase.co/api/oauth/register",
+            "client": {
+              "mode": "dcr"
+            },
+            "resource": "https://mcp.chatbase.co/api/mcp/missions",
+            "baseScopes": [
+              "missions:read",
+              "missions:write",
+              "contacts:read"
+            ]
+          }
+        }
+      }
     }
   }
 }

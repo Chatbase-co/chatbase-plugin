@@ -72,7 +72,8 @@ jobs:
             const s = cfg.mcpServers && cfg.mcpServers[expected.key];
             if (!s) { console.error(p.name + ': no ' + expected.key + ' server entry'); process.exit(1); }
             if (s.url !== expected.url) { console.error(p.name + ': wrong url: ' + s.url); process.exit(1); }
-            const blob = JSON.stringify(cfg).toLowerCase();
+            const publicOAuthUrls = ['authorizationUrl', 'tokenUrl'];
+            const blob = JSON.stringify(cfg, (k, v) => publicOAuthUrls.includes(k) ? undefined : v).toLowerCase();
             for (const bad of ['authorization','token','bearer','api_key','apikey','secret']) {
               if (blob.includes(bad)) { console.error(p.name + ': config appears to carry a credential: ' + bad); process.exit(1); }
             }
