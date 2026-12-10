@@ -1,7 +1,7 @@
 {
   "name": "chatbase-customer-support",
   "displayName": "Customer Support Skills by Chatbase",
-  "version": "1.0.8",
+  "version": "1.0.9",
   "description": "Run your Chatbase AI support agent and help desk from Claude: work the ticket queue, find and fix wrong answers, roll out policy changes, turn bug reports into one issue, and send leadership a weekly support report.",
   "author": { "name": "Chatbase", "url": "https://www.chatbase.co" },
   "homepage": "https://www.chatbase.co",

@@ -1,6 +1,6 @@
 {
   "name": "chatbase",
-  "version": "1.0.8",
+  "version": "1.0.9",
   "description": "AI agents for customer support and sales: build, train and run Chatbase agents, capture leads, and work the help desk.",
   "author": { "name": "Chatbase", "url": "https://www.chatbase.co" },
   "homepage": "https://www.chatbase.co",

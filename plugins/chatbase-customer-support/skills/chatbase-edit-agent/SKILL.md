@@ -19,7 +19,7 @@ One read, one write, one re-read.
 | Greeting, starter questions | `initialMessages`, `suggestedMessages` — send the full arrays |
 | Add or remove one allowed domain or blocked country | `allowedDomains`, `blockedCountries` — send the full arrays with the existing entries kept |
 | Model, creativity | `model`, `temp` |
-| Bot used on someone else's site, spam, one user flooding, regions, spend | `allowedDomains`, `spamSettings`, `ipRateLimits`, `blockedCountries`, `creditLimit` |
+| Bot used on someone else's site, spam, one user flooding, regions, spend | `allowedDomains`, `isDirectIframeAccessBlocked`, `spamSettings`, `ipRateLimits`, `blockedCountries`, `creditLimit` |
 | Look of the chat (colors, avatar, brand) | `chatbase_update_agent_styles`, see Branding |
 | Voice | `voiceSettings` (merged into the current settings) and the `voice` values in `channelInstructions` |
 | Faster voice replies, or more languages and custom voices | `voiceSettings.mode`: `live` replies almost instantly but covers fewer languages (check the agent's `voiceSettings.transcriber.language` first); `classic` covers more languages and custom voices. `voiceSettings.liveVoice` picks the Live voice; `voiceSettings.liveInstructions` sets how it sounds (tone, pace, formality, emotion — not what it says) |
