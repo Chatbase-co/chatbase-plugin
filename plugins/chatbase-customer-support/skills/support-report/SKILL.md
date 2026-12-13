@@ -1,9 +1,11 @@
 ---
 name: support-report
-description: Writes a weekly or monthly customer support report for leadership from a Chatbase agent and help desk — volume, how much the AI resolved, escalations, ticket backlog, what customers asked about, what got worse and what to do next, each number compared with the period before. Use for "write this week's support report", "monthly CX report for the leadership meeting", "how did support do in October", "send the support numbers to Slack every Monday". Not for a quick health check (use chatbase-agent-checkup).
+description: Writes a weekly or monthly customer support report for leadership from a Chatbase AI agent and Chatbase Helpdesk. Covers conversation volume, how much the AI resolved, escalations, thumbs down, ticket backlog, what customers asked about and what needs attention. Volume, AI resolution, escalations and thumbs down are compared with the previous period. Use when the user says "write this week's support report", "monthly CX report for the leadership meeting", "how did support do in October", "how is our AI support performing", "send the support numbers to Slack every Monday". Not for a quick health check (use chatbase-agent-checkup).
 ---
 
-# Support report
+# Weekly and monthly customer support report
+
+Builds a two-minute support report for leadership from a Chatbase AI agent's analytics, Chatbase Helpdesk tickets and conversations: volume, share resolved by the AI (conversations not escalated to the team), escalations, thumbs down, backlog, what customers asked about and what needs attention. The analytics numbers are compared with the previous period, and every number comes from a tool result, never an estimate. Read-only, and it can be shared to Slack, a doc or a slide deck after approval. Runs on the Chatbase MCP server.
 
 Read-only. Every number comes from a tool result in this run; never estimate one. Window: the last 7 full days, or the calendar month the user names. The comparison window is the same length just before it. Ask the user's time zone once if you don't know it.
 

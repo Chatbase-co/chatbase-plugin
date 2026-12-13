@@ -1,9 +1,11 @@
 ---
 name: call-prep
-description: Prepares a sales rep for a call with a prospect from everything that person and their company said to the Chatbase website agent — who they are, what they need, what they asked, objections, what the bot promised, and the questions to ask. Adds CRM history when a CRM connector is available. Use for "prep me for my call with Jordan", "I'm meeting a prospect's team in an hour", "what do we know about this lead", "brief me on lead@example.com before the demo".
+description: Briefs a sales rep before a call using what a prospect and their company said to the Chatbase website AI agent (up to six conversations read in full). Covers who they are, what they need, what they asked, objections, what the AI agent promised and the questions to ask, and adds CRM history through the rep's own CRM connector when one is available. Use when the user says "prep me for my call with Jordan", "I'm meeting a prospect's team in an hour", "what do we know about this lead", "brief me on lead@example.com before the demo".
 ---
 
-# Call prep
+# Sales call prep from website conversations
+
+Gives a sales rep a one-screen brief for a call, built from what a prospect and their company said to the Chatbase website AI agent (up to six conversations read in full): what they want, their situation, what they asked, their concerns, what the AI agent told them, questions to ask and a next step. Gaps are marked "not stated", never guessed. Read-only. Runs on the Chatbase MCP server.
 
 Read-only. Get the prospect's name, email or company from the user.
 

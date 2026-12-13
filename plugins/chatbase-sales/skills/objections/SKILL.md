@@ -1,9 +1,11 @@
 ---
 name: objections
-description: Finds the sales objections a Chatbase website agent handles badly (price, competitors, missing features, security, contract terms) and the answers it got wrong or over-promised, then drafts better answers from facts the user gives and adds them after approval. Use for "where is the bot losing deals", "how does the bot handle price objections", "what does it say when people compare us to a competitor", "did the bot promise anyone a discount", "fix the bot's pricing answers".
+description: Finds the sales questions and objections a Chatbase website AI agent handles badly (price, competitors, missing features, security, contract terms) and the answers it got wrong or over-promised, then drafts better answers from facts the user gives and adds them after approval. Use when the user says "where is the bot losing deals", "how does the bot handle sales questions", "how does the bot handle price objections", "what does it say when people compare us to a competitor", "did the bot promise anyone a discount", "fix the bot's pricing answers".
 ---
 
-# Objections
+# Sales objections the AI agent handles badly
+
+Finds the sales objections a Chatbase website AI agent handles badly: price, competitors, missing features, security and contract terms. It reads real conversations, marks each answer as wrong or over-promised, a dead end, weak or fine, then drafts better Q&As from facts the user confirms and writes them after approval. It never invents a price, discount, competitor claim or roadmap date. Runs on the Chatbase MCP server.
 
 Evidence first, then answers built only from facts the user confirms. Window: the last 30 days unless the user names one.
 

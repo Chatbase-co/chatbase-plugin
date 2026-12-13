@@ -1,9 +1,11 @@
 ---
 name: knowledge-gaps
-description: Sweeps a Chatbase support agent's recent conversations for the questions it couldn't answer, ranks them by how often customers asked, and turns the top ones into Q&A sources for the bot and draft help-center articles for the team. Use for "what couldn't the bot answer this month", "find gaps in our help center", "what should we write docs about", "which questions keep getting escalated for lack of info". For one wrong answer the user already found, use chatbase-fix-answers.
+description: Finds the questions a Chatbase AI agent could not answer in its recent customer conversations, ranks them by how often customers asked, and turns the top ones into Q&A sources for the AI agent and draft help center articles for the team. Use when the user says "what couldn't the bot answer this month", "find gaps in our help center", "what should we write docs about", "which questions keep getting escalated for lack of info", "how do I improve my AI agent's knowledge base", "how can my AI agent learn from past chats". For one wrong answer the user already found, use chatbase-fix-answers.
 ---
 
-# Knowledge gaps
+# Find and fill AI agent knowledge gaps
+
+Finds the questions a Chatbase AI agent could not answer and fills the biggest gaps. It sweeps recent conversations, ranks the missing topics by how many customers asked, and turns the top ones into Q&A sources for the AI agent, with draft help center articles for the team. It asks the user for the facts and never drafts an answer from a guess. Runs on the Chatbase MCP server.
 
 Find what customers asked that nothing in the agent's knowledge answered, then fill the biggest gaps. Window: the last 30 days unless the user names one.
 

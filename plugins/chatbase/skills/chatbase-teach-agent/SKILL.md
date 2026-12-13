@@ -1,9 +1,11 @@
 ---
 name: chatbase-teach-agent
-description: Teach a Chatbase agent new or changed facts from the chat, a file, or a document the assistant can open — drafts Q&A and text sources, adds them after approval, and checks the bot uses them. Use for "we now close at 6pm", "train it on this PDF", "add our new pricing". Not for fixing answers found in conversations (use chatbase-fix-answers) or changing tone (use chatbase-edit-agent).
+description: Teaches a Chatbase AI agent new or changed facts from the chat, a file or a document the assistant can open. Drafts Q&A and text sources in the way customers ask, adds them after approval, then re-reads the source and offers a test chat to confirm the AI agent uses it. Use when the user says "we now close at 6pm", "train it on this PDF", "add our new pricing", "add this document to the bot's knowledge", "update the bot's knowledge", "update the AI agent's training data". Not for fixing answers found in conversations (use chatbase-fix-answers) or changing tone (use chatbase-edit-agent).
 ---
 
-# Teach the agent
+# Teach a Chatbase AI agent new facts
+
+Teaches a Chatbase AI agent a new or changed fact from the chat, a file or a document. It checks the instructions and existing source names for overlaps, drafts Q&A and text sources written the way customers ask, adds them after approval, then re-reads the source and offers a test chat to confirm. Runs on the Chatbase MCP server.
 
 ## Round 1 (together)
 

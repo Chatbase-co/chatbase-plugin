@@ -1,9 +1,11 @@
 ---
 name: chatbase-create-agent
-description: Create a Chatbase agent from a website, or as a copy of an existing agent for a new brand, language or client, then give it real instructions and a greeting. Use for "make me a bot for mysite.com", "set up Chatbase for my store", "make a Spanish copy of our bot", "is my bot ready?".
+description: Creates a Chatbase AI agent from a website URL or sitemap, or as a copy of an existing agent for a new brand, language or client, gives it the site's logo and colors, writes real instructions, a greeting and starter questions and checks whether the crawl has finished. Use when the user says "make me a bot for mysite.com", "set up Chatbase for my store", "train an AI agent on my website", "build an AI agent from my website URLs", "build an AI support assistant from my site", "make a Spanish copy of our bot", "is my bot ready?".
 ---
 
-# Create an agent
+# Create a Chatbase AI agent from your website
+
+Creates a Chatbase AI agent from a website, where a sitemap URL gives a cleaner crawl than the homepage, or copies an existing agent for a new brand, language or client. It starts the crawl without waiting for it, gives the agent the site's logo and colors, drafts about 15 lines of instructions, a greeting and three starter questions for approval, and checks whether the agent is ready to test. Runs on the Chatbase MCP server.
 
 Never wait for a crawl or for training: start it, finish the setup, and let the user come back.
 

@@ -1,6 +1,6 @@
 ---
 name: chatbase
-description: Use when managing Chatbase agents, sources, conversations, or help-desk tickets through the Chatbase MCP server
+description: Core guide for working with the Chatbase MCP server from Claude Code, Codex, Cursor or another MCP client. Covers listing and editing AI agents, training sources, actions and their widgets, procedures, conversations and Chatbase Helpdesk tickets (not tickets in Zendesk or Intercom), MCP events where the client supports them, and the rules that protect live customer data, such as resolving the agent id first and confirming before a source is deleted. Use whenever a request involves a Chatbase AI agent, its knowledge sources, its conversations or its Helpdesk tickets, and read it before calling any chatbase tool.
 ---
 
 # Chatbase MCP

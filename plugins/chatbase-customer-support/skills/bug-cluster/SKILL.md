@@ -1,9 +1,11 @@
 ---
 name: bug-cluster
-description: Finds customers hitting the same bug or product problem across Chatbase conversations and help desk tickets, groups them into one well-evidenced issue for the product team (Linear, Jira, GitHub or text), notes it on each ticket, and when the fix ships replies to every affected customer. Use for "are customers hitting the same bug?", "lots of people say checkout is broken", "file an issue for the login complaints", "the export bug is fixed, tell everyone who reported it". Not for wrong bot answers (use chatbase-fix-answers).
+description: Finds customers hitting the same bug or product problem across Chatbase AI agent conversations and Chatbase Helpdesk tickets (not tickets in Zendesk or Intercom), groups them into one evidenced issue for the product team (Linear, Jira, GitHub or text), adds a note to each ticket, and when the fix ships drafts a reply to every affected customer, posted one at a time after approval. Use when the user says "are customers hitting the same bug", "lots of people say checkout is broken", "file an issue for the login complaints", "the export bug is fixed, tell everyone who reported it", "turn Chatbase tickets into a bug report". Not for wrong AI agent answers (use chatbase-fix-answers).
 ---
 
-# Bug cluster
+# Find and file customer-reported bugs
+
+Turns repeated customer complaints into one evidenced bug report. It searches Chatbase AI agent conversations and Chatbase Helpdesk tickets for the same problem, groups them, drafts an issue with counts and evidence for Linear, Jira, GitHub or plain text, and after approval adds a note to each related ticket. When the fix ships it drafts a reply to each affected customer, posted one at a time after approval. Runs on the Chatbase MCP server.
 
 Two parts: **find and file** an issue, and later **close the loop** when it's fixed. Window: the last 14 days unless the user names one.
 

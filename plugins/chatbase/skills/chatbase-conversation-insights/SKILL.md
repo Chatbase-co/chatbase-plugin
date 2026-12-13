@@ -1,9 +1,11 @@
 ---
 name: chatbase-conversation-insights
-description: Answer questions about what customers said to a Chatbase agent, or summarise what they've been asking lately, with examples. Use for "what did customers say about the new pricing", "any complaints about delivery", "did the bot promise anyone a refund", "what are customers asking this week". Not a health check (use chatbase-agent-checkup).
+description: Analyzes the conversations a Chatbase AI agent has had, to answer what customers said or summarize what they have been asking lately, with themes, counts and example conversations. Searches conversations, and Helpdesk tickets when they matter, reads the best matches in full and paraphrases without customer names or contact details. Use when the user says "what did customers say about the new pricing", "any complaints about delivery", "did the bot promise anyone a refund", "what are customers asking this week", "what are people asking our AI agent". Not a health check (use chatbase-agent-checkup).
 ---
 
-# Conversation insights
+# Customer conversation insights
+
+Answers a question about customer conversations with a Chatbase AI agent, or summarizes what customers have asked lately. It searches conversations, and Helpdesk tickets when they matter, reads the best matches in full and reports themes with counts and example conversation ids, never customer names or contact details. Read-only, last 30 days by default. Runs on the Chatbase MCP server.
 
 Read-only. Window: the last 30 days unless the user names one. About 10 calls.
 

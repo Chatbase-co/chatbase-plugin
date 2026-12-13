@@ -1,9 +1,11 @@
 ---
 name: build-procedure
-description: Writes a Chatbase procedure, the step-by-step playbook a support agent follows for one kind of case (refund requests, damaged items, VIP customers, cancellations), from the team's policy and real conversations; creates it switched off, then enables and tests it after approval. Use for "make a procedure for damaged-item claims", "the bot should follow these steps for refunds", "turn our cancellation macro into a procedure", "fix the procedure that keeps stalling".
+description: Writes a Chatbase procedure, the multi-step playbook with branches that an AI agent follows for one kind of case such as refund requests, damaged items, VIP customers or cancellations, from the team's policy and real conversations. Steps can call the agent's actions or hand off to a person when someone must decide. Creates it switched off, then enables it after approval and offers test chats. Use when the user says "make a procedure for damaged-item claims", "the bot should follow these steps for refunds", "turn our cancellation macro into a procedure", "turn our returns policy into steps the bot follows", "fix the procedure that keeps stalling".
 ---
 
-# Build a procedure
+# Build a Chatbase procedure
+
+Writes a Chatbase procedure, the multi-step playbook an AI agent follows for one kind of case, from the team's policy and real conversations. It checks whether one already exists, drafts the trigger and steps (with branches where the policy has them), creates the procedure switched off, then enables it after approval and offers test chats. Runs on the Chatbase MCP server.
 
 A procedure has a `name` (unique, up to 100 characters), a `trigger` (when the agent starts it, up to 500 characters) and `steps`. Each step is `{ "kind": "instruction", "text": "..." }` on one line (up to 1,000 characters), or a branch: `{ "kind": "branch", "branches": [{ "condition": "...", "steps": [...] }], "otherwise": { "steps": [...] } }`. In step text, `@` plus an action name in lowercase with `-` written as `_` calls that action (`@create_ticket`).
 

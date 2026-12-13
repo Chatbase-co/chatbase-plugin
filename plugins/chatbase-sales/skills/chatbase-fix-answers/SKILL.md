@@ -1,9 +1,11 @@
 ---
 name: chatbase-fix-answers
-description: Find why a Chatbase agent answered wrongly, unhelpfully or handed off, then fix it with Q&A or instruction changes and verify the fix. Use for "why did the bot say X", "fix wrong answers", "what can't it answer", "why do so many chats reach my team". Not for adding a fact the user already knows (use chatbase-teach-agent).
+description: Finds why a Chatbase AI agent answered wrongly, with outdated information, unhelpfully or handed a chat to the team, then fixes the cause with a Q&A source or an instruction change, re-reads the result and offers a test chat to confirm. Works from real conversations, negative feedback, escalations and takeovers, and shows every change before it is applied. Use when the user says "why did the bot say X", "fix wrong answers", "my AI agent is hallucinating", "my bot is making things up", "how do I make my AI agent more accurate", "what can't it answer", "why do so many chats reach my team". Not for adding a fact the user already knows (use chatbase-teach-agent).
 ---
 
-# Fix bad answers
+# Fix wrong AI agent answers
+
+Finds why a Chatbase AI agent answered wrongly, unhelpfully or handed a chat to the team, then applies the smallest fix. It starts from real conversations, negative feedback, escalations and takeovers, diagnoses the cause, drafts a Q&A or an instruction change for approval, writes it, re-reads the result and offers a test chat to confirm. Runs on the Chatbase MCP server.
 
 Evidence first, then the smallest fix, then a check that it worked. Window: the last 30 days unless the user names one.
 

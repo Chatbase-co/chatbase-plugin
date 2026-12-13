@@ -1,9 +1,11 @@
 ---
 name: hot-lead-handoff
-description: Hands a hot lead from a Chatbase website agent to a sales rep with full context — reads what the person asked the bot, writes a CRM-ready summary (adding or updating the contact and a note in HubSpot, Salesforce, Attio or Pipedrive when that connector is available), drafts the Slack heads-up and the rep's first email, and suggests meeting times from the calendar. Each step happens only after approval. Use for "hand this lead to Alex", "send this lead to the AE", "add the hot leads to HubSpot", "post the new demo request in the sales channel".
+description: Hands a hot lead from a Chatbase website AI agent to a sales rep with full context. Reads what the person asked, writes a CRM-ready summary (adding or updating the contact and a note in HubSpot, Salesforce, Attio or Pipedrive when the assistant has that CRM connector), drafts the Slack heads-up and the rep's first email, and suggests meeting times from the calendar. Each step happens only after approval. Use when the user says "hand this lead to Alex", "send this lead to the AE", "add the hot leads to HubSpot", "post the new demo request in the sales channel", "add this lead to my CRM".
 ---
 
-# Hot lead handoff
+# Hand a hot website lead to a sales rep
+
+Hands a hot website lead to a sales rep with the context to act in two minutes. It reads the conversation, writes a CRM-ready summary and, one destination at a time after approval, adds it to the CRM through the assistant's own connector when one is available, drafts the Slack heads-up and the rep's first email, and suggests meeting times. It never messages the lead directly. Runs on the Chatbase MCP server.
 
 The goal: the rep can act in two minutes without reopening the chat. Nothing leaves this conversation without the user's approval, one destination at a time.
 

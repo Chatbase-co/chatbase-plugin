@@ -1,9 +1,11 @@
 ---
 name: sales-agent-setup
-description: Tunes a Chatbase website agent to qualify visitors and book demos — checks that the lead form and the Calendly or Cal.com booking action are on, writes sales instructions, a greeting and starter questions, and a qualification procedure that asks the right questions before offering a demo. Shows every change and applies it after approval. Use for "make our bot qualify leads", "get the bot to book more demos", "the bot isn't capturing emails", "set up lead capture on our pricing page bot".
+description: Sets up a Chatbase website AI agent to qualify visitors and offer demo booking. Checks that the lead form and the Calendly or Cal.com booking action are on, writes sales instructions, a greeting, starter questions and a qualification procedure that asks your qualifying questions before offering a demo, shows every change and applies it after approval. Use when the user says "make our bot qualify leads", "qualify website leads with my own questions", "get the bot to book more demos", "the bot isn't capturing emails", "set up lead capture on our pricing page bot", "how do I use AI to qualify website leads".
 ---
 
-# Sales agent setup
+# Set up the AI agent to qualify leads and book demos
+
+Sets up a Chatbase website AI agent to qualify visitors and offer demo booking. It checks the lead form and the Calendly or Cal.com booking action, drafts sales instructions, a greeting, starter questions and a qualification procedure that sends visitors who do not qualify to self-serve signup, shows every change and applies it after approval. With no agent yet, create one first with the chatbase-create-agent skill. Runs on the Chatbase MCP server.
 
 No agent yet: create one with the chatbase-create-agent skill first. When it asks about the business, ask the sales questions instead: what the business sells and to whom, what the bot must never promise (discounts, custom pricing), and where buyers who want a person go (a demo link, a sales email or phone). Then come back here.
 

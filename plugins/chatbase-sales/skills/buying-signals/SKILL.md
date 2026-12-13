@@ -1,9 +1,11 @@
 ---
 name: buying-signals
-description: Finds website visitors who showed buying intent in a Chatbase agent's conversations (pricing for a team, demos, trials, security reviews, integrations, switching from a competitor, timelines), including the ones who left without giving contact details, ranks them, and shows where lead capture is losing them. Use for "which visitors showed buying intent this week", "who asked about enterprise pricing", "are we losing buyers who don't fill in the form", "anyone comparing us to a competitor". For leads who did leave details use lead-digest.
+description: Finds website visitors who showed buying intent in a Chatbase website AI agent's conversations, including those who left without contact details, ranks them and shows where lead capture is losing them. Looks for enterprise pricing, demo, security review, integration and switching-from-a-competitor questions and timelines. Use when the user says "which visitors showed buying intent this week", "who asked about enterprise pricing", "which website visitors are ready to buy", "are we losing buyers who don't fill in the form", "anyone comparing us to a competitor", "how do I find hot leads in chat". For leads who did leave details use lead-digest.
 ---
 
-# Buying signals
+# Buying signals from website conversations
+
+Finds website visitors who showed buying intent in a Chatbase website AI agent's conversations, including those who never filled in a form. It searches for pricing, demo, enterprise, security and switching questions, reads the strongest conversations, ranks them and shows where lead capture lost the buyer. Visitors who left no details cannot be contacted from here. Read-only. Runs on the Chatbase MCP server.
 
 Read-only. Window: the last 7 days unless the user names one.
 

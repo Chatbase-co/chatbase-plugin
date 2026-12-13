@@ -1,9 +1,11 @@
 ---
 name: chatbase-edit-agent
-description: Change how a Chatbase agent behaves or is configured — tone, language, rules, per-channel instructions, greeting and starter questions, temporary notices like holidays, model, security and cost limits, voice settings, colors and avatar. Always shows the change before applying it. Use for "make it friendlier", "reply in Arabic", "we're closed Dec 24 to 26", "stop spam", "cap my credits", "switch the model".
+description: Changes how a Chatbase AI agent behaves or is configured and shows the before and after of every change before it is applied. Covers tone, language, rules, per-channel instructions such as shorter replies on WhatsApp, greeting and starter questions, temporary notices like holiday hours, model, security and cost limits, voice settings and the chat's colors and avatar. Use when the user says "make it friendlier", "reply in Arabic", "we're closed Dec 24 to 26", "stop spam", "cap my credits", "switch the model", "change what the bot says on WhatsApp", "make the chat match our brand colors".
 ---
 
-# Edit the agent
+# Edit a Chatbase AI agent's behavior and settings
+
+Changes how a Chatbase AI agent behaves with one read, one write and one re-read, and shows the before and after first. It maps a plain request such as "make it friendlier", "stop spam" or "cap my credits" to the right setting, including per-channel instructions, temporary notices, security and cost limits, the model and the chat's colors and avatar. Runs on the Chatbase MCP server.
 
 One read, one write, one re-read.
 

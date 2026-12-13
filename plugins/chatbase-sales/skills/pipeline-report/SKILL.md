@@ -1,9 +1,11 @@
 ---
 name: pipeline-report
-description: Reports the pipeline a Chatbase website agent brings in — conversations, leads collected, lead rate, demo slots shown, leads by channel and topic, and hot leads, each compared with the period before; adds how many reached the CRM when a CRM connector is available. Use for "how many leads did the bot bring in this week", "weekly pipeline report from the bot", "is the website bot worth it", "lead numbers for the sales meeting". Not for a list of the leads themselves (use lead-digest).
+description: Reports the pipeline a Chatbase website AI agent brings in. Compares conversations, leads, lead rate and demo slots shown with the previous period, and adds hot leads, what buyers asked about, top channels and how many leads reached the CRM when the assistant has a CRM connector. Use when the user says "how many leads did the bot bring in this week", "weekly pipeline report from the bot", "is the website bot worth it", "lead numbers for the sales meeting", "how many leads does our AI chatbot generate". Not for a list of the leads themselves (use lead-digest).
 ---
 
-# Pipeline report
+# Website AI agent pipeline report
+
+Reports the pipeline a Chatbase website AI agent brings in. Conversations, unique leads, lead rate and demo slots shown are compared with the previous period, with hot leads, what buyers asked about, top channels and CRM matches when the assistant has a CRM connector. It counts demo slots shown, not meetings booked, because Chatbase cannot see whether a meeting was booked. Read-only. Runs on the Chatbase MCP server.
 
 Read-only. Every number comes from a tool result in this run. Window: the last 7 full days, or the period the user names; the comparison is the same length just before. Ask the time zone once if unknown.
 

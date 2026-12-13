@@ -1,9 +1,11 @@
 ---
 name: shift-handoff
-description: Writes the end-of-shift handoff for a support team on the Chatbase help desk — what's open, urgent or unassigned, what changed during the shift, who worked what, and what the next shift must pick up first. Use for "write the shift handoff", "end of day summary for the next shift", "what's the next shift walking into", "post the handoff in Slack". Read-only.
+description: Writes the end-of-shift handoff for a support team from the Chatbase Helpdesk. Lists what is open, urgent or unassigned, what changed during the shift, who worked what and what the next shift must pick up first. Read-only, and it can post the handoff to Slack, email or a doc after approval. Use when the user says "write the shift handoff", "end of day summary for the next shift", "what is the next shift walking into", "post the handoff in Slack".
 ---
 
-# Shift handoff
+# End-of-shift handoff for the support team
+
+Writes the handoff for the next support shift from the Chatbase Helpdesk. It lists what the team still owes a reply on, what is urgent or unassigned, what came in and closed during the shift, who worked what and what to pick up first. Read-only. Posting to Slack, email or a doc happens only after approval. Runs on the Chatbase MCP server.
 
 Read-only. The shift is the last 8 hours unless the user gives its start and end. Ask the team's time zone once if you don't know it. If the user has several agents, ask which help desk.
 

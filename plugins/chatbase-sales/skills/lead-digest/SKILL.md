@@ -1,9 +1,11 @@
 ---
 name: lead-digest
-description: Lists the new leads a Chatbase website agent collected (lead form, collect-data and custom-form submissions), reads the conversation behind each one, and ranks them hot, warm or cold with what each person asked and the next step. Use for "who are today's leads", "any leads worth calling", "morning lead digest", "new leads from the bot this week", "send me the leads every morning". For one lead in depth use call-prep; to hand one to a rep use hot-lead-handoff.
+description: Lists the new leads a Chatbase website AI agent captured from lead forms, collect-data and custom-form submissions, reads the conversations behind up to ten of them (newest and work-email leads first), judges the rest from their form fields, and ranks all of them hot, warm or cold with what each person asked and the next step. Use when the user says "who are today's leads", "any leads worth calling", "morning lead digest", "which leads did the AI agent capture", "new leads from the bot this week", "send me the leads every morning", "which website leads should sales call first". For one lead in depth use call-prep, to hand one to a rep use hot-lead-handoff.
 ---
 
-# Lead digest
+# Website lead digest
+
+Lists the leads a Chatbase website AI agent collected since yesterday or over the last 7 days, reads the conversations behind up to ten of them, newest and work-email leads first, judges the rest from their form fields and ranks all of them hot, warm or cold, with what each person asked and the next step. Existing customers, job seekers, vendors and spam are separated out. Read-only. Runs on the Chatbase MCP server.
 
 Read-only. Window: since the start of yesterday for "today's leads" or a morning digest, the last 7 days for "this week", or what the user names. If the user has several agents, ask which one, or cover each.
 

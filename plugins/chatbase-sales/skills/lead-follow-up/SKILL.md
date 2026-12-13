@@ -1,9 +1,11 @@
 ---
 name: lead-follow-up
-description: Drafts a personal follow-up email to a lead from what they asked a Chatbase website agent, answering their actual questions and offering one next step, in the rep's voice; saves it as an email draft only after approval and never sends it. Use for "draft a follow-up to Jordan", "write to the leads from yesterday", "follow up with everyone who asked about enterprise pricing", "email this lead about the API question they asked the bot".
+description: Drafts a personal follow-up email to a lead from what they asked the Chatbase website AI agent, answering their actual questions and offering one next step in the rep's voice. Saves it as an email draft only after approval and never sends it. Use when the user says "draft a follow-up to Jordan", "write to the leads from yesterday", "follow up with everyone who asked about enterprise pricing", "email this lead about the API question they asked the bot", "write a sales follow-up from a chat".
 ---
 
-# Lead follow-up
+# Lead follow-up email drafts
+
+Drafts a personal follow-up email to a website lead from what they asked the Chatbase website AI agent, answering their actual questions and offering one next step in the rep's voice. For a group, such as everyone who asked about enterprise pricing, it drafts up to ten per batch. Drafts are saved only after approval and nothing is ever sent. Runs on the Chatbase MCP server.
 
 Draft only. This skill never sends email.
 

@@ -1,9 +1,11 @@
 ---
 name: policy-change
-description: Rolls a policy or fact change out across everything a Chatbase support agent uses to answer — its instructions, per-channel instructions, greeting, procedures, Q&A and text sources, and actions. Finds every place the old value lives, shows one change set, applies it after approval and tests the bot. Use for "returns are now 45 days instead of 30", "shipping is free over $75 now", "we no longer offer phone support", "the refund policy changed", "update the bot everywhere for the new SLA". For a brand-new fact with no old value, use chatbase-teach-agent.
+description: Rolls a policy or fact change out across the places a Chatbase AI agent answers from, to cut down contradictions. Updates what it can read and change (instructions, per-channel instructions, greeting, starter questions, procedures and each action's when-to-use text), adds a Q&A that states the new policy for sources whose text it cannot read, and names old sources, website pages and action settings for the user to fix in the dashboard. Shows one change set, applies it after approval, re-reads the result and offers a test chat. Use when the user says "returns are now 45 days instead of 30", "shipping is free over $75 now", "we no longer offer phone support", "the refund policy changed", "update the bot everywhere for the new SLA". For a brand-new fact with no old value, use chatbase-teach-agent.
 ---
 
-# Policy change
+# Roll out a policy change across the AI agent
+
+Rolls a changed policy or fact out across the places a Chatbase AI agent answers from, to cut down contradictions. It finds the old value in the instructions, per-channel instructions, greeting, starter questions, procedures and action when-to-use text, adds a Q&A for sources it cannot read, and names old sources, website pages and action settings for the user to fix in the dashboard. It shows one change set, applies it after approval and offers a test chat. Runs on the Chatbase MCP server.
 
 A changed policy is usually written in several places. Changing one and missing another makes the bot contradict itself, so find them all first.
 

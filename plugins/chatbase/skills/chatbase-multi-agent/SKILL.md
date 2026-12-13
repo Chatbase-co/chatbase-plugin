@@ -1,9 +1,11 @@
 ---
 name: chatbase-multi-agent
-description: Compare Chatbase agents or apply one change to several — diff staging against prod, copy settings from one agent to another, add the same rule or Q&A to many agents. For agencies and teams with several bots. Use for "what's different between staging and prod", "copy staging to prod", "add this rule to all my bots".
+description: Compares Chatbase AI agents or applies one change to several, for agencies and teams that run many agents. Shows what differs between staging and production, copies settings from one agent to another, and adds the same rule or Q&A to all of them, always asking before it writes. Use when the user says "what's different between staging and prod", "copy staging to prod", "add this rule to all my bots", "compare my two agents", "update every client's AI agent". For a fresh copy of an agent for a new client use chatbase-create-agent.
 ---
 
-# Several agents
+# Compare and update several Chatbase AI agents
+
+Compares two Chatbase AI agents setting by setting, copies chosen settings from one agent to another, or applies one change to many agents. For agencies and teams that run several agents, it shows only the differences, keeps the old values for undo and lists what cannot be copied. Runs on the Chatbase MCP server.
 
 ## Compare (two rounds)
 

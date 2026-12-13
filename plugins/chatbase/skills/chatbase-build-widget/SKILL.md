@@ -1,9 +1,11 @@
 ---
 name: chatbase-build-widget
-description: Build, change or delete a Chatbase Widget, the card, form, list or chart an Action shows inside the chat. You write the code, check it against the same rules as the dashboard editor, and save it. Use for "show the order as a card", "add a booking form", "make the product widget show prices", "the widget looks wrong", "delete the old widget".
+description: Builds, changes or deletes a Chatbase Widget, the card, form, list or chart that a Chatbase AI agent's Action shows inside the chat, such as an order card, a booking form or a product list with prices. Writes the widget code, checks it with a dry run against the same rules as the dashboard's Widget editor, fixes every error and saves it. Asks for approval first when an enabled Action already shows the widget, because an update goes live at once. Use when the user says "show the order as a card", "add a booking form", "make the product widget show prices", "the widget looks wrong", "delete the old widget".
 ---
 
-# Build a widget
+# Build, change or delete a Chatbase widget
+
+Builds, changes or deletes a Chatbase Widget, the card, form, list or chart that an Action shows in the chat. The assistant writes the widget code, checks it with a dry run against the same rules as the dashboard's Widget editor, fixes every error, then saves it. A change to a widget that an enabled Action uses goes live at once, so it shows what changes and asks first. Runs on the Chatbase MCP server.
 
 You write the code; the server checks it exactly as the dashboard's Widget editor does and refuses it with every error if anything is wrong. Read the reference, draft, dry-run until clean, then save.
 

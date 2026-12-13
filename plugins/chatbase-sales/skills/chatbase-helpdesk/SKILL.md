@@ -1,9 +1,11 @@
 ---
 name: chatbase-helpdesk
-description: Work the Chatbase help desk — what needs attention, one ticket with the bot conversation behind it, replies drafted and sent one at a time, and bulk changes (assign, prioritise, close). Use for "go through my queue", "reply to ticket 123", "close stale tickets", "move Sara's tickets to Ali". Chatbase's own help desk only, never Zendesk, Intercom or other platforms.
+description: Works the Chatbase Helpdesk queue from an AI assistant. Shows what needs attention (open, unassigned, urgent or high priority, oldest waiting), summarizes one ticket with the AI agent conversation behind it, drafts replies in the customer's language and posts each one to the ticket after approval, and makes bulk changes such as assign, prioritize or close. Use when the user says "go through my queue", "reply to ticket 123", "close stale tickets", "move Sara's tickets to Ali", "which tickets are urgent". Chatbase's own Helpdesk only, never Zendesk, Intercom or other platforms.
 ---
 
-# Help desk
+# Chatbase Helpdesk queue and tickets
+
+Works the Chatbase Helpdesk from the chat. It shows the queue with counts first (open, unassigned, urgent or high priority), opens one ticket with the AI agent conversation behind it, drafts a reply in the customer's language and posts it to the ticket only after approval, and makes bulk changes such as assign, prioritize or close. Chatbase's own Helpdesk only. Runs on the Chatbase MCP server.
 
 Tickets belong to one agent: resolve its id with `chatbase_list_agents` first, and ask which one if the user has several. Ticket tools take that `agentId` and the ticket's `ticketNumber`. Calls listed together don't depend on each other: make them together.
 

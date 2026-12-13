@@ -1,9 +1,11 @@
 ---
 name: launch-update
-description: Updates a Chatbase support agent for a product launch or release from a pull request, release notes, a changelog or an announcement, so it answers customer questions about the new feature on day one; removes "we don't support that" answers the launch makes wrong, and finds customers who asked for the feature. Use for "update the bot from this release note", "we shipped dark mode today", "teach the agent about PR 1234", "the bot should know about the new plan".
+description: Updates a Chatbase AI agent's knowledge for a product launch or release from a pull request, release notes, a changelog or an announcement, so it answers customer questions about the new feature on day one. Removes "we don't support that" answers the launch makes wrong and finds customers who asked for the feature. Use when the user says "update the bot from this release note", "we shipped dark mode today", "teach the agent about PR 1234", "the bot should know about the new plan", "tell the AI agent about our new feature".
 ---
 
-# Launch update
+# Update the AI agent for a product launch
+
+Gets a Chatbase AI agent ready for a product launch or release from a pull request, release notes, a changelog or an announcement. It drafts a what's-new source and Q&As for the first customer questions, corrects instruction lines the launch makes wrong, and lists customers who asked for the feature so open tickets can be answered, each reply posted only after approval. Runs on the Chatbase MCP server.
 
 ## Read the launch
 

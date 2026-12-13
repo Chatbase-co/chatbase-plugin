@@ -1,9 +1,11 @@
 ---
 name: chatbase-agent-checkup
-description: Health check of one Chatbase agent or all of them — what's broken, what needs the user, failing actions, tickets waiting. Use for "how is my bot doing", "what needs my attention", "is anything failing", "how are all my bots". Not for "what are customers asking about" (use chatbase-conversation-insights).
+description: Runs a read-only health check on one Chatbase AI agent, or a one-table summary of up to ten agents at a time, and reports how well it is performing, what is broken and what needs a decision, with evidence. Checks failed sources and actions, credit use against the limit, negative feedback, escalations, human takeovers, stalled procedures and Helpdesk tickets waiting for a reply. Use when the user says "how is my bot doing", "how is my AI agent performing", "what needs my attention", "is anything failing", "is my AI agent working", "how are all my bots". Not for "what are customers asking about" (use chatbase-conversation-insights).
 ---
 
-# Agent check-up
+# Chatbase AI agent health check
+
+Health-checks one Chatbase AI agent and reports what is broken or needs a decision. The report gives a verdict with conversation volume, what needs the user, each problem with its count and example conversations, and the next fix to offer. Asked about all your agents, it gives one summary table, ten at a time, and offers the full check-up on the worst two. Read-only. Runs on the Chatbase MCP server.
 
 Find what is broken or needs the user, with evidence, in about 12 calls. Read-only: never write anything during a check-up.
 
