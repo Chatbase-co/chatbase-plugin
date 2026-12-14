@@ -69,6 +69,12 @@ The order is create, configure, test, enable. Nothing is ever enabled for you.
 - A patch to an enabled action reaches customers at once, so tell the user before you send it. Changing the request of an enabled custom action clears its response fields and turns it back into a draft until it is tested again.
 - These writes go to the live agent. When a result carries `draftNote`, the agent has unpublished dashboard changes that would undo your write if published: tell the user.
 
+## Setting up Human in the loop
+
+- Create a `human-in-the-loop` action with `chatbase_create_action`. Its `whenToUse` says which questions the agent should take to the team; add one action per kind of question, such as billing and policy. Creating one turns on the Chatbase Helpdesk, which needs a Basic plan or higher.
+- Enable it with `chatbase_update_action`. Questions reach the team as Consultation tickets in the Helpdesk, and someone has to answer them there.
+- To have the team approve an action before it runs, send `requireApproval: true` to `chatbase_patch_action_config`. Custom actions that call a server, Stripe refunds and Shopify returns support it; HIPAA accounts don't. It needs the Chatbase Helpdesk: on an agent without one, create a `human-in-the-loop` action first or have the user turn the Helpdesk on in the dashboard. While it is on, the action runs only on the Chat Bubble, Help Page, Center Stage, Side Panel, WhatsApp, Messenger, Instagram, Email and Slack. On an enabled action this changes what customers see at once, so tell the user first.
+
 ## Widgets: you write the code, and it goes live
 
 A Widget is the UI an Action shows in the chat. You write its code yourself.
