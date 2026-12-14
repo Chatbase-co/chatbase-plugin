@@ -57,9 +57,9 @@
       "See where your AI agent is deployed: website chat widget, WhatsApp, Messenger, Instagram, Slack"
     ],
     "defaultPrompt": [
-      "Set up my Chatbase agent",
       "Add our new refund policy to the agent",
-      "Which leads did the agent capture this week, and what were they asking about?"
+      "Which leads did the agent capture this week, and what were they asking about?",
+      "Show every support ticket still waiting on a reply"
     ],
     "websiteURL": "https://www.chatbase.co",
     "supportURL": "https://www.chatbase.co/docs/developer-guides/mcp",
