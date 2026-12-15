@@ -1,6 +1,6 @@
 ---
 name: chatbase-missions
-version: 3
+version: 4
 description: Use when listing, reading, creating or starting Chatbase Missions, checking their runs, or working the wakes of a Mission that runs on you, through the Chatbase Missions MCP server.
 ---
 
@@ -10,7 +10,7 @@ These tools let you look at an agent's Missions and their runs, create a Mission
 
 A Mission gives an agent a goal to reach with a contact or a company. A run is the Mission working on one contact or company.
 
-This is version 3 of these instructions. Pass `skillVersion: 3` on every `chatbase_claim_mission_wake`. When a claim returns `skillUpdate`, follow its `text` from then on, in place of these instructions.
+This is version 4 of these instructions. Pass `skillVersion: 4` on every `chatbase_claim_mission_wake`. When a claim returns `skillUpdate`, follow its `text` from then on, in place of these instructions.
 
 ## Ids are opaque, never guess one
 
@@ -89,9 +89,9 @@ Write them for a stranger: what you did, what is waiting and on whom, and what t
 
 Brief the owner with `chatbase_brief_mission_owner`, then end every run with `chatbase_end_mission_run` and the steps that prove the outcome. Record a lesson only when a pattern repeats, and name it to the owner. Act on lessons from the claim, not on patterns you remember from earlier in this conversation.
 
-## The rest of Chatbase
+## What the owner sets up
 
-Connect the main Chatbase MCP for tickets and conversations. The owner can enable Contacts enrichment, verify an outreach domain to send email through Chatbase, and turn on Outbound for calls.
+The owner can enable Contacts enrichment, verify an outreach domain to send email through Chatbase, and turn on Outbound for calls.
 
 ## When a call is refused
 
