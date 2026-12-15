@@ -138,7 +138,7 @@ Ask the user before calling any of:
 - `chatbase_update_widget` on a widget an enabled Action uses — customers see the change at once.
 - `chatbase_update_conversation` with `status: 'ended'` — on conversation-billing accounts the conversation is billed and cannot be resumed.
 - `chatbase_create_ticket_message` with `type: 'reply'` — every reply reaches the customer and can't be taken back. Get approval for each reply; never send several under one approval. A `note` stays internal to the team.
-- `chatbase_update_ticket` to a closed status — closing can email the customer a satisfaction survey and run help-desk triggers.
+- `chatbase_update_ticket` to a resolved or closed status — resolving or closing can email the customer a satisfaction survey and run help-desk triggers.
 
 ## Error-code playbook
 
