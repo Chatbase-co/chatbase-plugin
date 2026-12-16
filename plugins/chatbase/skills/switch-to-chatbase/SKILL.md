@@ -64,7 +64,7 @@ Done when every kind has its lines or "none found", and every line has a fate.
 
 From the `move` setup lines, within the limits under "What Chatbase takes" below:
 
-- **Chat Bubble instructions:** one text covering role, scope, tone, hand-off and rules. Carry over every rule in the old guidance, which is the only source of rules. A rule the old tool applies to one audience stays a rule for that audience. Where role, scope, tone or hand-off need a sentence the old guidance does not back, end it with `[assumed]`.
+- **Chat Bubble instructions:** one text covering role, scope, tone, hand-off and rules. Carry over every rule in the old guidance, which is the only source of rules. A rule the old tool applies to one audience stays a rule for that audience. Where role, scope, tone or hand-off need a sentence the old guidance does not back, end it with `[assumed]`. With no `move` line for guidance, draft none: the agent keeps the instructions it was created with.
 - **Display name:** when the manifest has a `move` line for the old agent's name, that name.
 - **Actions:** for each, its Action name, a `whenToUse` and its request as the vendor skill drafts it: address, method, parameters, body and inputs.
 - **Procedures:** for each, a `name`, a `trigger` and `steps`. When one mentions the Create ticket Action, `@create_ticket`, the manifest gets one `move` line for that Action, which needs no draft.
@@ -106,7 +106,7 @@ Done when every `move` article and website has an outcome.
 
 ## 7. Write the setup
 
-`chatbase_update_agent` with `channelInstructions` and no `instructions` field, so the text lands on the agent's Chat Bubble and the main instructions stay as created. Under `chat_widget` goes the text, the `[assumed]` marks taken out. Every other channel key the tool lists gets the instructions `chatbase_get_agent` shows for it, or `{}` when it shows none. Then `chatbase_get_agent`, to check that `chat_widget` holds the text.
+With no instructions drafted, this write is skipped. Otherwise `chatbase_update_agent` with `channelInstructions` and no `instructions` field, so the text lands on the agent's Chat Bubble and the main instructions stay as created. Under `chat_widget` goes the text, the `[assumed]` marks taken out. Every other channel key the tool lists gets the instructions `chatbase_get_agent` shows for it, or `{}` when it shows none. Then `chatbase_get_agent`, to check that `chat_widget` holds the text.
 
 With a drafted display name, `chatbase_update_agent_styles` with `styles.chat.displayName` and no other style.
 
@@ -162,7 +162,7 @@ When the user also asks for the old tool's tickets, contacts, macros or tags, ru
 - The manifest is a file, `switch-<source>-helpdesk.json` in the working folder, since a Helpdesk holds thousands of lines. `<source>` is the old tool's name in lowercase, such as `intercom`. It holds one JSON object per line, in the order the vendor skill reads the kinds, with `kind`, `id` (the id in the old tool), `fate`, `reason` for a `leave`, `outcome`, `chatbaseId` (the ticket number, the contact or macro id, or the tag's normalized name) and `note` for what a step says to note on the line. It holds no customer's name, email or text.
 - Shape each call's input from the read's answer with `jq` or `node`, printed ready to send. The shaping writes no file.
 - Its writes are `chatbase_create_ticket_tags`, `chatbase_import_contacts`, `chatbase_create_macros`, `chatbase_import_tickets`, the one `chatbase_create_action` of step 14 when the Helpdesk is off and, when the user asks to undo, `chatbase_delete_imported_tickets`. Imported tickets stay unassigned, and the branch invites no teammate.
-- A line with an outcome is final. Chatbase keeps no record of what it received, so each id goes to Chatbase once. The one exception is the `unknown` a ticket batch gets before its call, which the call's results replace.
+- A line with an outcome is final. Chatbase keeps no record of what it received, so each id goes to Chatbase once. The exceptions are the `unknown` a ticket batch gets before its call, which the call's results replace, and the one resend of a ticket rejected with `tag_limit`.
 
 ### 10. Set up the run
 
@@ -184,9 +184,9 @@ Done when the plan is shown.
 
 ### 13. Move tags, contacts and macros
 
-- Tags: `chatbase_create_ticket_tags`, 200 names a call. The result gives the normalized names in the order sent: record each on its line. A name in `invalidNames` reads `failed`.
+- Tags: `chatbase_create_ticket_tags`, 200 names a call. The first name of the first call is `imported-from-<source>`, so the tag every imported ticket carries exists before an agent's 1,000 tags run out. The result gives the normalized names in the order sent: record each on its line. A name in `invalidNames` reads `failed`. A call that would pass 1,000 tags fails whole: its lines read `failed`, reason "the agent holds 1,000 tags", and no further tag call is made.
 - Contacts: `chatbase_import_contacts`, 100 a call, shaped as the vendor skill gives, in the default mode. A failure carries an `error` text and no code: record it on the line. No result names a company, so a company's line reads `moved` when one of its contacts was imported, and `failed` when none was.
-- Macros: `chatbase_create_macros`, 25 a call, each body prepared as the vendor skill gives. `MACRO_NAME_TAKEN` is the outcome `moved earlier`. Record the `unknownVariables` of each result on its line.
+- Macros: `chatbase_create_macros`, 25 a call, each body prepared as the vendor skill gives. Chatbase holds one macro per name, whatever its capitals. When two macros share a name, each after the first gets its id in the old tool in square brackets after the name, cut to fit 200 characters, as articles do. `MACRO_NAME_TAKEN` is then the outcome `moved earlier`. Record the `unknownVariables` of each result on its line.
 
 A call the tool turns down for its shape gets one corrected retry. If it fails again, the lines read `failed` with the error code and the tool's reason, and the branch carries on.
 
@@ -200,7 +200,7 @@ With the Helpdesk off, start with the Create ticket Action as step 7 creates it,
 
 The first call is a dry run: the first 3 tickets with `dryRun: true`, so a mapping error shows before anything is written. When it rejects a ticket for its shape, correct the mapping for every ticket and run it once more. A second rejection ends the step, and so does a first `status_missing`, which no mapping corrects: the ticket lines keep no outcome, so a later run can send them, and the report gives the code.
 
-Then every batch for real, the dry run's 3 tickets among them. Before each call, write the outcome `unknown` on the batch's lines. When the call returns, replace it on each line with the result's `ticketNumber`, or with its rejection `code` and reason and the outcome `failed`. The codes are `invalid_tag`, `tag_limit`, `status_missing` (the Helpdesk is off, or holds no default status for the ticket's `statusCategory`) and `write_failed`.
+Then every batch for real, the dry run's 3 tickets among them. Before each call, write the outcome `unknown` on the batch's lines. When the call returns, replace it on each line with the result's `ticketNumber`, or with its rejection `code` and reason and the outcome `failed`. The codes are `invalid_tag`, `tag_limit`, `status_missing` (the Helpdesk is off, or holds no default status for the ticket's `statusCategory`) and `write_failed`. A ticket rejected with `tag_limit` was not written: send it once more, with only the tags whose lines read `moved`, and record that result.
 
 A call that ends with no answer, or a session that stops during one, may have written its tickets. Their lines keep `unknown`, none of them goes to Chatbase again, and the report names them for the user to check in the Helpdesk.
 
@@ -262,7 +262,7 @@ A Procedure, as `chatbase_create_procedure` takes it:
 
 The Helpdesk branch:
 
-- A tag's name becomes a lowercase slug of 50 characters at most. A ticket's `tags` take the old tool's names, which Chatbase turns into the same slugs. An agent holds 1,000 tags, and a ticket holds 19 imported tags besides `imported-from-<source>`.
+- A tag's name becomes a lowercase slug of 50 characters at most. Chatbase lowercases a name and turns its spaces into `-`, and takes only `a-z`, `0-9`, `_` and `-` after that. A name that breaks this rule, or runs past 50 characters, makes Chatbase reject the whole ticket. So a ticket's `tags` take the old tool's names that fit the rule, and a name that does not is left off the ticket and noted on its line, before the 19 are counted. An agent holds 1,000 tags, and a ticket holds 19 imported tags besides `imported-from-<source>`.
 - A contact needs an `externalId`, which is the vendor skill's contact key. A contact holds one company, with `company` and `companyExternalId`.
-- A macro has a `name` of 200 characters at most and an HTML `body` of 2,500 characters of text at most. The variables Chatbase fills are `{{customer.name}}`, `{{customer.first_name}}`, `{{customer.email}}`, `{{human_agent.name}}`, `{{human_agent.first_name}}` and `{{ticket.number}}`.
+- A macro has a `name` of 200 characters at most, an HTML `body` of 2,500 characters of text at most and up to 5 `tags`, which it puts on a ticket. A sixth tag fails the whole call. The variables Chatbase fills are `{{customer.name}}`, `{{customer.first_name}}`, `{{customer.email}}`, `{{human_agent.name}}`, `{{human_agent.first_name}}` and `{{ticket.number}}`.
 - A ticket has an `externalId`, a `subject` of 500 characters, `createdAt`, a `statusCategory` of `new`, `on_you`, `on_customer`, `on_hold`, `closed` or `cancelled`, and a `customer` with an `email`. It has 1 to 200 messages of 50,000 characters at most, each with a `role` of `customer`, `agent`, `ai` or `note`, an `authorName` and a `createdAt`. A message past 200, or a body past 50,000 characters, is cut there, and the line says so.
