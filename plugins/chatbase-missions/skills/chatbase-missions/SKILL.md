@@ -1,6 +1,6 @@
 ---
 name: chatbase-missions
-version: 4
+version: 5
 description: Use when listing, reading, creating or starting Chatbase Missions, checking their runs, or working the wakes of a Mission that runs on you, through the Chatbase Missions MCP server.
 ---
 
@@ -10,7 +10,7 @@ These tools let you look at an agent's Missions and their runs, create a Mission
 
 A Mission gives an agent a goal to reach with a contact or a company. A run is the Mission working on one contact or company.
 
-This is version 4 of these instructions. Pass `skillVersion: 4` on every `chatbase_claim_mission_wake`. When a claim returns `skillUpdate`, follow its `text` from then on, in place of these instructions.
+This is version 5 of these instructions. Pass `skillVersion: 5` on every `chatbase_claim_mission_wake`. When a claim returns `skillUpdate`, follow its `text` from then on, in place of these instructions.
 
 ## Ids are opaque, never guess one
 
@@ -32,9 +32,11 @@ This is version 4 of these instructions. Pass `skillVersion: 4` on every `chatba
 
 ## The loop
 
-A Mission that runs on you sends a wake when a run needs a turn. Work every ready wake, one at a time:
+A Mission that runs on you sends a wake when a run needs a turn. It runs on one app: `chatgpt_dot` (a ChatGPT dot) or `chatgpt` (a Work chat in the ChatGPT desktop app). Subscribe to `chatbase.mission_wake.issued` and claim with the same `app`, so you get only the wakes of Missions set to your app. A subscription without an `app` counts as `chatgpt`.
 
-1. Claim the next ready wake with `chatbase_claim_mission_wake` and no `wakeId`. With `wake: null`, nothing is ready: stop.
+Work every ready wake, one at a time:
+
+1. Claim the next ready wake with `chatbase_claim_mission_wake`, your `app` and no `wakeId`. With `wake: null`, nothing is ready: stop.
 2. Read `wakeInput.session` and `wakeInput.rules` before anything else.
 3. Decide what the run needs next, under the rules.
 4. Make every write with the tool `chatbase_list_mission_tools` names in each action's `tool`, such as `chatbase_send_mission_email`, or hand it off with `chatbase_hand_off_mission_step` (see Hand-offs).
