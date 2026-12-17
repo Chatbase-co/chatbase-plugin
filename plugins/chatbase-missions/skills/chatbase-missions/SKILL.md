@@ -1,6 +1,6 @@
 ---
 name: chatbase-missions
-version: 5
+version: 6
 description: Use when listing, reading, creating or starting Chatbase Missions, checking their runs, or working the wakes of a Mission that runs on you, through the Chatbase Missions MCP server.
 ---
 
@@ -10,7 +10,7 @@ These tools let you look at an agent's Missions and their runs, create a Mission
 
 A Mission gives an agent a goal to reach with a contact or a company. A run is the Mission working on one contact or company.
 
-This is version 5 of these instructions. Pass `skillVersion: 5` on every `chatbase_claim_mission_wake`. When a claim returns `skillUpdate`, follow its `text` from then on, in place of these instructions.
+This is version 6 of these instructions. Pass `skillVersion: 6` on every `chatbase_claim_mission_wake`. When a claim returns `skillUpdate`, follow its `text` from then on, in place of these instructions.
 
 ## Ids are opaque, never guess one
 
@@ -22,7 +22,13 @@ This is version 5 of these instructions. Pass `skillVersion: 5` on every `chatba
 
 - `chatbase_list_missions` returns an agent's Missions, most recently updated first. `chatbase_get_mission` returns one Mission: its goal, instructions, outcomes, required steps, failure criteria and limits. `runner` says who works the runs: `chatbase` or an `external` agent such as you.
 - `chatbase_list_mission_runs` returns a Mission's runs, newest first. `chatbase_get_mission_run` returns one run: its status, next wake, plan, memory and contacts.
-- Lists come in pages. Keep asking for the next page while `hasMore` is true before you say nothing matched.
+- Lists come in pages. Before you say nothing matched, keep asking for the next page while `hasMore` is true, `nextCursor` is not null, or `page` is below `pageCount`.
+
+## Contacts and companies
+
+- For a question about a customer, a lead, a company or a follow-up, look here first: `chatbase_list_contacts` and `chatbase_list_companies` are the agent's CRM, and `chatbase_get_contact_timeline` and `chatbase_get_company_timeline` say what has happened with them. Take `contactId` and `companyId` from the two list tools. Never guess one.
+- `chatbase_create_contact`, `chatbase_update_contact` and `chatbase_update_company` change the CRM the whole team works from. Make a change only when the user asks for it, and look for the contact with `chatbase_list_contacts` before you create one.
+- While you work a wake, never use these three for the run's contacts: change a contact with `chatbase_update_mission_contact` and add one to the run with `chatbase_add_mission_contact`, which follow the Mission's rules and wait for the owner's approval.
 
 ## Creating a Mission
 
