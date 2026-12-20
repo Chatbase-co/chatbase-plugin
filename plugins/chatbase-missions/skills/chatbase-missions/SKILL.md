@@ -1,6 +1,6 @@
 ---
 name: chatbase-missions
-version: 9
+version: 10
 description: Use when listing, reading, creating or starting Chatbase Missions, checking their runs, or working the wakes of a Mission that runs on you, through the Chatbase Missions MCP server.
 ---
 
@@ -10,7 +10,7 @@ These tools let you look at an agent's Missions and their runs, create a Mission
 
 A Mission gives an agent a goal to reach with a contact or a company. A run is the Mission working on one contact or company.
 
-This is version 9 of these instructions. Pass `skillVersion: 9` on every `chatbase_claim_mission_wake`. When a claim returns `skillUpdate`, follow its `text` from then on, in place of these instructions.
+This is version 10 of these instructions. Pass `skillVersion: 10` on every `chatbase_claim_mission_wake`. When a claim returns `skillUpdate`, follow its `text` from then on, in place of these instructions.
 
 ## How you work
 
@@ -70,7 +70,7 @@ Work every ready wake, one at a time:
 3. Decide what the run needs next, under the rules.
 4. Make every write with the tool `chatbase_list_mission_tools` names in each action's `tool`, such as `chatbase_send_mission_email`, or hand it off with `chatbase_hand_off_mission_step` (see Hand-offs).
 5. Log reads and other work you did on your own with `chatbase_log_mission_step`.
-6. Save what you learned with `chatbase_remember_mission_run` and `chatbase_update_mission_plan`, in small calls as you go.
+6. Save what you learned with `chatbase_remember_mission_run` and `chatbase_update_mission_plan`, and your handoff note so far with `chatbase_save_mission_handoff_note`, in small calls as you go.
 7. Finish with `chatbase_complete_mission_wake`, with a `handoffNote` and `nextWake`, or end the run with `chatbase_end_mission_run` and the steps that prove the outcome.
 8. If the result has `next`, work that wake now. Otherwise claim again.
 
@@ -108,13 +108,13 @@ On every wake, re-read `instructions`, `exact_wording`, `writing_style`, `requir
 ## Asking the owner
 
 - Ask the owner in this chat before a call, a gift or any spend, unless the owner said otherwise. Ask in your own words, with no Chatbase tool.
-- Put the pending ask and the action you propose in the wake's `handoffNote`, complete the wake, and move on. Don't wait inside a wake.
-- When the owner answers, claim that run with `runId` and act, naming the approval in the step's `reason`.
+- Before you ask, log the ask with `chatbase_log_mission_step`, kind `owner_ask`, and save it with the action you propose in your handoff note with `chatbase_save_mission_handoff_note`. Then ask, complete the wake, and move on. Don't wait inside a wake.
+- When the owner answers, claim that run with `runId`, log their answer as another `owner_ask`, and act, naming the approval in the step's `reason`.
 - Use `chatbase_ask_mission_owner` only for questions the owner must answer in Chatbase.
 
 ## Handoff notes
 
-Write them for a stranger: what you did, what is waiting and on whom, and what to check first. The next session may be a fresh chat that knows only what Chatbase tells it.
+Write them for a stranger: what you did, what is waiting and on whom, and what to check first. The next session may be a fresh chat that knows only what Chatbase tells it. Save the note with `chatbase_save_mission_handoff_note` as you go: a session can be cut off mid-wake, and the next one gets only what you saved.
 
 ## Ending a run
 
@@ -126,7 +126,7 @@ The owner can enable Contacts enrichment, verify an outreach domain to send emai
 
 ## When a call is refused
 
-Call `chatbase_whoami` to see which scopes this connection has.
+Call `chatbase_whoami` to see which scopes this connection has. When a call says the Mission now runs on another app and your turn was released, stop working that run: nothing more you send for it is saved.
 
 ## Contact data
 
