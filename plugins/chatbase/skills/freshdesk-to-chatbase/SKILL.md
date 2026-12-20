@@ -14,7 +14,7 @@ Load `switch-to-chatbase` now and run it, with this skill as the vendor skill fo
 
 Write every read from these, not from memory:
 
-- Freshdesk's API reference gives each endpoint's parameters, paging, fields and limits: `https://developers.freshdesk.com/api/`. It is one page, with a section per resource. Read a resource's section before its first read.
+- Freshdesk's API reference gives each endpoint's parameters, paging, fields and limits: `https://developers.freshdesk.com/api/`. It is one long page, with a section per resource, and may not fetch whole. Look a section up when a read's answer differs from what this skill gives.
 - Where the API key is: `https://support.freshdesk.com/support/solutions/articles/215517-how-to-find-your-api-key`.
 - The placeholders of a canned response: `https://support.freshdesk.com/support/solutions/articles/52630-understanding-dynamic-content-and-placeholders`.
 - How Freshdesk archives tickets: `https://support.freshdesk.com/support/solutions/articles/212901-ticket-archiving`.
@@ -40,35 +40,34 @@ The paths and field names below come from version 2 of the API as its reference 
 Freshdesk gives each agent one personal API key, which acts with that agent's role. It has no read-only key, so a switch is kept to reads by the rules above.
 
 - Any agent's key reads the help center, companies, contacts and the tickets in that agent's ticket scope. The canned responses and the list of agents need an agent with admin privileges. Ask for an administrator's key.
-- The key lives in a curl config file that the user writes themselves, `~/.chatbase-switch/freshdesk.curl`. It holds one line, `user = "<key>:X"`: the key is the basic-auth user name and the password is any text.
-- Never open, print, copy or edit the file, never ask the user to paste the key, and never read the clipboard.
+- The key lives in a curl config file, `~/.chatbase-switch/freshdesk.curl`. The box line of "Connect" writes it, from what the user pastes into a box on their own screen. It holds one line, `user = "<key>:X"`: the key is the basic-auth user name and the password is any text.
+- Never open, print, copy or edit the file, never ask the user to paste the key into a message, and never read the clipboard.
 - No command carries `-v`, `--verbose`, `--trace`, `--trace-ascii` or `-i`, nor a `-K` or `--config` that points at any other file. The examples in Freshdesk's reference carry `-v` and `-u`: leave both out.
-- A key that was pasted into the conversation anyway is no longer safe. Have the user reset it in Freshdesk and write the file again.
+- A key that was pasted into the conversation anyway is no longer safe. Have the user reset it in Freshdesk, then open the box again.
 - The subdomain is no secret. Ask for it once, when the user has not given it, and keep it for the plan.
 
 ## Connect
 
 A switch from Freshdesk needs a tool that runs commands on the user's machine, with `curl` and either `jq` or `node`. With any missing, say so and end the switch.
 
-Do every step here yourself except the sign-in.
+The user copies the key and pastes it into a box. Do everything else here yourself, and give the user no command to run.
 
 1. **Get the subdomain.** The part before `.freshdesk.com` in the address the team signs in at.
-2. **Look for a sign-in.** `curl -sS -o /dev/null -w '%{http_code}' -K ~/.chatbase-switch/freshdesk.curl "https://<subdomain>.freshdesk.com/api/v2/agents/me"`. `200` means the key is there and good, so go to step 5. With no file, `curl` says so and sends nothing.
-3. **Start the wait.** When the tool that runs commands can run one in the background and bring you back when it ends, start this one in the background now: `m=$(mktemp); n=0; until [ ~/.chatbase-switch/freshdesk.curl -nt "$m" ] || [ $n -ge 360 ]; do sleep 5; n=$((n+1)); done; rm -f "$m"; curl -sS -o /dev/null -w '%{http_code}' -K ~/.chatbase-switch/freshdesk.curl "https://<subdomain>.freshdesk.com/api/v2/agents/me"`. It ends the moment the file is written anew, with the status of one read, or after 30 minutes. A file from an earlier try does not end it. It makes that read once, because Freshdesk counts failed sign-ins. It has to run in the background, because your turn ends on the sign-in message while it runs.
-4. **Hand the sign-in to the user.** End the turn with this message, every part of it, in the user's language. It is the whole of your answer, written out in full even when the app also shows a summary box or a button.
+2. **Look for a sign-in.** `curl -sS -o /dev/null -w '%{http_code}' -K ~/.chatbase-switch/freshdesk.curl "https://<subdomain>.freshdesk.com/api/v2/agents/me"`. `200` means the key is there and good, so go to step 5. With no file, `curl` prints no status, ends with an error and sends nothing.
+3. **Hand the key to the user.** End the turn with this message, every part of it, in the user's language. It is the whole of your answer, written out in full even when the app also shows a summary box or a button.
 
-    > Give me read access to Freshdesk, and I carry on by myself. Both steps are yours, because the API key must not pass through me.
+    > Give me read access to Freshdesk, and I carry on by myself. The API key must not pass through me, so you copy it and paste it into a box I open.
     >
-    > 1. Sign in to Freshdesk as an administrator. Click your profile picture at the top right and choose Profile Settings. On the right, click View API key, complete the captcha, and copy the key.
-    > 2. Run this line: `mkdir -p ~/.chatbase-switch && (umask 077; printf 'user = "%s:X"\n' "$(pbpaste)" > ~/.chatbase-switch/freshdesk.curl)`
-    >
-    > I am watching for the file and go on as soon as it is there. You do not need to reply.
+    > 1. Sign in to Freshdesk as an administrator. Click your profile picture at the top right and choose Profile Settings.
+    > 2. On the right, click View API key, complete the captcha, and copy the key. If it says your API key is disabled, go to Admin > Agents, open your own agent, choose Edit Agent, switch on API Key access and save, then come back.
+    > 3. Tell me it is copied. I then open a small box on your screen for you to paste it into. Do not paste it here.
+4. **Take the key.** When the user says the key is copied, run the box line yourself, with a time limit of ten minutes. It opens a box with a hidden field on the user's screen and writes what they paste there into the file. Tell them in one line that the box is open, and that it may sit behind another window.
 
-    The line in step 2 writes the clipboard into the file, and the message shows the one for a Mac. Put the line for the user's system in its place. On Linux, `wl-paste` takes the place of `pbpaste`, or `xclip -selection clipboard -o` where that is what the machine has. In PowerShell: `New-Item -ItemType Directory -Force "$HOME\.chatbase-switch" | Out-Null; 'user = "{0}:X"' -f (Get-Clipboard) | Set-Content -Encoding ascii "$HOME\.chatbase-switch\freshdesk.curl"`. Where the assistant's prompt box runs a line as a command, as a line that starts with `!` does in Claude Code, give the line in that form, with `! ` in front, and say that they type it into the message box. Anywhere else, say that they run it in their own terminal. Give the line as it is: it keeps the key off the screen and out of the shell's history.
+    `mkdir -p ~/.chatbase-switch && (umask 077; s=$(osascript -e 'text returned of (display dialog "Paste your Freshdesk API key" default answer "" with hidden answer with title "Chatbase switch" giving up after 540)' 2>/dev/null); case "$s" in ""|*[[:space:]]*) echo "no key entered";; *) if [ ${#s} -ge 15 ]; then printf 'user = "%s:X"\n' "$s" > ~/.chatbase-switch/freshdesk.curl && echo written; else echo "too short for a key: ${#s} characters"; fi;; esac)`
 
-    With no wait running, the message's last line asks them to say when they have run the line.
+    It prints `written`, `no key entered` or the count of characters, and never the key. On Linux, `s=$(zenity --password --title="Chatbase switch" 2>/dev/null || kdialog --password "Paste your Freshdesk API key")` fills `s` in its place. In PowerShell, `Get-Credential -UserName freshdesk -Message "Paste your Freshdesk API key as the password"` opens the box, its `GetNetworkCredential().Password` is the key, and `Set-Content -Encoding ascii` writes the same line to `$HOME\.chatbase-switch\freshdesk.curl`.
 
-    When the wait brings you back with `200`, or the user says they have run the line, go on with step 5. When the wait ends with no file, say so in one line and wait for the user. `401` means Freshdesk turned down what the clipboard held. Say that and no more, since it is all you have seen. Start the wait again, then ask them to copy the key again and to run the line straight away, before they copy anything else.
+    With `written`, run the check of step 2. `200`: go on with step 5. `401` means Freshdesk turned down what was pasted. Say that and no more, since it is all you have seen, then ask them to copy the key again and open the box again. With `no key entered`, say the box closed empty and open it again when they are ready.
 5. **Check.** `/agents/me`, printing `id`, `ticket_scope` and `contact.name`. Then `/account`, printing `account_name` and `account_domain`, and `/agents` with `per_page=1`, printing only its status.
     - `/account` is refused: the plan names the account by its subdomain.
     - `ticket_scope` is not `1`: the agent sees only some of the tickets. Say so in the Helpdesk plan.
@@ -150,7 +149,7 @@ The API has no list of tags. A tag is a name in the `tags` of a ticket, so the t
 
 ### Companies and contacts
 
-`/companies` first, 100 a page: print each one's `id` and `name`, and keep them to look up a contact's company. A company is `move` when a `move` contact names it in `company_id`, and otherwise `leave`, reason "no contact that moves". Then `/contacts`, 100 a page, which lists every contact that is neither blocked nor deleted: print `id`, `unique_external_id`, `name`, `email`, `phone`, `mobile`, `company_id`, `custom_fields` and the `company_id` of each entry of `other_companies`. Every contact is `move`.
+`/companies` first, 100 a page: print each one's `id` and `name`, and keep them to look up a contact's company. A company is `move` when a `move` contact names it in `company_id`, and otherwise `leave`, reason "no contact that moves". Then `/contacts`, 100 a page, which lists every contact that is neither blocked nor deleted: print `id`, `unique_external_id`, `name`, `email`, `phone`, `mobile`, `job_title`, `language`, `time_zone`, `address`, `company_id`, `custom_fields` and the `company_id` of each entry of `other_companies`. Every contact is `move`.
 
 The **contact key** is `unique_external_id`, or the contact's own `id` when `unique_external_id` is empty. Keep it beside each contact's `id`: tickets name a contact by `id`, in `requester_id`.
 
@@ -158,7 +157,7 @@ A contact becomes `chatbase_import_contacts` input:
 
 - `externalId` is the contact key, as text. `name` and `email` carry over. `phone` is `phone`, or `mobile` when `phone` is empty.
 - `company` is the `name` of the company in `company_id`, and `companyExternalId` is that `company_id`, as text. The line names any company under `other_companies`.
-- `customAttributes` is `custom_fields` as it is, without the empty values.
+- `customAttributes` is `custom_fields` as it is, then `job_title`, `language`, `time_zone` and `address` under those names, all without the empty values. A custom field keeps its value where it shares one of those names.
 - `emailRevoked` stays out, since the API gives no field for it.
 
 ### Macros
@@ -177,7 +176,7 @@ The `content_html` goes over as it is, but for its placeholders and images. A pl
 - `{{ticket.agent.name}}` is `{{human_agent.name}}`.
 - `{{ticket.id}}` is `{{ticket.number}}`.
 
-Any other placeholder, such as `{{ticket.subject}}`, `{{ticket.url}}`, `{{helpdesk_name}}` or one for a custom field, has no match. Write what it stands for in words, and note it on the macro's line. A Liquid tag, written `{% ... %}`, has no match either: take it out and say so on the line. An `<img>` stays out, counted on the line, and so does every file under `attachments`.
+Any other placeholder, such as `{{ticket.subject}}`, `{{ticket.url}}`, `{{helpdesk_name}}` or one for a custom field, has no match. Write its sentence again in plain words without it, so that `Thanks, {{helpdesk_name}} Support` becomes `Thanks, our support team`, and note it on the macro's line. A Liquid tag, written `{% ... %}`, has no match either: take it out and say so on the line. An `<img>` stays out, counted on the line, and so does every file under `attachments`.
 
 ### Teammates
 
@@ -191,7 +190,7 @@ Everything a customer sent Freshdesk is a ticket, whatever its channel, and its 
 
 The list has no total, so the count for the plan is what the pages hold. When page 51 holds a ticket, the count is past 5,000: stop there, ask as step 11 says, and start again from the time chosen. The list ends at page 300. When page 300 is full, go on with a new list whose `updated_since` is the last ticket's `updated_at`, and skip the ids already read.
 
-Print each ticket's `id`, `created_at`, `status`, `source`, `subject`, `requester_id`, and the `email` and `name` under `requester`.
+Print each ticket's `id`, `created_at`, `status`, `priority`, `source`, `subject`, `requester_id`, and the `email` and `name` under `requester`.
 
 Then, for each ticket that may move, up to five at a time, `/tickets/{id}`, printing its `description_text` and `tags`, and `/tickets/{id}/conversations`, 100 a page. Print of each conversation its `body_text`, `incoming`, `private`, `user_id` and `created_at`.
 
@@ -211,11 +210,12 @@ A ticket becomes `chatbase_import_tickets` input:
 - `externalId` is its `id`, prefixed `ticket-`.
 - `subject` is `subject`. With none, the first 80 characters of its first message.
 - `createdAt` is `created_at`, which is an ISO time already.
-- `statusCategory` comes from `status`. `2`, Open, is `on_you`, or `new` when no teammate has written in the ticket. `3`, Pending, is `on_customer`. `4`, Resolved, and `5`, Closed, are `closed`. Any other number is a status the account made: `on_customer` when its name says the team waits for the customer, and otherwise `on_hold`. The plan names each such status and what it becomes.
+- `statusCategory` comes from `status`. `2`, Open, is `on_you`, or `new` when the ticket has no conversation by a teammate, a private note counting as one. `3`, Pending, is `on_customer`. `4`, Resolved, is `resolved`. `5`, Closed, is `closed`. `6`, Waiting on Customer, is `on_customer`. `7`, Waiting on Third Party, is `on_hold`. Any other number goes by its name: `on_customer` when it says the team waits for the customer, `on_you` when it says the ticket is with the team or with the AI Agent, and otherwise `on_hold`. The plan names each status past `7` and what it becomes.
 - `customer` is the requester's `email` and `name`. `contactExternalId` is the contact key of the contact whose `id` is `requester_id`, and absent when the list of contacts lacks it.
+- `priority` comes from `priority`: `1` is `low`, `2` (Medium) is `normal`, `3` is `high` and `4` is `urgent`. Any other value leaves `priority` out.
 - `tags` are the names in `tags`. Past 19, the rest stay off and the line says so.
-- `messages` are the `description_text` first, when it holds text, at the ticket's `created_at`, then the conversations in the order of their `created_at`. A conversation whose `body_text` holds text becomes one message, and one with none is dropped.
+- `messages` are the `description_text` first, when it holds text, at the ticket's `created_at`, then the conversations in the order of their `created_at`, two of the same second in the API's order. A conversation whose `body_text` holds text becomes one message, and one with none is dropped.
 - The first message's `role` is `customer`, under the requester's name. For a ticket whose `source` is `10`, an outbound email, a teammate wrote it: `agent`, under "Teammate".
 - A conversation's `role` is the first that fits. `user_id` is the ticket's `requester_id`: `customer`. `private` is true: `note`. `incoming` is true: `customer`. Any other: `agent`.
 - The API has no mark for a reply the Freddy AI Agent wrote, so no message gets the role `ai`. Such a reply goes over as `agent`, and the Helpdesk plan says so.
-- `authorName` is the requester's name for the requester, and the `contact.name` of the agent whose `id` is `user_id` for an `agent` or a `note`. With none, "Customer" or "Teammate", by role.
+- `authorName` is the requester's name for the requester, and the `contact.name` of the agent whose `id` is `user_id` for an `agent` or a `note`. With none, as for a removed agent or the author of a trial's sample tickets, "Customer" or "Teammate", by role.
