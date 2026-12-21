@@ -25,6 +25,7 @@ One read, one write, one re-read.
 | Look of the chat (colors, avatar, brand) | `chatbase_update_agent_styles`, see Branding |
 | Voice | `voiceSettings` (merged into the current settings) and the `voice` values in `channelInstructions` |
 | Faster voice replies, or more languages and custom voices | `voiceSettings.mode`: `live` replies almost instantly but covers fewer languages (check the agent's `voiceSettings.transcriber.language` first); `classic` covers more languages and custom voices. `voiceSettings.liveVoice` picks the Live voice; `voiceSettings.liveInstructions` sets how it sounds (tone, pace, formality, emotion — not what it says) |
+| Agent cuts callers off, or takes too long to reply on calls | `voiceSettings.liveSpeechEagerness`, used when `voiceSettings.mode` is `live`. `low` gives callers time to finish, `high` replies sooner, `medium` is the default |
 
 3. Draft the smallest change. Every other rule stays word for word; don't turn three lines into an essay. `instructions` holds at most 30,000 characters.
 4. Show before/after of the changed lines only, and keep the full old value in the conversation so the user can undo.
