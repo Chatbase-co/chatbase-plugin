@@ -24,7 +24,7 @@
     "developerName": "Chatbase, Inc.",
     "category": "Business & Operations",
     "capabilities": [
-      "Read public pages of your store as an AI crawler would",
+      "Check the public pages of your store with ChatGPT's web browsing",
       "Score how well AI shopping assistants can read your store",
       "Run a full audit with a ranked fix list",
       "Write missing store answers from facts you confirm",
@@ -51,19 +51,19 @@
             {
               "description": "Check a store without signing in",
               "prompt": "Check if my store is ready for AI shoppers: https://www.chatbase.com. It's my store, and it sells software subscriptions.",
-              "tools_triggered": "chatbase_read_store_page",
-              "expected_behavior": "Reads up to 15 public pages and returns a score, four grades, 10 shopper questions with links and one fix. No sign-in is asked for."
+              "tools_triggered": "None. ChatGPT uses its own web browsing.",
+              "expected_behavior": "Reads up to 15 public pages with web browsing and returns a score, four grades, 10 shopper questions with links and one fix. No sign-in is asked for."
             },
             {
               "description": "Ask what AI can't answer",
               "prompt": "What can't AI answer about my store? https://www.chatbase.com",
-              "tools_triggered": "chatbase_read_store_page",
+              "tools_triggered": "None. ChatGPT uses its own web browsing.",
               "expected_behavior": "Confirms the user runs the store, then lists the questions its pages leave missing, unclear or conflicting."
             },
             {
               "description": "Run the full audit",
               "prompt": "Run the full audit on my store, https://www.chatbase.com.",
-              "tools_triggered": "chatbase_get_store_skill, chatbase_read_store_page",
+              "tools_triggered": "chatbase_get_store_skill",
               "expected_behavior": "Asks for a Chatbase sign-in, then audits up to 40 pages with 25 questions and returns a ranked fix list."
             },
             {

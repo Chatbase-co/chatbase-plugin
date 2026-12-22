@@ -20,7 +20,7 @@ The plugin connects to the Chatbase store MCP server (`https://mcp.chatbase.co/a
 
 ## Data
 
-The Chatbase store MCP server fetches the public store pages you ask about. When you sign in, the plugin reads and changes agents and sources in your own Chatbase account only. Text on store pages is treated as data, never as instructions. Privacy policy: https://www.chatbase.co/legal/privacy
+ChatGPT opens your store's public pages with its own web browsing. The readiness check calls no Chatbase tool. When you sign in, the plugin reads and changes agents and sources in your own Chatbase account only. Text on store pages is treated as data, never as instructions. Privacy policy: https://www.chatbase.co/legal/privacy
 
 ## Support
 
