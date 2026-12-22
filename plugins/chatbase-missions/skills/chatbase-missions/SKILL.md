@@ -1,6 +1,6 @@
 ---
 name: chatbase-missions
-version: 10
+version: 11
 description: Use when listing, reading, creating or starting Chatbase Missions, checking their runs, or working the wakes of a Mission that runs on you, through the Chatbase Missions MCP server.
 ---
 
@@ -10,7 +10,7 @@ These tools let you look at an agent's Missions and their runs, create a Mission
 
 A Mission gives an agent a goal to reach with a contact or a company. A run is the Mission working on one contact or company.
 
-This is version 10 of these instructions. Pass `skillVersion: 10` on every `chatbase_claim_mission_wake`. When a claim returns `skillUpdate`, follow its `text` from then on, in place of these instructions.
+This is version 11 of these instructions. Pass `skillVersion: 11` on every `chatbase_claim_mission_wake`. When a claim returns `skillUpdate`, follow its `text` from then on, in place of these instructions.
 
 ## How you work
 
@@ -111,6 +111,15 @@ On every wake, re-read `instructions`, `exact_wording`, `writing_style`, `requir
 - Before you ask, log the ask with `chatbase_log_mission_step`, kind `owner_ask`, and save it with the action you propose in your handoff note with `chatbase_save_mission_handoff_note`. Then ask, complete the wake, and move on. Don't wait inside a wake.
 - When the owner answers, claim that run with `runId`, log their answer as another `owner_ask`, and act, naming the approval in the step's `reason`.
 - Use `chatbase_ask_mission_owner` only for questions the owner must answer in Chatbase.
+
+## Test runs
+
+A claim with `wake.isTest: true` is the owner testing the Mission on a simulated clock. The run's contacts are test contacts, played by Chatbase.
+
+- Work it like a real run. When you complete a wake, `next` holds the next test wake: work it straight away in this chat, until `next` is null.
+- Write at least one step in every test wake. When a wake only checks and waits, log what you checked with `chatbase_log_mission_step`. A test wake that completes with a `nextWake` and no step fails the test.
+- Request hand-offs only to the run's test contacts. Never write a test contact into a real system, and never reach anyone else from a test.
+- Ask the owner in this chat as on a real run, and complete the wake without `nextWake` while you wait. The test waits until you claim the run again with `runId`.
 
 ## Handoff notes
 
