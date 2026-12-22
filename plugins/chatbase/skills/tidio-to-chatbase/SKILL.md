@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Tidio to Chatbase
 
-The vendor skill for Tidio and its AI agent, Lyro. A switch reads Tidio through Tidio's REST APIs with `curl`: the OpenAPI at `https://api.tidio.com` and, for the text of tickets, the Analytics API at `https://taa.data.tidio.com`. The key pair is the user's, kept in a curl config file that they write on their machine. `curl` with that file is the only way a switch reaches Tidio, even when the assistant has a Tidio connector or MCP.
+The vendor skill for Tidio and its AI agent, Lyro. A switch reads Tidio through Tidio's REST APIs with `curl`: the OpenAPI at `https://api.tidio.com` and, for the text of tickets, the Analytics API at `https://taa.data.tidio.com`. The key pair is the user's, kept in a curl config file on their machine. `curl` with that file is the only way a switch reaches Tidio, even when the assistant has a Tidio connector or MCP.
 
 Load `switch-to-chatbase` now and run it, with this skill as the vendor skill for Tidio. Its step 1 is done, because this skill is already loaded.
 
@@ -28,7 +28,7 @@ The paths and field names below come from version 1 of the Tidio OpenAPI and fro
 - Print only the fields a kind's section names, through `jq`, or `node` where `jq` is missing. A failed OpenAPI read answers `{"errors":[{"code":...,"message":...}]}`: have the filter print `errors` when it is there. An email address stays out of the conversation, except the contact and ticket emails the Helpdesk branch carries in its calls.
 - OpenAPI lists are paged by cursor. The next page is the same read with `cursor=` and the `meta.cursor` of the answer, until `meta.cursor` is `null`. Read every page. `/lyro/guidances`, `/lyro/audiences`, `/tickets/tags` and the other settings reads are not paged.
 - Tags, contacts, operators, tickets and chats are read only by the Helpdesk branch, under "Helpdesk kinds" below. Departments, contact property definitions, ticket custom fields, viewed pages and products are never read.
-- `401`: Tidio turned the key pair down. Go back to step 3 of "Connect".
+- `401`: Tidio turned the key pair down. Go back to step 2 of "Connect".
 - `403`, code `api_access_disabled`: API access is off for the project, or the plan lacks that endpoint, as with the Help Center. The kind gets one `leave` line, reason "Tidio refused the read", and the switch carries on.
 - `429`, code `too_many_requests`: the per-minute limit, 300 requests on a paid plan and 60 on Free. Wait the seconds `Retry-After` gives and run the read again. Run reads five at a time on a paid plan and one at a time on Free.
 - `429`, code `plan_rate_limit_exceeded`: the Free plan's 2,000 requests per 30 days are spent, and `Retry-After` may be days. Do not wait. Reading stops there. What was read keeps its lines, and every kind not read yet gets one `leave` line, reason "Tidio's Free plan request limit reached". The plan says when the limit renews, and that the user asks to continue the switch then, or after upgrading Tidio.
@@ -36,35 +36,32 @@ The paths and field names below come from version 1 of the Tidio OpenAPI and fro
 
 ## The key pair
 
-The key pair is the user's to handle, from copying it to writing the file. It is a Client ID that starts with `ci_` and a Client Secret that starts with `cs_`, and the file `~/.chatbase-switch/tidio.curl` holds each as one `header` line. On Windows the file is `$HOME\.chatbase-switch\tidio.curl` and the command is `curl.exe`.
+The key pair is a Client ID that starts with `ci_` and a Client Secret that starts with `cs_`. It lives in a curl config file, `~/.chatbase-switch/tidio.curl`, as one `header` line each. The box line of "Connect" writes it, from what the user pastes into two boxes on their own screen. On Windows the file is `$HOME\.chatbase-switch\tidio.curl` and the command is `curl.exe`.
 
-- Neither value enters the conversation. Never ask the user to paste one, read the clipboard, or open, print, copy or edit the file.
+- Neither value enters the conversation. Never ask the user to paste one there, read the clipboard, or open, print, copy or edit the file.
 - No command carries `-v`, `--verbose`, `--trace`, `--trace-ascii`, `-i`, or a `-K` or `--config` that points at another file. `-D -` with `-o /dev/null` prints the response's headers only, and is used where this skill says.
-- A value that was pasted into the conversation anyway is no longer safe. Have the user disable that key in Tidio, generate a new pair and write the file again.
+- A value that was pasted into the conversation anyway is no longer safe. Have the user disable that key in Tidio and generate a new pair, then open the boxes again.
 
 ## Connect
 
 A switch from Tidio needs a tool that runs commands on the user's machine, with `curl` 7.84 or later and `jq` or `node`. With any missing, say so and end the switch.
 
-Do every step here yourself except writing the file.
+The user copies the two values and pastes each into a box. Do everything else here yourself, and give the user no command to run.
 
-1. **Look for the file.** `[ -s ~/.chatbase-switch/tidio.curl ] && curl -sS -K ~/.chatbase-switch/tidio.curl -H 'Accept: application/json; version=1' -o /dev/null -w '%{http_code}' https://api.tidio.com/project`. `200` means the key pair works, so go to step 4. No file, or any other code, means the user writes it.
-2. **Start the wait.** When the tool that runs commands can run one in the background and bring you back when it ends, start this one in the background now: `f=~/.chatbase-switch/tidio.curl; m=$(mktemp); n=0; until { [ -s "$f" ] && [ "$f" -nt "$m" ]; } || [ $n -ge 360 ]; do sleep 5; n=$((n+1)); done; rm -f "$m"; c=000; t=0; while [ -s "$f" ] && [ "$c" != 200 ] && [ $t -lt 12 ]; do sleep 10; c=$(curl -sS -K "$f" -H 'Accept: application/json; version=1' -o /dev/null -w '%{http_code}' https://api.tidio.com/project); t=$((t+1)); done; echo "$c"`. It waits up to 30 minutes for the file to be written anew, then tries the key pair up to 12 times, since each try counts against Tidio's limit. A file that Tidio turned down in step 1 does not end the wait.
-3. **Hand the key pair to the user.** Open the page for them when a command here can: `open` on a Mac, `xdg-open` on Linux or `start` on Windows, followed by `https://www.tidio.com/panel/settings/developer`. Then end the turn with this message, every part of it, in the user's language. It is the whole of your answer.
+1. **Look for the file.** `[ -s ~/.chatbase-switch/tidio.curl ] && curl -sS -K ~/.chatbase-switch/tidio.curl -H 'Accept: application/json; version=1' -o /dev/null -w '%{http_code}' https://api.tidio.com/project`. `200` means the key pair works, so go to step 4. No file, or any other code, means the user gives the key pair.
+2. **Hand the key pair to the user.** Open the page for them when a command here can: `open` on a Mac, `xdg-open` on Linux or `start` on Windows, followed by `https://www.tidio.com/panel/settings/developer/openApi`. Then end the turn with this message, every part of it, in the user's language. It is the whole of your answer, written out in full even when the app also shows a summary box or a button.
 
-    > Give me read access to Tidio, and I carry on by myself. The steps are yours, because the keys must not pass through me.
+    > Give me read access to Tidio, and I carry on by myself. The keys must not pass through me, so you copy them and paste them into boxes I open.
     >
-    > 1. In the Tidio page I opened, go to Developer > OpenAPI and choose Generate API Key. Only the project's owner or an admin sees this section.
-    > 2. Copy the Client ID, the value that starts with `ci_`. Then run this line: `mkdir -p ~/.chatbase-switch && (umask 077; printf 'header = "X-Tidio-Openapi-Client-Id: %s"\n' "$(pbpaste)" > ~/.chatbase-switch/tidio.curl)`
-    > 3. Copy the Client Secret, the value that starts with `cs_`. Then run this line: `printf 'header = "X-Tidio-Openapi-Client-Secret: %s"\n' "$(pbpaste)" >> ~/.chatbase-switch/tidio.curl`
-    >
-    > I am watching for the file and go on as soon as Tidio accepts it. You do not need to reply.
+    > 1. In the Tidio page I opened, go to Developer > Tidio APIs and choose Generate API key. Only the project's owner or an admin sees this section.
+    > 2. Keep the page open with the Client ID and the Client Secret on it, and tell me you are there. I then open two small boxes on your screen, one after the other, for you to paste each value into. Do not paste them here.
+3. **Take the key pair.** When the user says they are there, run the box line yourself, with a time limit of ten minutes. It opens a box with a hidden field for the Client ID and, once that one closes, a second for the Client Secret, and writes what they paste there into the file. Tell them in one line that the first box is open, that the second follows it, and that a box may sit behind another window.
 
-    Each line takes one value from the clipboard, and the message shows the lines for a Mac. Put the lines for the user's system in their place. On Linux, `wl-paste` stands where `pbpaste` does, or `xclip -selection clipboard -o` where that is what the machine has. In PowerShell the two lines are `New-Item -ItemType Directory -Force "$HOME\.chatbase-switch" | Out-Null; 'header = "X-Tidio-Openapi-Client-Id: ' + (Get-Clipboard) + '"' | Set-Content "$HOME\.chatbase-switch\tidio.curl"` and `'header = "X-Tidio-Openapi-Client-Secret: ' + (Get-Clipboard) + '"' | Add-Content "$HOME\.chatbase-switch\tidio.curl"`. Where the assistant's prompt box runs a line as a command, as a line that starts with `!` does in Claude Code, give each line in that form, with `! ` in front, and say that they type it into the message box. Anywhere else, say that they run it in their own terminal. Give the lines as they are: they keep the values off the screen and out of the shell's history.
+    `mkdir -p ~/.chatbase-switch && (umask 077; box() { osascript -e "text returned of (display dialog \"$1\" default answer \"\" with hidden answer with title \"Chatbase switch\" giving up after 280)" 2>/dev/null | tr -d '[:space:]'; }; i=$(box "Paste your Tidio Client ID, the value that starts with ci_"); s=$(box "Now paste your Tidio Client Secret, the value that starts with cs_"); case "$i" in ci_?*) :;; "") echo "first box: empty";; *) echo "first box: ${#i} characters, not a Client ID";; esac; case "$s" in cs_?*) :;; "") echo "second box: empty";; ci_*) echo "second box: the Client ID again";; *) echo "second box: ${#s} characters, not a Client Secret";; esac; case "$i|$s" in *\"*) echo "a value holds a quote";; ci_?*\|cs_?*) printf 'header = "X-Tidio-Openapi-Client-Id: %s"\nheader = "X-Tidio-Openapi-Client-Secret: %s"\n' "$i" "$s" > ~/.chatbase-switch/tidio.curl && echo written;; esac)`
 
-    With no wait running, the message's last line asks them to say when both lines have run.
+    It prints `written`, or what was wrong with a box, and never a value. An empty box was closed, cancelled or left for five minutes. On Linux, `zenity --password --title="Chatbase switch" 2>/dev/null || kdialog --password "$1"` stands in the `box` function where `osascript` does. In PowerShell, `Get-Credential -UserName tidio -Message "Paste your Tidio Client ID as the password"` opens a box, its `GetNetworkCredential().Password` is the value, a second one takes the Client Secret, and `Set-Content -Encoding ascii` writes the same two lines to `$HOME\.chatbase-switch\tidio.curl`.
 
-    When the wait prints `200`, or the user says the lines have run, go on with step 4. When it prints `401`, Tidio turned down what the file holds. Say that and no more, start the wait again, and ask them to run both lines again, each straight after copying its value. When it prints `000` or another code, say so in one line and wait for the user.
+    With `written`, run the check of step 1. `200`: go on with step 4. `401` means Tidio turned down what was pasted. Say that and no more, since it is all you have seen, then ask them to say when they are ready and open the boxes again. With anything else printed, pass on what it says about the box and open the boxes again when they are ready. With `000` or another code, say so in one line and wait for the user.
 4. **Check.** `/project`, printing `project_id` and `status`. Then the same read once more with `-o /dev/null -D -` in place of the pipe, piped into `grep -i '^x-ratelimit'`. An `X-RateLimit-Plan-Remaining` header means the project is on Tidio's Free plan or a free trial: keep its number and the time in `X-RateLimit-Plan-Reset`.
 
 Done when `/project` has returned a `project_id`.
@@ -73,7 +70,7 @@ The `project_id` is the workspace's name for the plan, since Tidio's API gives t
 
 On the Free plan, count the reads the switch needs before the plan: one per list page and one per article that moves, and in the Helpdesk branch one per contact that has an email. When that is more than the requests left, say so in the plan, with how far the switch gets and when the limit renews. The switch reads in the order of the sections below.
 
-The report's Next list ends with two steps for the user: delete `~/.chatbase-switch/tidio.curl`, and disable the key pair in Tidio under Settings > Developer > OpenAPI.
+The report's Next list ends with two steps for the user: delete `~/.chatbase-switch/tidio.curl`, and disable the key pair in Tidio under Settings > Developer > Tidio APIs.
 
 ## Kinds and their fates
 
@@ -83,7 +80,7 @@ When taking stock ends with no `move` line, the switch ends at the plan: it crea
 
 ### Help Center articles
 
-`/help-center/sites` lists the project's Help Centers. Print each one's `id`, `name`, `domain` and `status`, and the `language` and `is_primary` of each entry of `languages`. Then `/help-center/sites/{siteId}/articles` for each site, printing each article's `id` and, per entry of `translations`, the `language`, `status`, `visibility`, `title` and `used_by.lyro`. Then `/help-center/articles/{articleId}` for each article that moves, printing the `title` and `body_html` of the one translation that moves.
+`/help-center/sites` lists the project's Help Centers. Print each one's `id`, `name`, `domain` and `status`, and the `language` and `is_primary` of each entry of `languages`. Then `/help-center/sites/{siteId}/articles` for each site, printing each article's `id` and, per entry of `translations`, the `language`, `status`, `visibility`, `title` and `used_by.lyro`. A draft's `title` is null, and its name is in `draft.title`. Then `/help-center/articles/{articleId}` for each article that moves, printing the `title` and `body_html` of the one translation that moves.
 
 One line per translation, with the first fate that fits.
 
@@ -105,7 +102,8 @@ Name the internal articles apart in the plan. They are hidden from visitors, and
 - A pair Lyro uses with no text: `leave`, reason "empty".
 - The pairs Lyro does not use: one `leave` line with their count, reason "not used by Lyro".
 - A pair under a website folder gets no line. It is a page of that website, which Chatbase crawls again.
-- A folder of any `type` other than `website`, such as `pdf_file`, `zendesk_hc` or `external_html`: `leave`, reason "only its question and answer pairs can be read". Its pairs move by the rules above, and the plan names the folder so the user can add the file or site to Chatbase themselves.
+- A folder of `type` `resource_center` gets no line. It is a Help Center article Lyro uses, and the article moves under "Help Center articles".
+- A folder of any other `type` than `website`, such as `pdf_file`, `zendesk_hc` or `external_html`: `leave`, reason "only its question and answer pairs can be read". Its pairs move by the rules above, and the plan names the folder so the user can add the file or site to Chatbase themselves.
 
 ### Synced websites
 
@@ -175,7 +173,7 @@ The **contact key** is `distinct_id`, or the contact's own `id` when `distinct_i
 A contact becomes `chatbase_import_contacts` input:
 
 - `externalId` is the contact key.
-- `name` is `first_name` and `last_name` with a space between, or the one that is there. `email` and `phone` carry over.
+- `name` is `first_name` and `last_name` with a space between, or the one that is there. `email` and `phone` carry over, each left out when empty.
 - `customAttributes` holds each entry of `properties` as its `name` and `value`, then `language`, `country` and `city`, without the empty values.
 - `emailRevoked` is true when `email_consent` is `unsubscribed`.
 - No `company` and no `companyExternalId`.
@@ -192,9 +190,9 @@ Tidio's API has no read for canned responses. One `leave` line, reason "Tidio's 
 
 Tidio holds two kinds: tickets, and the chat each contact has had.
 
-**Tickets.** `/tickets` lists every ticket, without its messages. Print each one's `id`, `subject`, `contact_id`, `contact_email` and `status`. Their number is the tickets' count for the plan.
+**Tickets.** `/tickets` lists every ticket, without its messages. Print each one's `id`, `subject`, `contact_id`, `contact_email`, `status` and `priority`. Their number is the tickets' count for the plan.
 
-`/tickets/{ticketId}` gives a ticket's messages without their text, so a switch does not read it. The text is in the Analytics API, which is on Tidio's paid plans only and has its own switch in Tidio. Check it once: `https://taa.data.tidio.com/whoami`, printing the status code, then `/ticket_details?select=ticket_id&order=ticket_id.asc&limit=1`. When `/whoami` is not `200`, or the second read answers `[]` while `/tickets` lists tickets, every ticket is `leave`, reason "Tidio's API gives a ticket's messages without their text". The plan passes on what opens them: on a paid Tidio plan, the owner or an admin switches on Analytics data access under Developer > Tidio APIs, the data arrives the next day at about 10:00 UTC, and the user asks for the tickets again then.
+`/tickets/{ticketId}` gives a ticket's messages without their text, so a switch does not read it. The text is in the Analytics API, which is on Tidio's paid plans only and has its own switch in Tidio. Check it once: `https://taa.data.tidio.com/whoami`, printing the status code, and when that is `200`, `/ticket_details?select=ticket_id&order=ticket_id.asc&limit=1`. When `/whoami` is not `200`, or the second read answers `[]` while `/tickets` lists tickets, every ticket is `leave`, reason "Tidio's API gives a ticket's messages without their text". The plan passes on what opens them: on a paid Tidio plan, the owner or an admin switches on Analytics data access under Developer > Tidio APIs, the data arrives the next day at about 10:00 UTC, and the user asks for the tickets again then.
 
 With Analytics answering, three more reads:
 
@@ -213,8 +211,9 @@ A ticket becomes `chatbase_import_tickets` input:
 
 - `externalId` is `ticket-` and its `id`.
 - `subject` is `subject`. With none, the first 80 characters of its first message.
-- `createdAt` is `created_at` from `ticket_details` as an ISO time. A time with no zone is UTC.
+- `createdAt` is `created_at` from `ticket_details` as a UTC time that ends in `Z`. A time with no zone is UTC, and Chatbase turns down a time that ends in `+00:00`, so write `Z` in its place, here and on every message.
 - `statusCategory` comes from `status` in `/tickets`: `open` is `on_you`, `pending` is `on_customer`, `solved` is `closed`.
+- `priority` comes from `priority` in `/tickets`: `low`, `normal` and `urgent` carry over. Any other value leaves `priority` out.
 - `customer` is `contact_email` and the name of the contact whose `id` is `contact_id`. `contactExternalId` is that contact's contact key, and absent when the contacts list lacks it.
 - `tags` are the names in `tags`, a text that holds the ticket's list of tags. Read it as JSON when it parses, and split it at commas when it does not. A value that is a tag's `id` in `/tickets/tags` becomes that tag's `name`. Past 19, the rest stay off and the line says so.
 - `messages` are its rows in order, each with `time_sent` as its `createdAt`. A row with no `message_content` is dropped. Content that holds HTML goes over as plain text.
@@ -233,7 +232,7 @@ A chat becomes `chatbase_import_tickets` input:
 
 - `externalId` is `chat-` and the contact's `id`.
 - `subject` is the first 80 characters of the first message that is kept.
-- `createdAt` is that message's `created_at`.
+- `createdAt` is that message's `created_at` as a UTC time that ends in `Z`. Tidio ends these times in `+00:00`, which Chatbase turns down, so write `Z` in its place.
 - `statusCategory` is `closed`, since Tidio's API gives a chat no status. The plan says that an open chat arrives closed.
 - `customer` is the contact's `email` and name, and `contactExternalId` its contact key.
 - No `tags`, since Tidio's API gives a chat none.
