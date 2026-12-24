@@ -50,6 +50,7 @@
   },
   "extensions": {
     "com.openai": {
+      "onboardingSkill": "./skills/chatbase-missions-onboarding/SKILL.md",
       "review": {
         "test_cases": {
           "positive": [
