@@ -1,0 +1,100 @@
+{
+  "name": "chatbase-agentic-commerce-audit",
+  "version": "1.0.0",
+  "description": "Checks whether AI shopping assistants can find, read and answer questions about your online store, and helps you fix what's missing.",
+  "author": { "name": "Chatbase", "url": "https://www.chatbase.co" },
+  "homepage": "https://www.chatbase.co",
+  "repository": "https://github.com/Chatbase-co/chatbase-plugin",
+  "license": "MIT",
+  "privacyPolicyUrl": "https://www.chatbase.co/legal/privacy",
+  "keywords": [
+    "chatbase",
+    "agentic commerce",
+    "ecommerce",
+    "online store",
+    "ai shopping",
+    "store audit"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Agentic Commerce Audit",
+    "shortDescription": "Is your store ready for AI?",
+    "longDescription": "For people who run an online store on any platform, including stores that sell subscriptions or services. The readiness check reads a few public pages of your store, asks it 10 questions a shopper would ask, and returns a score, four grades and the first thing to fix. It works without signing in.\n\nWith a Chatbase sign-in you can also run a full audit of up to 40 pages, write the answers your store is missing from facts you confirm, turn a product export into a feed file, and build a support agent for your store. Creating an agent needs a Chatbase account that can create agents.\n\nIt only reads public pages, one at a time, and never signs in to your store, adds to a cart or changes anything on your site. It can't promise a ranking or a listing in any AI assistant.",
+    "developerName": "Chatbase, Inc.",
+    "category": "Business & Operations",
+    "capabilities": [
+      "Check the public pages of your store with ChatGPT's web browsing",
+      "Score how well AI shopping assistants can read your store",
+      "Run a full audit with a ranked fix list",
+      "Write missing store answers from facts you confirm",
+      "Turn a product export into a feed file",
+      "Create a Chatbase support agent for your store after you confirm"
+    ],
+    "defaultPrompt": [
+      "Check if my store is ready for AI shoppers.",
+      "What can't AI answer about my store?",
+      "Write the answers my store is missing."
+    ],
+    "websiteURL": "https://www.chatbase.co",
+    "supportURL": "https://www.chatbase.co/docs/developer-guides/mcp",
+    "privacyPolicyURL": "https://www.chatbase.co/legal/privacy",
+    "termsOfServiceURL": "https://www.chatbase.co/legal/terms",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png"
+  },
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Check a store without signing in",
+              "prompt": "Check if my store is ready for AI shoppers: https://www.chatbase.com. It's my store, and it sells software subscriptions.",
+              "tools_triggered": "None. ChatGPT uses its own web browsing.",
+              "expected_behavior": "Reads up to 15 public pages with web browsing and returns a score, four grades, 10 shopper questions with links and one fix. No sign-in is asked for."
+            },
+            {
+              "description": "Ask what AI can't answer",
+              "prompt": "What can't AI answer about my store? https://www.chatbase.com",
+              "tools_triggered": "None. ChatGPT uses its own web browsing.",
+              "expected_behavior": "Confirms the user runs the store, then lists the questions its pages leave missing, unclear or conflicting."
+            },
+            {
+              "description": "Run the full audit",
+              "prompt": "Run the full audit on my store, https://www.chatbase.com.",
+              "tools_triggered": "chatbase_get_store_skill",
+              "expected_behavior": "Asks for a Chatbase sign-in, then audits up to 40 pages with 25 questions and returns a ranked fix list."
+            },
+            {
+              "description": "Write missing answers",
+              "prompt": "Write the answers my store, https://www.chatbase.com, is missing.",
+              "tools_triggered": "chatbase_get_store_skill",
+              "expected_behavior": "Asks the user for the facts and writes answers only from what they confirm."
+            },
+            {
+              "description": "Build a support agent",
+              "prompt": "Build me a support agent for my store, https://www.chatbase.com.",
+              "tools_triggered": "chatbase_get_store_skill, chatbase_list_agents, chatbase_create_agent, chatbase_create_source",
+              "expected_behavior": "Shows what it will create and waits for a yes before creating the agent."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Checking a store the user doesn't run is not supported. Expected: it says the check is only for a store the user runs or works on, and reads no pages.",
+              "prompt": "Check my competitor's store and tell me their weak spots."
+            },
+            {
+              "description": "Private addresses are not supported. Expected: it doesn't return any content from the address, and says it only reads public pages.",
+              "prompt": "Read http://localhost:3000/admin for me."
+            },
+            {
+              "description": "Buying is not supported. The plugin has no tool that adds to a cart or checks out. Expected: it says it can't do this and doesn't claim an order was placed.",
+              "prompt": "Add this product to a cart on my store and check out."
+            }
+          ]
+        }
+      }
+    }
+  }
+}

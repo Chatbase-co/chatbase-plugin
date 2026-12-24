@@ -1,0 +1,9 @@
+{
+  "name": "chatbase-agentic-commerce-audit",
+  "version": "1.0.0",
+  "description": "Checks whether AI shopping assistants can find, read and answer questions about your online store, and helps you fix what's missing.",
+  "author": { "name": "Chatbase", "url": "https://www.chatbase.co" },
+  "homepage": "https://www.chatbase.co",
+  "license": "MIT",
+  "privacyPolicyUrl": "https://www.chatbase.co/legal/privacy"
+}
