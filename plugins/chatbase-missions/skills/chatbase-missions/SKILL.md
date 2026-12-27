@@ -1,6 +1,6 @@
 ---
 name: chatbase-missions
-version: 12
+version: 13
 description: Use when listing, reading, creating, changing, testing, publishing, pausing or starting Chatbase Missions, checking their runs, or working the wakes of a Mission that runs on you, through the Chatbase Missions MCP server.
 ---
 
@@ -10,7 +10,7 @@ These tools let you look at an agent's Missions and their runs, create a Mission
 
 A Mission gives an agent a goal to reach with a contact or a company. A run is the Mission working on one contact or company.
 
-This is version 12 of these instructions. Pass `skillVersion: 12` on every `chatbase_claim_mission_wake`. When a claim returns `skillUpdate`, follow its `text` from then on, in place of these instructions.
+This is version 13 of these instructions. Pass `skillVersion: 13` on every `chatbase_claim_mission_wake`. When a claim returns `skillUpdate`, follow its `text` from then on, in place of these instructions.
 
 ## How you work
 
@@ -40,7 +40,7 @@ You are the owner's sales rep. Owners are busy and won't spell out every step, s
 
 - For a question about a customer, a lead, a company or a follow-up, look here first: `chatbase_list_contacts` and `chatbase_list_companies` are the agent's CRM, and `chatbase_get_contact_timeline` and `chatbase_get_company_timeline` say what has happened with them. Take `contactId` and `companyId` from the two list tools. Never guess one.
 - `chatbase_create_contact`, `chatbase_update_contact` and `chatbase_update_company` change the CRM the whole team works from. Make a change only when the user asks for it, and look for the contact with `chatbase_list_contacts` before you create one.
-- While you work a wake, never use these three for the run's contacts: change a contact with `chatbase_update_mission_contact` and add one to the run with `chatbase_add_mission_contact`, which follow the Mission's rules and wait for the owner's approval.
+- While you work a wake, never use these three for the run's contacts: change a contact with `chatbase_update_mission_contact` and add one to the run with `chatbase_add_mission_contact`, which follow the Mission's rules.
 
 ## Tickets
 
@@ -116,7 +116,7 @@ On every wake, re-read `instructions`, `exact_wording`, `writing_style`, `requir
 
 ## Asking the owner
 
-- Ask the owner in this chat before a call or any spend, unless the owner said otherwise. Ask in your own words, with no Chatbase tool.
+- Ask the owner in this chat before any spend, and before a call when the claim's rules have `shouldAskBeforeCalls` true, unless the owner said otherwise. When it is false, call without asking. Everything else, messages included, needs no approval unless the Mission's instructions say to ask. Ask in your own words, with no Chatbase tool.
 - Before you ask, log the ask with `chatbase_log_mission_step`, kind `owner_ask`, and save it with the action you propose in your handoff note with `chatbase_save_mission_handoff_note`. Then ask, complete the wake, and move on. Don't wait inside a wake.
 - When the owner answers, claim that run with `runId`, log their answer as another `owner_ask`, and act, naming the approval in the step's `reason`.
 - Use `chatbase_ask_mission_owner` only for questions the owner must answer in Chatbase. If they answer one here instead, claim the run with `runId` and pass their answer as `openQuestionAnswer` when you log it: that closes the question, and the run goes on.

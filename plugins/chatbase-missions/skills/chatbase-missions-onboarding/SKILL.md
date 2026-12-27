@@ -182,7 +182,8 @@ Every time this runs:
    another run, even if they appear earlier in this conversation. Pass
    back a contextCursor only if you got it for this same run earlier in
    this conversation.
-4. Before a call or any spend, log the ask with
+4. Before any spend, and before a call when the claim's rules have
+   shouldAskBeforeCalls true, log the ask with
    chatbase_log_mission_step (kind owner_ask) and save it in the handoff
    note with chatbase_save_mission_handoff_note, then ask me here and
    don't take the action until I approve. Finish the wake with a handoff
