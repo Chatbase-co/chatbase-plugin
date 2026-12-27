@@ -1,6 +1,6 @@
 # Chatbase Missions
 
-Create Chatbase Missions and follow their runs from ChatGPT. A Mission gives your Chatbase AI agent a goal to reach with a contact or a company, and a run is the Mission working on one of them. Ask in plain words and the assistant reads your Missions and runs, or drafts a new Mission for you.
+Build Chatbase Missions, change them and follow their runs from ChatGPT. A Mission gives your Chatbase AI agent a goal to reach with a contact or a company, and a run is the Mission working on one of them. Ask in plain words and the assistant reads your Missions and runs, drafts a new Mission, or helps you test and publish one.
 
 ## What you can ask
 
@@ -10,9 +10,14 @@ Create Chatbase Missions and follow their runs from ChatGPT. A Mission gives you
 | Read one Mission | "What is the goal of the trial follow-up Mission, and what counts as success?" |
 | Check its runs | "Which runs are waiting for approval?", "which runs reached the goal this week?" |
 | Look into one run | "Why did the run for dana@example.com stop?", "when does it wake next?" |
-| Create a Mission | "Draft a Mission that follows up with trial signups" |
+| Build a Mission | "Help me build a Mission for my business", "draft a Mission that follows up with trial signups" |
+| Change a Mission | "Send the reminder after 5 days", "turn WhatsApp off for the trial follow-up Mission" |
+| Test and publish it | "Test it on my email", "publish it", "pause the trial follow-up Mission" |
+| Decide a waiting message | "Show me the message that waits for approval", "approve it" |
 
-A new Mission is a draft unless you ask to publish it, and the assistant confirms with you before publishing. A Mission created here runs in manual mode, so every message waits for a teammate's approval in Chatbase. This plugin cannot change or stop an existing Mission or run.
+A new Mission is a draft unless you ask to publish it, and the assistant confirms with you before it changes, tests or publishes one. A test sends real messages, so use an address or number of your own. A new Mission starts in manual mode, so every message waits for a teammate's approval.
+
+Automatic mode, budgets, credit limits and approval settings change only in Chatbase, and that is where you connect email, WhatsApp and phone numbers. This plugin cannot delete a Mission.
 
 ## Sign in
 

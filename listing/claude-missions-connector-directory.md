@@ -11,7 +11,7 @@ This is the copy for a new **MCP connector** submission in Claude's directory. T
 
 ## Before submitting
 
-- All eleven tools were called through the MCP Inspector on 2026-12-09 with the reviewer account, and all passed. Step 8 asks you to confirm this.
+- Call every tool through the MCP Inspector with the reviewer account. Step 8 asks you to confirm this. The last check, on 2026-12-09, covered only the eleven tools the server had then.
 
 ## 1. Connection
 
@@ -23,21 +23,16 @@ One URL for every user. Leave **Users connect to different URLs** off.
 
 ## 2. Tools
 
-Eleven tools sync from the server. Ten are read-only and one writes.
+67 tools sync from the server: 25 only read and 42 write. The last row also holds tools that only look something up, such as `chatbase_search_mission_tickets`. They count as writes because each lookup is recorded on the run.
 
-| Tool | Kind |
-|---|---|
-| `chatbase_list_mission_agents` | read |
-| `chatbase_list_missions` | read |
-| `chatbase_get_mission` | read |
-| `chatbase_get_mission_analytics` | read |
-| `chatbase_list_mission_tools` | read |
-| `chatbase_list_mission_runs` | read |
-| `chatbase_get_mission_run` | read |
-| `chatbase_get_mission_run_history` | read |
-| `chatbase_get_mission_run_timeline` | read |
-| `chatbase_whoami` | read |
-| `chatbase_create_mission` | write |
+| What it is for | Kind | Tools |
+|---|---|---|
+| Read Missions and runs | read | `chatbase_whoami`, `chatbase_list_mission_agents`, `chatbase_list_missions`, `chatbase_get_mission`, `chatbase_get_mission_analytics`, `chatbase_list_mission_tools`, `chatbase_list_mission_runs`, `chatbase_get_mission_run`, `chatbase_get_mission_run_history`, `chatbase_get_mission_run_timeline`, `chatbase_list_mission_wakes`, `chatbase_open_mission_approvals` |
+| Read contacts and companies | read | `chatbase_list_contacts`, `chatbase_get_contact`, `chatbase_get_contact_timeline`, `chatbase_list_companies`, `chatbase_get_company`, `chatbase_get_company_timeline`, `chatbase_open_contacts` |
+| Read tickets and conversations | read | `chatbase_list_tickets`, `chatbase_get_ticket`, `chatbase_search_tickets`, `chatbase_list_ticket_messages`, `chatbase_search_conversations`, `chatbase_export_conversations` |
+| Build and manage Missions | write | `chatbase_create_mission`, `chatbase_update_mission`, `chatbase_update_mission_status`, `chatbase_start_mission_test_run`, `chatbase_start_mission_runs`, `chatbase_send_mission_event`, `chatbase_decide_mission_request`, `chatbase_update_mission_lessons` |
+| Change contacts and companies | write | `chatbase_create_contact`, `chatbase_update_contact`, `chatbase_update_company` |
+| Work a run's turn, for a Mission that runs on the assistant | write | `chatbase_add_mission_contact`, `chatbase_ask_mission_owner`, `chatbase_brief_mission_owner`, `chatbase_call_mission_contact`, `chatbase_claim_mission_wake`, `chatbase_complete_mission_step`, `chatbase_complete_mission_wake`, `chatbase_create_mission_task`, `chatbase_end_mission_run`, `chatbase_enrich_mission_company`, `chatbase_get_mission_conversation`, `chatbase_get_mission_ticket`, `chatbase_hand_off_mission_step`, `chatbase_list_mission_whatsapp_templates`, `chatbase_log_mission_step`, `chatbase_reach_mission_milestone`, `chatbase_remember_mission_run`, `chatbase_run_mission_agent_action`, `chatbase_save_mission_handoff_note`, `chatbase_search_mission_contacts`, `chatbase_search_mission_conversations`, `chatbase_search_mission_knowledge`, `chatbase_search_mission_tickets`, `chatbase_send_mission_email`, `chatbase_send_mission_in_app_message`, `chatbase_send_mission_slack`, `chatbase_send_mission_sms`, `chatbase_send_mission_whatsapp`, `chatbase_update_mission_contact`, `chatbase_update_mission_plan`, `chatbase_withdraw_mission_request` |
 
 If the portal flags a tool for a missing title or hint, fix it on the server before submitting.
 
@@ -55,28 +50,30 @@ One-liner (155/200):
 Official Chatbase MCP server for Missions: create goal-driven outreach for your AI agent and track every run, its status, its plan and who it has messaged.
 ```
 
-Description (1816/2000):
+Description (1701/2000):
 
 ```text
 The official Chatbase Missions MCP server and Claude connector. A Mission gives your Chatbase AI agent a goal to reach with a contact or a company, such as following up with trial signups, reminding customers about a renewal or re-engaging leads. You set the goal, the outcomes that count as success, the steps every run must take, and limits on how long a run may go. Each run is the Mission working on one contact or company.
 
 What Claude can do with your Missions:
 
-List an agent's Missions and filter them by status: draft, live, paused or archived.
+Build a Mission as a draft, then change its goal, instructions, outcomes, limits, Actions and channels.
 
-Read a Mission's goal, instructions, required steps, outcomes and limits.
+Test it on your own email address or phone number, then publish, pause or resume it.
 
-List a Mission's runs and find the ones that are active, need approval, reached the goal or stopped.
+Start runs for people you name, and find the runs that are active, need approval, reached the goal or stopped.
 
-Open one run to see its status and why, its plan, what it has remembered, when it next wakes, and which contacts it has already messaged. Read its history and its timeline of messages, replies and decisions.
+Open one run to see its status and why, its plan, what it remembers, when it next wakes, and who it has messaged.
 
-See how a Mission is doing: runs by status, goals reached, value earned, and why runs failed or stopped. Check which actions and channels it can use, and its budget.
+Approve, edit or reject a message that waits for approval.
 
-Create a new Mission as a draft, or publish it once you confirm.
+See how a Mission is doing: goals reached, value earned, and why runs failed or stopped.
 
-A Mission created here runs in manual mode, so every message waits for a teammate's approval in Chatbase. This connector cannot change or stop an existing Mission or run.
+Look up the contacts, companies, tickets and conversations behind a run.
 
-Example requests: "Which of my Missions are live, and how many runs has each one had?" "Show the runs that are waiting for approval." "Why did the run for this contact stop, and has she been messaged?" "Draft a Mission that follows up with trial signups."
+A new Mission starts in manual mode, so every message waits for a teammate's approval. Automatic mode, budgets and approval settings change only in Chatbase.
+
+Example requests: "Which of my Missions are live, and how many runs has each one had?" "Show the runs that are waiting for approval." "Draft a Mission that follows up with trial signups." "Pause the renewal Mission."
 
 Setup and access: remote MCP server, nothing to install. Sign in with Chatbase over OAuth 2.1, no API key. It works inside your own workspace and follows your workspace permissions. A Chatbase account is required.
 ```
@@ -94,7 +91,7 @@ Categories: Sales & marketing, Communication, Productivity.
 ## 4. Use cases
 
 ```text
-See which Missions an AI agent has and where each run stands: active, waiting for approval, goal reached or stopped. Read one run's plan, memory, next wake time and the contacts it has messaged. Create a new Mission as a draft or publish it. Users need a Chatbase account with access to Missions and approve the permissions on the consent screen. The connector reads and writes data.
+See which Missions an AI agent has and where each run stands: active, waiting for approval, goal reached or stopped. Read one run's plan, memory, next wake time and the contacts it has messaged. Build a Mission as a draft, change it, test it, publish it and pause it. Approve or reject a message that waits for approval. Users need a Chatbase account with access to Missions and approve the permissions on the consent screen. The connector reads and writes data.
 ```
 
 Reads and writes: **both**.
@@ -107,13 +104,13 @@ Chatbase, Inc., <https://www.chatbase.co>. Primary contact: the same one as the 
 
 - Authentication requirement: **Required**.
 - Method: OAuth 2.0. The server supports dynamic client registration, so leave the client ID and secret empty.
-- Scopes the server asks for: `missions:read`, `missions:write`, `contacts:read`.
+- Scopes the server asks for: `missions:read`, `missions:write`, `contacts:read`, `contacts:write`, `chatlogs:export`, `helpdesk_tickets:read`.
 
 ## 7. Data handling
 
 - The API is our own.
 - Sponsored content: no.
-- Personal health data: the Owner decides. Run details include contact names, emails and message text from the customer's workspace.
+- Personal health data: no. Missions is not available to HIPAA accounts. Run details include contact names, emails and message text from the customer's workspace.
 
 ## 8. Test & launch
 
