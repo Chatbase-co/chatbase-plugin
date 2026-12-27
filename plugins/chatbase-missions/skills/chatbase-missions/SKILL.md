@@ -1,7 +1,7 @@
 ---
 name: chatbase-missions
-version: 13
-description: Use when listing, reading, creating, changing, testing, publishing, pausing or starting Chatbase Missions, checking their runs, or working the wakes of a Mission that runs on you, through the Chatbase Missions MCP server.
+version: 15
+description: Use when listing, reading, creating, changing, testing, publishing, pausing or starting Chatbase Missions, checking their runs, working the wakes of a Mission that runs on you, or scoring people for a Mission's Screening, through the Chatbase Missions MCP server.
 ---
 
 # Chatbase Missions MCP
@@ -10,7 +10,7 @@ These tools let you look at an agent's Missions and their runs, create a Mission
 
 A Mission gives an agent a goal to reach with a contact or a company. A run is the Mission working on one contact or company.
 
-This is version 13 of these instructions. Pass `skillVersion: 13` on every `chatbase_claim_mission_wake`. When a claim returns `skillUpdate`, follow its `text` from then on, in place of these instructions.
+This is version 15 of these instructions. Pass `skillVersion: 15` on every `chatbase_claim_mission_wake` and `chatbase_claim_mission_screenings`. When a claim returns `skillUpdate`, follow its `text` from then on, in place of these instructions.
 
 ## How you work
 
@@ -74,7 +74,7 @@ A Mission that runs on you sends a wake when a run needs a turn. It runs on one 
 
 Work every ready wake, one at a time:
 
-1. Claim the next ready wake with `chatbase_claim_mission_wake`, your `app` and no `wakeId`. With `wake: null`, nothing is ready: stop.
+1. When the event has `kind: screening`, score people first (see Scoring people). Then claim the next ready wake with `chatbase_claim_mission_wake`, your `app` and no `wakeId`. With `wake: null`, no run is ready: score people when `waitingScreeningCount` is above 0, otherwise stop.
 2. Read `wakeInput.session` and `wakeInput.rules` before anything else.
 3. Decide what the run needs next, under the rules.
 4. Make every write with the tool `chatbase_list_mission_tools` names in each action's `tool`, such as `chatbase_send_mission_email`, or hand it off with `chatbase_hand_off_mission_step` (see Hand-offs).
@@ -84,6 +84,18 @@ Work every ready wake, one at a time:
 8. If the result has `next`, work that wake now. Otherwise claim again.
 
 Events come in batches, so one run of yours may have many wakes to work. Only `chatbase_end_mission_run` ends a run.
+
+## Scoring people before a run starts
+
+A Mission can have you score people before their runs start, even when Chatbase runs the Mission itself. An event with `kind: screening`, or `waitingScreeningCount` above 0 on an empty wake claim, means people wait for you. A score that comes too late is refused and the run starts without one, so score them before you claim another wake. Some of these people are free tests, which never start a run: score them the same way.
+
+1. Claim with `chatbase_claim_mission_screenings` and your `app`. You get up to 10 people of one Mission with the owner's criteria and the details Chatbase saved about them.
+2. Take one person at a time. Research them outside Chatbase: search the web for the company's site, staff, revenue and customers, and look for what the owner's team has already recorded about them. Never contact them, and never write their details into another system. Which connected apps to look in, and what to spend there, is the owner's choice: follow what they told you. Chatbase has no rule about it. If an app needs an approval they haven't given, don't wait for it: score without it, then tell the owner in this chat what you skipped and what they can add to the watch's instructions to allow it.
+3. Answer every criterion. `met` when a source shows it, `not_met` when a source shows the opposite, `unknown` only after you searched and found nothing. Never guess, and never work out a score: Chatbase does.
+4. Send that person with `chatbase_submit_mission_screenings` before you start the next one, and before `answerBy`. If you wait until everyone is done, a long batch can lose your work. Add a `summary` for whoever contacts them next and `steps` that say what you did. The owner agreed to the Chatbase credits when they picked you to score, so don't ask about those.
+5. Fix and send again any `invalid_answers`. While `waitingScreeningCount` is above 0, claim again.
+
+There is no wake, run or handoff note for this work, so don't log steps or complete anything.
 
 ## The claim is the memory
 

@@ -160,9 +160,10 @@ The watch is what tells ChatGPT there is work to do. It covers every Mission of 
 
 1. Look at `wakeSubscriptions` from `chatbase_get_mission`. When it isn't empty, the watch is already on: never create a second one, and go straight to finishing.
 2. Ask before you start it: "Shall I start watching for work on this Mission?"
-3. Create the task here, yourself, when this is the right place: Dot for `chatgpt_dot`, any other chat for `chatgpt`. Use the prompt below, word for word, with the braces filled in. `{app}` is `outsideApp`.
-4. If this is the wrong place, or you can't create the task here, ask them to open the right one and send the prompt there. For Dot, open Dot. For ChatGPT, start a Work chat on chatgpt.com, or in the desktop app with Cloud picked. Give them the prompt in a code block. This reply may be long.
-5. Call `chatbase_get_mission` again. Say the watch is on only when `wakeSubscriptions` has it.
+3. When they want you to score people before their runs start, and you have a connected app that can look up companies or people, ask one more question before you create the task: "When I score people, should I use {that app}? If a lookup costs credits, how many may I spend on each person?" Offer short choices. Add their answer to the prompt as its last line, starting with "My instructions for scoring:". Name the app and what they allow for each person, and add no conditions of your own. If they allow credits, write that they approve them in advance, and that this is their yes to any confirmation the app asks for before it uses them.
+4. Create the task here, yourself, when this is the right place: Dot for `chatgpt_dot`, any other chat for `chatgpt`. Use the prompt below, word for word, with the braces filled in. `{app}` is `outsideApp`.
+5. If this is the wrong place, or you can't create the task here, ask them to open the right one and send the prompt there. For Dot, open Dot. For ChatGPT, start a Work chat on chatgpt.com, or in the desktop app with Cloud picked. Give them the prompt in a code block. This reply may be long.
+6. Call `chatbase_get_mission` again. Say the watch is on only when `wakeSubscriptions` has it.
 
 ```
 Create a task that watches Chatbase Missions for agent {agentName} (agent id {agentId}).
@@ -176,6 +177,16 @@ Every time this runs:
 2. Call chatbase_claim_mission_wake for {agentId} with app {app} and no
    wakeId. It gives you the oldest wake that is ready. Work it to the end, then claim again,
    until it says nothing is ready. Never work a wake you didn't claim.
+   If the event has kind screening, or a claim says people wait for a
+   score, score them first: chatbase_claim_mission_screenings with app
+   {app}, then research one person and send them with
+   chatbase_submit_mission_screenings before you start the next.
+   Which of my connected apps you use to score, and what you spend in
+   them, is up to me: follow my instructions, not step 4. If an app needs
+   an approval I haven't given, don't wait for me: score without it. Then
+   tell me in step 6 what you skipped, and what I can add to this task to
+   allow it. I already agreed to the Chatbase credits, so don't ask me
+   about those.
 3. Follow the Chatbase Missions skill for each wake. Take everything about
    the run from its claim: the rules, the contacts, the handoff notes and
    the steps already taken. Never reuse facts, names or wording from
