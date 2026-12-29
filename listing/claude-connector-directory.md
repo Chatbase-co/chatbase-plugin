@@ -22,7 +22,7 @@ customers ask for in their own words. The one-liner also appears on
 Set up an AI customer service chatbot for your website, mobile app, WhatsApp, Messenger, Instagram, SMS, email, phone, Slack and Microsoft Teams. Fix wrong answers, work tickets, follow up on leads.
 ```
 
-## Description (1991/2000)
+## Description (1888/2000)
 
 ```text
 Chatbase is an AI customer support platform. Build one AI chatbot for customer service, train it on your site, help center and documents, and run it on every channel: website, mobile app, WhatsApp, Messenger, Instagram, SMS, email, phone, Slack and Microsoft Teams. Claude can set it up and run it with you.
@@ -46,14 +46,14 @@ Tools by job:
 - Actions, Procedures and Widgets: let the agent look up orders, issue refunds, book meetings, follow your step-by-step policies and show interactive cards.
 - Integrations: check which tools, such as Shopify, Stripe or HubSpot, are connected.
 
-Setup: nothing to install and no API key. Sign in with Chatbase and choose what Claude can access. Read-only works, and delete and export are off by default. Needs a Chatbase workspace on the Basic plan or higher. On Claude Team and Enterprise, an Owner adds Chatbase for the organization first.
+Setup: nothing to install and no API key. Sign in with Chatbase and choose what Claude can access. Needs a Chatbase workspace on the Hobby plan or higher. Help desk tools need Basic or higher.
 ```
 
 The detail page renders Markdown, so the lists use `- `. Without it the lines run together.
 
 ## Categories (up to 5)
 
-Communication, Sales & marketing, Data & analytics, Productivity. These are already set.
+Communication, Sales & marketing, Data & analytics, Productivity, Commerce & shopping.
 On Dec 29, 2026 the portal did not offer Customer support for connectors, although the marketplace
 shows Intercom, Pylon, Zoho Desk and Gleap in it. Ask `mcp-review@anthropic.com` to add it.
 
@@ -108,8 +108,8 @@ The description makes these claims. Each maps to a page, and any bullet the live
 | Scheduled reports; bugs and feature requests | `chatbase_save_routine`, `chatbase_get_product_report` |
 | Actions, Procedures and Widgets | Their tools in `docs/developer-guides/mcp`; orders, refunds and bookings in `docs/user-guides/chatbot/actions` |
 | Which integrations are connected | `chatbase_list_integrations` (connecting one happens in the dashboard) |
-| Permissions per resource; read-only; delete and export off by default; Basic plan or higher | `docs/developer-guides/mcp` (How sign-in works, Permissions, Limits) |
+| You choose what Claude can access | `docs/developer-guides/mcp` (How sign-in works, Permissions) |
+| Hobby plan or higher; Basic or higher for the help desk | The API's plan errors: `SUBSCRIPTION_API_RESTRICTED_PLAN` and `SUBSCRIPTION_HELPDESK_RESTRICTED_PLAN` |
 | Channels: website, mobile app (iOS and Android SDKs), WhatsApp, Messenger, Instagram, SMS, email, phone, Slack, Microsoft Teams | `docs/user-guides/chatbot/channels` |
-| An Owner adds it on Claude Team and Enterprise | <https://claude.com/docs/connectors/directory> |
 
 Do not add a free plan, "best" wording or other assistants' names to the listing.

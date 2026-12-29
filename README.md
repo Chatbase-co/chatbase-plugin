@@ -2,7 +2,7 @@
 
 Chatbase is a platform for building AI agents that answer customer questions, take actions, and hand conversations to your team. The Chatbase MCP server is an MCP server for customer support. It lets Claude, ChatGPT, Claude Code, Codex, Cursor and other MCP clients manage your Chatbase AI agents, the sources they are trained on, conversations and help-desk tickets, without leaving your editor or chat.
 
-This repository holds the Chatbase MCP plugin for Claude Code, Codex and Cursor. It adds the server and ready-made skills for support and sales work. The server runs at `https://mcp.chatbase.co/api/mcp` and signs you in with OAuth, so there is nothing to host and no API key to paste. It needs a Chatbase workspace on the Basic plan or higher. Full reference: [Chatbase MCP docs](https://www.chatbase.co/docs/developer-guides/mcp).
+This repository holds the Chatbase MCP plugin for Claude Code, Codex and Cursor. It adds the server and ready-made skills for support and sales work. The server runs at `https://mcp.chatbase.co/api/mcp` and signs you in with OAuth, so there is nothing to host and no API key to paste. It needs a Chatbase workspace on the Hobby plan or higher, and the help desk tools need Basic or higher. Full reference: [Chatbase MCP docs](https://www.chatbase.co/docs/developer-guides/mcp).
 
 ## Plugins
 
@@ -92,7 +92,7 @@ Claude and ChatGPT connect to Chatbase in one click ([add it to Claude](https://
 
 ### Which Chatbase plan do I need?
 
-The workspace needs the Basic plan or higher. Without a paid plan, and on trials that signed up with a personal email address, every tool except `chatbase_whoami` returns an error. Each connection can make 1,000 requests every 10 seconds.
+The workspace needs the Hobby plan or higher. The help desk tools need Basic or higher. Without a paid plan, and on trials that signed up with a personal email address, every tool except `chatbase_whoami` returns an error. Each connection can make 1,000 requests every 10 seconds.
 
 ### What permissions does the assistant get?
 
