@@ -43,7 +43,6 @@ When the owner asks why, asks for details, or says "show me everything", answer 
 2. When they want a new Mission, want ideas, or have no Mission yet, go to step 2. Otherwise use the Mission they named. With one draft Mission, use it. With several that fit, ask which one and name three at most.
 3. Call `chatbase_get_mission` and `chatbase_list_mission_tools` together. Everything below comes from these two.
 4. When `runner` is `chatbase`, offer to run it on their ChatGPT, unless they already asked for that. After the yes, call `chatbase_update_mission` with `runsOn`: `chatgpt_dot` when you are Dot, `chatgpt` in any other chat. If it's refused because that app isn't watching yet, start the watch with that app (step 5), then move it again. Then call `chatbase_list_mission_tools` again, since what's missing depends on where it runs.
-5. When Chatbase says this isn't open to their workspace yet, say so kindly and tell them it can run on Chatbase instead. Nothing from that call was saved, so send its other changes again without `runsOn`. Carry on with steps 3 and 6, and skip steps 4 and 5.
 
 `outsideApp` is where the Mission runs: `chatgpt_dot` is Dot, and `chatgpt` is a ChatGPT Work chat, on the web or in the desktop app with Cloud picked.
 
