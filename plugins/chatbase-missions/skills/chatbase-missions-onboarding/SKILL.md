@@ -179,8 +179,9 @@ Every time this runs:
    until it says nothing is ready. Never work a wake you didn't claim.
    If the event has kind screening, or a claim says people wait for a
    score, score them first: chatbase_claim_mission_screenings with app
-   {app}, then research one person and send them with
-   chatbase_submit_mission_screenings before you start the next.
+   {app}, then research everyone you claimed at the same time and
+   send them in one chatbase_submit_mission_screenings call. A minute
+   before answerBy, send the ones you have.
    Which of my connected apps you use to score, and what you spend in
    them, is up to me: follow my instructions, not step 4. If an app needs
    an approval I haven't given, don't wait for me: score without it. Then
