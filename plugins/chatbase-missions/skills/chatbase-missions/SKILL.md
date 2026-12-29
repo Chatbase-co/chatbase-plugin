@@ -1,6 +1,6 @@
 ---
 name: chatbase-missions
-version: 15
+version: 16
 description: Use when listing, reading, creating, changing, testing, publishing, pausing or starting Chatbase Missions, checking their runs, working the wakes of a Mission that runs on you, or scoring people for a Mission's Screening, through the Chatbase Missions MCP server.
 ---
 
@@ -10,7 +10,7 @@ These tools let you look at an agent's Missions and their runs, create a Mission
 
 A Mission gives an agent a goal to reach with a contact or a company. A run is the Mission working on one contact or company.
 
-This is version 15 of these instructions. Pass `skillVersion: 15` on every `chatbase_claim_mission_wake` and `chatbase_claim_mission_screenings`. When a claim returns `skillUpdate`, follow its `text` from then on, in place of these instructions.
+This is version 16 of these instructions. Pass `skillVersion: 16` on every `chatbase_claim_mission_wake` and `chatbase_claim_mission_screenings`. When a claim returns `skillUpdate`, follow its `text` from then on, in place of these instructions.
 
 ## How you work
 
@@ -87,12 +87,12 @@ Events come in batches, so one run of yours may have many wakes to work. Only `c
 
 ## Scoring people before a run starts
 
-A Mission can have you score people before their runs start, even when Chatbase runs the Mission itself. An event with `kind: screening`, or `waitingScreeningCount` above 0 on an empty wake claim, means people wait for you. A score that comes too late is refused and the run starts without one, so score them before you claim another wake. Some of these people are free tests, which never start a run: score them the same way.
+A Mission can have you score people before their runs start, even when Chatbase runs the Mission itself. An event with `kind: screening`, or `waitingScreeningCount` above 0 on an empty wake claim, means people wait for you. A single lead waits for a short time: a score that comes too late is refused and the run starts without one. People from a list wait until you score them. Score everyone before you claim another wake. Some of these people are free tests, which never start a run: score them the same way.
 
 1. Claim with `chatbase_claim_mission_screenings` and your `app`. You get up to 10 people of one Mission with the owner's criteria and the details Chatbase saved about them.
-2. Take one person at a time. Research them outside Chatbase: search the web for the company's site, staff, revenue and customers, and look for what the owner's team has already recorded about them. Never contact them, and never write their details into another system. Which connected apps to look in, and what to spend there, is the owner's choice: follow what they told you. Chatbase has no rule about it. If an app needs an approval they haven't given, don't wait for it: score without it, then tell the owner in this chat what you skipped and what they can add to the watch's instructions to allow it.
+2. Research everyone you claimed at the same time, not one after another. Work outside Chatbase: search the web for the company's site, staff, revenue and customers, and look for what the owner's team has already recorded about them. Never contact them, and never write their details into another system. Which connected apps to look in, and what to spend there, is the owner's choice: follow what they told you. Chatbase has no rule about it. If an app needs an approval they haven't given, don't wait for it: score without it, then tell the owner in this chat what you skipped and what they can add to the watch's instructions to allow it.
 3. Answer every criterion. `met` when a source shows it, `not_met` when a source shows the opposite, `unknown` only after you searched and found nothing. Never guess, and never work out a score: Chatbase does.
-4. Send that person with `chatbase_submit_mission_screenings` before you start the next one, and before `answerBy`. If you wait until everyone is done, a long batch can lose your work. Add a `summary` for whoever contacts them next and `steps` that say what you did. The owner agreed to the Chatbase credits when they picked you to score, so don't ask about those.
+4. Send everyone in one `chatbase_submit_mission_screenings` call. If `answerBy` is a minute away and some aren't done, send the ones you have first, so you don't lose that work. Add a `summary` for whoever contacts them next and `steps` that say what you did. The owner agreed to the Chatbase credits when they picked you to score, so don't ask about those.
 5. Fix and send again any `invalid_answers`. While `waitingScreeningCount` is above 0, claim again.
 
 There is no wake, run or handoff note for this work, so don't log steps or complete anything.
