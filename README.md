@@ -92,7 +92,7 @@ Claude and ChatGPT connect to Chatbase in one click ([add it to Claude](https://
 
 ### Which Chatbase plan do I need?
 
-The workspace needs the Hobby plan or higher. The help desk tools need Basic or higher. Without a paid plan, and on trials that signed up with a personal email address, every tool except `chatbase_whoami` returns an error. Each connection can make 1,000 requests every 10 seconds.
+The workspace needs the Hobby plan or higher. The help desk tools need Basic or higher. Without a paid plan, and on trials that signed up with a personal email address, most tools return an error. Each connection can make 1,000 requests every 10 seconds.
 
 ### What permissions does the assistant get?
 

@@ -21,7 +21,7 @@ Replies to customers are sent one at a time, each after you approve it. Deletes 
 
 ## Install
 
-In Claude (claude.ai, desktop, Cowork): open [Chatbase in the Claude Marketplace](https://claude.com/marketplace/plugins/chatbase) and select **Add to Claude**. On a Team or Enterprise plan, an Owner adds it for the organization first.
+In Claude (claude.ai, desktop, Cowork): open [Chatbase in the Claude Marketplace](https://claude.com/marketplace/plugins/chatbase) and select **Add to Claude**. This adds the Chatbase connector and its tools. To get the skills above too, install the plugin in Claude Code, Codex or Cursor. On a Team or Enterprise plan, an Owner adds it for the organization first.
 
 In Claude Code:
 

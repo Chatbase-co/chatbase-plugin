@@ -22,7 +22,7 @@ customers ask for in their own words. The one-liner also appears on
 Set up an AI customer service chatbot for your website, mobile app, WhatsApp, Messenger, Instagram, SMS, email, phone, Slack and Microsoft Teams. Fix wrong answers, work tickets, follow up on leads.
 ```
 
-## Description (1888/2000)
+## Description (1895/2000)
 
 ```text
 Chatbase is an AI customer support platform. Build one AI chatbot for customer service, train it on your site, help center and documents, and run it on every channel: website, mobile app, WhatsApp, Messenger, Instagram, SMS, email, phone, Slack and Microsoft Teams. Claude can set it up and run it with you.
@@ -42,11 +42,11 @@ Tools by job:
 - Help desk: search, read, create, assign and close support tickets, reply to customers, add internal notes.
 - Help desk migration: import tickets, contacts, macros and tags from Zendesk, Intercom or another help desk.
 - Leads: read captured leads and collected customer data.
-- Analytics and reports: conversation volume, topics, sentiment, escalations and help desk activity, plus scheduled reports and a report of bugs and feature requests.
+- Analytics and reports: conversation volume, sentiment, escalations and help desk activity, plus scheduled reports and a report of bugs and feature requests.
 - Actions, Procedures and Widgets: let the agent look up orders, issue refunds, book meetings, follow your step-by-step policies and show interactive cards.
 - Integrations: check which tools, such as Shopify, Stripe or HubSpot, are connected.
 
-Setup: nothing to install and no API key. Sign in with Chatbase and choose what Claude can access. Needs a Chatbase workspace on the Hobby plan or higher. Help desk tools need Basic or higher.
+Setup: nothing to install and no API key. Sign in with Chatbase and choose what Claude can access. Needs a Chatbase workspace on the Hobby plan or higher. Phone, SMS and help desk tools need Basic or higher.
 ```
 
 The detail page renders Markdown, so the lists use `- `. Without it the lines run together.
@@ -72,8 +72,9 @@ Set up a customer service chatbot from a website. Review customer conversations 
 
 ## Tools
 
-On Dec 29, 2026 the directory showed 55 tools. These 14 live tools were missing. The
-portal reads the server again each time you submit, so check that they appear after the next one:
+On Dec 29, 2026 the directory showed 55 tools. These 14 live tools were missing.
+Submitting an edit does not add new tools by itself: select **Refresh from server** in the edit form, check the
+list, then submit:
 
 - Leads and analytics: `chatbase_list_leads`, `chatbase_list_analytics`
 - Help desk migration: `chatbase_import_tickets`, `chatbase_import_contacts`, `chatbase_create_macros`, `chatbase_create_ticket_tags`, `chatbase_delete_imported_tickets`
@@ -104,12 +105,12 @@ The description makes these claims. Each maps to a page, and any bullet the live
 | Import tickets, contacts, macros and tags | `chatbase_import_tickets`, `chatbase_import_contacts`, `chatbase_create_macros`, `chatbase_create_ticket_tags` |
 | Search and export conversations | Conversations tools in `docs/developer-guides/mcp` |
 | Leads and collected data | `chatbase_list_leads`, `chatbase_list_collected_data` (both need `leads:read`) |
-| Conversations, topics, sentiment, escalations, help desk activity | `chatbase_list_analytics`, `chatbase_get_agent_analytics`, `chatbase_list_activity_segments` |
+| Conversations, sentiment, escalations, help desk activity | `chatbase_get_agent_analytics`, `chatbase_list_activity_segments`. Leave topics out: they need the Business plan |
 | Scheduled reports; bugs and feature requests | `chatbase_save_routine`, `chatbase_get_product_report` |
 | Actions, Procedures and Widgets | Their tools in `docs/developer-guides/mcp`; orders, refunds and bookings in `docs/user-guides/chatbot/actions` |
 | Which integrations are connected | `chatbase_list_integrations` (connecting one happens in the dashboard) |
 | You choose what Claude can access | `docs/developer-guides/mcp` (How sign-in works, Permissions) |
-| Hobby plan or higher; Basic or higher for the help desk | The API's plan errors: `SUBSCRIPTION_API_RESTRICTED_PLAN` and `SUBSCRIPTION_HELPDESK_RESTRICTED_PLAN` |
+| Hobby plan or higher; Basic or higher for phone, SMS and the help desk | The API's plan errors: `SUBSCRIPTION_API_RESTRICTED_PLAN` and `SUBSCRIPTION_HELPDESK_RESTRICTED_PLAN`. Phone and SMS: the plan's channel list |
 | Channels: website, mobile app (iOS and Android SDKs), WhatsApp, Messenger, Instagram, SMS, email, phone, Slack, Microsoft Teams | `docs/user-guides/chatbot/channels` |
 
 Do not add a free plan, "best" wording or other assistants' names to the listing.
