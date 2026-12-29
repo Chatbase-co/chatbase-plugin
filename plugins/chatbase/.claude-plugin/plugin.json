@@ -1,9 +1,12 @@
 {
   "name": "chatbase",
+  "displayName": "Chatbase",
   "version": "1.0.36",
-  "description": "Manage Chatbase agents, sources, conversations and help-desk tickets from your editor.",
+  "description": "Set up and run an AI chatbot for customer service from Claude: train it on your website and help docs, fix wrong answers, work help desk tickets, follow up on leads, and switch over from Zendesk or Intercom.",
   "author": { "name": "Chatbase", "url": "https://www.chatbase.co" },
   "homepage": "https://www.chatbase.co",
+  "repository": "https://github.com/Chatbase-co/chatbase-plugin",
   "license": "MIT",
-  "privacyPolicyUrl": "https://www.chatbase.co/legal/privacy"
+  "privacyPolicyUrl": "https://www.chatbase.co/legal/privacy",
+  "keywords": ["customer support", "customer service", "customer experience", "help desk", "support tickets", "chatbot", "ai agent", "ai chatbot", "live chat", "chat widget", "knowledge base", "faq", "leads", "whatsapp", "voice agent", "zendesk migration", "intercom migration", "chatbase"]
 }

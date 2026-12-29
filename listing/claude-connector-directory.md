@@ -12,51 +12,55 @@ portal, not from this repo, so this file is the copy to paste.
 
 ## Why
 
-Claude's connector search matches words in the listing's name, one-liner, description and tool names.
-Today the one-liner is 56 of 200 characters and the description is about a quarter of the 2,000
-allowed, so searches such as "customer support", "chatbot", "knowledge base", "voice", "whatsapp"
-and "lead" do not return Chatbase. The one-liner is also the meta description of
-`claude.com/marketplace/connectors/chatbase`.
+The one-liner and the description are what people read in the directory, so both open with what
+customers ask for in their own words. The one-liner also appears on
+<https://claude.com/marketplace/plugins/chatbase>.
 
-## One-liner (161/200)
+## One-liner (198/200)
 
 ```text
-Official MCP server for your AI customer support chatbot and help desk: work tickets, fix wrong answers, update knowledge, review conversations, leads and calls.
+Set up an AI chatbot for customer service on your website, train it on your help center, fix wrong answers, reply to support tickets, follow up on leads and see what your customers are asking about.
 ```
 
-## Description (1885/2000)
+## Description (1965/2000)
 
 ```text
-The official Chatbase customer support MCP server and Claude connector. Chatbase is an AI customer support platform and AI agent builder for customer service and customer experience. Teams train AI chatbots on their own documents, help center and private data (a no-code knowledge base) and run them as live chat on their website, WhatsApp, Instagram, Messenger, Slack and email, and as AI voice agents on the phone. Human handoff goes through the Chatbase help desk, HubSpot or Salesforce. Agents also take ecommerce actions such as Shopify orders and Stripe refunds, and handle lead generation and lead capture, with leads sent to your CRM or Zapier.
+Chatbase is an AI customer support platform. Build an AI chatbot for customer service, train it on your website, help center and documents, and run it as live chat on your site, WhatsApp, Instagram, Messenger, Slack and email, or as a voice agent on the phone. Claude can set it up and run it with you.
 
-What Claude can do in your Chatbase workspace:
+Ask Claude to:
+"Set up a customer service chatbot for mysite.com."
+"What did customers ask this week that my chatbot couldn't answer?"
+"Our return window is now 45 days. Update my agent."
+"Show every ticket still waiting on a reply and draft the answers."
+"Which of today's leads are ready to buy?"
+"Write this week's support report."
 
-Help desk ticketing: search, read, create and update support tickets, reply to customers, add internal notes, and check teams and statuses.
+Tools by job:
+Agents: create a chatbot from a website, clone one per store, brand or client, change instructions, tone and branding, test it in chat, see where it's deployed.
+Knowledge base: add, edit and remove links, text and Q&A, then retrain.
+Conversations: search and export chat logs, find unanswered questions, fix wrong answers.
+Help desk: search, read, create, assign and close support tickets, reply to customers, add internal notes.
+Help desk migration: import tickets, contacts, macros and tags from Zendesk, Intercom or another help desk.
+Leads: read captured leads and collected customer data.
+Analytics and reports: conversation volume, topics, sentiment, escalations and help desk activity, plus scheduled reports and a report of bugs and feature requests customers raised.
+Actions, Procedures and Widgets: let the agent look up orders, issue refunds, book meetings, follow your step-by-step policies and show interactive cards.
+Integrations: check which tools, such as Shopify, Stripe or HubSpot, are connected.
 
-Fix wrong answers: search and export conversations and call transcripts, find the questions your AI agent could not answer, then add or edit knowledge sources (links, text, Q&A) and retrain.
-
-Leads: read the leads and customer data your agents collect, for follow-up in your CRM.
-
-Analytics: conversations, sentiment, escalations and ratings per agent.
-
-Agents: create, clone and update support agents, for example one per store, brand or agency client, and configure actions and widgets.
-
-Example requests: "Find the questions my agent couldn't answer this week and turn the top ones into Q&A." "Rank today's leads as hot, warm or cold." "Our return window is now 45 days, not 30: update my agent." "Write this week's support report for leadership."
-
-Setup and access: remote MCP server, nothing to install. Sign in with Chatbase over OAuth 2.1, no API key. You choose permissions per resource, read-only is supported, and delete and export are off by default. Works in Claude, Claude Code and any MCP client. A Chatbase account is required.
+Setup: nothing to install and no API key. Sign in with Chatbase and choose what Claude can access. Read-only works, and delete and export are off by default. Needs a Chatbase workspace on the Basic plan or higher. On Claude Team and Enterprise, an Owner adds Chatbase for the organization first.
 ```
 
 If the portal does not keep the blank lines, join each line with a space. No markdown is used.
 
 ## Categories (up to 5)
 
-Communication, Sales & marketing, Data & analytics, Productivity.
-Today it is only Data & analytics and Productivity; other customer support connectors are listed in Communication.
+Customer support, Communication, Sales & marketing, Data & analytics, Productivity.
+On Dec 29, 2026 the listing had the last four. Customer support is the category that Intercom, Pylon,
+Zoho Desk and Gleap are in.
 
 ## Use cases (portal step 4)
 
 ```text
-Review customer conversations and call transcripts and fix wrong answers in the knowledge base. Triage, reply to and update help desk tickets. Read captured leads and agent analytics. Create or clone a support agent from a website. Users need a Chatbase account and approve the permissions they choose. The connector reads and writes data.
+Set up a customer service chatbot from a website. Review customer conversations and fix wrong answers in the knowledge base. Triage, reply to and update help desk tickets. Import tickets, contacts and macros from another help desk. Read captured leads and agent analytics. Users need a Chatbase account and approve the permissions they choose. The connector reads and writes data.
 ```
 
 ## Links
@@ -66,11 +70,15 @@ Review customer conversations and call transcripts and fix wrong answers in the 
 
 ## Tools
 
-The directory shows 24 tools; the MCP docs list more. Tools sync from the server, so after the
-server exposes the full set, re-sync so the listing and its search text include every tool name
-(for example `chatbase_search_conversations`, `chatbase_get_agent_analytics`,
-`chatbase_list_collected_data`). If the server controls the order of `tools/list`, put these first,
-because the directory shows only the first eight names:
+On Dec 29, 2026 the directory showed 55 tools. These 14 live tools were missing, so re-sync the
+tools when you edit the listing:
+
+- Leads and analytics: `chatbase_list_leads`, `chatbase_list_analytics`
+- Help desk migration: `chatbase_import_tickets`, `chatbase_import_contacts`, `chatbase_create_macros`, `chatbase_create_ticket_tags`, `chatbase_delete_imported_tickets`
+- Scheduled reports: `chatbase_list_routines`, `chatbase_save_routine`, `chatbase_delete_routine`
+- Setup: `chatbase_get_onboarding`, `chatbase_list_deployments`, `chatbase_get_deployment`, `chatbase_list_integrations`
+
+Keep these first, because the directory shows them before the rest:
 
 1. `chatbase_list_agents`
 2. `chatbase_create_agent`
@@ -81,7 +89,7 @@ because the directory shows only the first eight names:
 7. `chatbase_create_ticket_message`
 8. `chatbase_update_ticket`
 
-Every tool needs a `title` and a `readOnlyHint` or `destructiveHint` annotation.
+Every tool has a `title` and a `readOnlyHint` or `destructiveHint`. A unit test in the chatbase repo fails if one is missing.
 
 ## Check before pasting
 
@@ -89,20 +97,17 @@ The description makes these claims. Each maps to a page, and any bullet the live
 
 | Claim | Source |
 |---|---|
-| Tickets: search, read, create, update, reply, internal notes, teams, statuses | `docs/developer-guides/mcp` (Helpdesk tools) |
-| Search and export conversations | `docs/developer-guides/mcp` (Conversations tools) |
-| Call transcripts | chatbase.co/mcp ("Listens to every call"). **Confirm a live tool returns them.** |
-| Leads and collected data | `docs/developer-guides/mcp` (`chatbase_list_collected_data`, needs `leads:read`) |
-| Analytics: conversations, sentiment, escalations, ratings | `docs/api-reference/v2/agents/get-agent-analytics` |
-| Create, clone, update agents; actions and widgets | `docs/developer-guides/mcp` (AI agents, Actions, Widgets) |
-| OAuth 2.1, no API key; permissions per resource; read-only; delete and export off by default | `docs/developer-guides/mcp` (How sign-in works, Permissions) |
-| Works in Claude Code and any MCP client | `docs/developer-guides/mcp` |
-| Channels: website chat, WhatsApp, Slack, email, phone | chatbase.co/llms.txt, `docs/user-guides/chatbot/channels` |
-| Instagram and Messenger | `docs/user-guides/integrations/instagram`, `.../messenger` |
-| Handoff through HubSpot or Salesforce | `docs/user-guides/integrations/hubspot`, `.../salesforce` |
-| Leads to Zapier | `docs/user-guides/integrations/zapier` |
-| Shopify orders and Stripe refunds | chatbase.co/llms.txt, `docs/user-guides/chatbot/actions/shopify-actions`, `.../stripe-action` |
-| Voice agents | `docs/user-guides/chatbot/voice` |
-| Example requests | chatbase.co/mcp |
+| Create an agent from a website, clone, update, style, test in chat | `chatbase_create_agent` (takes a URL), `chatbase_clone_agent`, `chatbase_update_agent`, `chatbase_update_agent_styles`, `chatbase_chat` |
+| Tickets: search, read, create, assign, close, reply, internal notes | Helpdesk tools in `docs/developer-guides/mcp` |
+| Import tickets, contacts, macros and tags | `chatbase_import_tickets`, `chatbase_import_contacts`, `chatbase_create_macros`, `chatbase_create_ticket_tags` |
+| Search and export conversations | Conversations tools in `docs/developer-guides/mcp` |
+| Leads and collected data | `chatbase_list_leads`, `chatbase_list_collected_data` (both need `leads:read`) |
+| Conversations, topics, sentiment, escalations, help desk activity | `chatbase_list_analytics`, `chatbase_get_agent_analytics`, `chatbase_list_activity_segments` |
+| Scheduled reports; bugs and feature requests | `chatbase_save_routine`, `chatbase_get_product_report` |
+| Actions, Procedures and Widgets | Their tools in `docs/developer-guides/mcp`; orders, refunds and bookings in `docs/user-guides/chatbot/actions` |
+| Which integrations are connected | `chatbase_list_integrations` (connecting one happens in the dashboard) |
+| Permissions per resource; read-only; delete and export off by default; Basic plan or higher | `docs/developer-guides/mcp` (How sign-in works, Permissions, Limits) |
+| Channels: website, WhatsApp, Instagram, Messenger, Slack, email, phone | `docs/user-guides/chatbot/channels`, `docs/user-guides/chatbot/voice`, `docs/user-guides/integrations` |
+| An Owner adds it on Claude Team and Enterprise | <https://claude.com/docs/connectors/directory> |
 
 Do not add a free plan, "best" wording or other assistants' names to the listing.

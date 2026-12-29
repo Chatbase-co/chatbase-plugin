@@ -6,7 +6,7 @@
     {
       "name": "chatbase",
       "source": "./plugins/chatbase",
-      "description": "Manage Chatbase agents, sources, conversations and help-desk tickets from your editor."
+      "description": "Set up and run an AI chatbot for customer service from Claude: train it on your website and help docs, fix wrong answers, work help desk tickets, follow up on leads, and switch over from Zendesk or Intercom."
     },
     {
       "name": "chatbase-customer-support",

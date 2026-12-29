@@ -33,6 +33,10 @@ The skills are generated in the chatbase repo (`docs/mcp/skills/`, with the plug
 
 ## Install
 
+### Claude (web, desktop and mobile)
+
+Open [Chatbase in the Claude Marketplace](https://claude.com/marketplace/plugins/chatbase), select **Add to Claude** and sign in to Chatbase. On a Claude Team or Enterprise plan, an Owner adds Chatbase for the organization first, in [Organization settings > Connectors](https://claude.ai/admin-settings/connectors). Claude only suggests connectors your organization has added.
+
 ### Claude Code
 
 ```
@@ -84,7 +88,7 @@ Run `/plugin marketplace add Chatbase-co/chatbase-plugin`, then `/plugin install
 
 ### Which AI assistants and editors work with it?
 
-Claude and ChatGPT connect to Chatbase as a connector. Claude Code, Codex and Cursor have installable plugins here. Any other client that supports remote MCP servers over HTTP can use the same endpoint. Do not add an `Authorization` header, because the client handles OAuth itself.
+Claude and ChatGPT connect to Chatbase in one click ([add it to Claude](https://claude.com/marketplace/plugins/chatbase)). Claude Code, Codex and Cursor have installable plugins here. Any other client that supports remote MCP servers over HTTP can use the same endpoint. Do not add an `Authorization` header, because the client handles OAuth itself.
 
 ### Which Chatbase plan do I need?
 
