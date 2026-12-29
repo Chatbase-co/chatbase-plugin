@@ -22,42 +22,44 @@ customers ask for in their own words. The one-liner also appears on
 Set up an AI chatbot for customer service on your website, train it on your help center, fix wrong answers, reply to support tickets, follow up on leads and see what your customers are asking about.
 ```
 
-## Description (1965/2000)
+## Description (1995/2000)
 
 ```text
 Chatbase is an AI customer support platform. Build an AI chatbot for customer service, train it on your website, help center and documents, and run it as live chat on your site, WhatsApp, Instagram, Messenger, Slack and email, or as a voice agent on the phone. Claude can set it up and run it with you.
 
 Ask Claude to:
-"Set up a customer service chatbot for mysite.com."
-"What did customers ask this week that my chatbot couldn't answer?"
-"Our return window is now 45 days. Update my agent."
-"Show every ticket still waiting on a reply and draft the answers."
-"Which of today's leads are ready to buy?"
-"Write this week's support report."
+- "Set up a customer service chatbot for mysite.com."
+- "What did customers ask this week that my chatbot couldn't answer?"
+- "Our return window is now 45 days. Update my agent."
+- "Show every ticket still waiting on a reply and draft the answers."
+- "Which of today's leads are ready to buy?"
+- "Write this week's support report."
 
 Tools by job:
-Agents: create a chatbot from a website, clone one per store, brand or client, change instructions, tone and branding, test it in chat, see where it's deployed.
-Knowledge base: add, edit and remove links, text and Q&A, then retrain.
-Conversations: search and export chat logs, find unanswered questions, fix wrong answers.
-Help desk: search, read, create, assign and close support tickets, reply to customers, add internal notes.
-Help desk migration: import tickets, contacts, macros and tags from Zendesk, Intercom or another help desk.
-Leads: read captured leads and collected customer data.
-Analytics and reports: conversation volume, topics, sentiment, escalations and help desk activity, plus scheduled reports and a report of bugs and feature requests customers raised.
-Actions, Procedures and Widgets: let the agent look up orders, issue refunds, book meetings, follow your step-by-step policies and show interactive cards.
-Integrations: check which tools, such as Shopify, Stripe or HubSpot, are connected.
+- Agents: create a chatbot from a website, clone one per store, brand or client, change instructions, tone and branding, test it in chat, see where it's deployed.
+- Knowledge base: add, edit and remove links, text and Q&A, then retrain.
+- Conversations: search and export chat logs, find unanswered questions, fix wrong answers.
+- Help desk: search, read, create, assign and close support tickets, reply to customers, add internal notes.
+- Help desk migration: import tickets, contacts, macros and tags from Zendesk, Intercom or another help desk.
+- Leads: read captured leads and collected customer data.
+- Analytics and reports: conversation volume, topics, sentiment, escalations and help desk activity, plus scheduled reports and a report of bugs and feature requests customers raised.
+- Actions, Procedures and Widgets: let the agent look up orders, issue refunds, book meetings, follow your step-by-step policies and show interactive cards.
+- Integrations: check which tools, such as Shopify, Stripe or HubSpot, are connected.
 
 Setup: nothing to install and no API key. Sign in with Chatbase and choose what Claude can access. Read-only works, and delete and export are off by default. Needs a Chatbase workspace on the Basic plan or higher. On Claude Team and Enterprise, an Owner adds Chatbase for the organization first.
 ```
 
-If the portal does not keep the blank lines, join each line with a space. No markdown is used.
+The detail page renders Markdown, so the lists use `- `. Without it the lines run together.
 
 ## Categories (up to 5)
 
-Customer support, Communication, Sales & marketing, Data & analytics, Productivity.
-On Dec 29, 2026 the listing had the last four. Customer support is the category that Intercom, Pylon,
-Zoho Desk and Gleap are in.
+Communication, Sales & marketing, Data & analytics, Productivity. These are already set.
+On Dec 29, 2026 the portal did not offer Customer support for connectors, although the marketplace
+shows Intercom, Pylon, Zoho Desk and Gleap in it. Ask `mcp-review@anthropic.com` to add it.
 
 ## Use cases (portal step 4)
+
+Locked once the server is published. To change them, email `mcp-review@anthropic.com`.
 
 ```text
 Set up a customer service chatbot from a website. Review customer conversations and fix wrong answers in the knowledge base. Triage, reply to and update help desk tickets. Import tickets, contacts and macros from another help desk. Read captured leads and agent analytics. Users need a Chatbase account and approve the permissions they choose. The connector reads and writes data.
@@ -70,8 +72,8 @@ Set up a customer service chatbot from a website. Review customer conversations 
 
 ## Tools
 
-On Dec 29, 2026 the directory showed 55 tools. These 14 live tools were missing, so re-sync the
-tools when you edit the listing:
+On Dec 29, 2026 the directory showed 55 tools. These 14 live tools were missing. The
+portal reads the server again each time you submit, so check that they appear after the next one:
 
 - Leads and analytics: `chatbase_list_leads`, `chatbase_list_analytics`
 - Help desk migration: `chatbase_import_tickets`, `chatbase_import_contacts`, `chatbase_create_macros`, `chatbase_create_ticket_tags`, `chatbase_delete_imported_tickets`
