@@ -19,13 +19,13 @@ customers ask for in their own words. The one-liner also appears on
 ## One-liner (198/200)
 
 ```text
-Set up an AI chatbot for customer service on your website, train it on your help center, fix wrong answers, reply to support tickets, follow up on leads and see what your customers are asking about.
+Set up an AI customer service chatbot for your website, mobile app, WhatsApp, Messenger, Instagram, SMS, email, phone, Slack and Microsoft Teams. Fix wrong answers, work tickets, follow up on leads.
 ```
 
-## Description (1995/2000)
+## Description (1991/2000)
 
 ```text
-Chatbase is an AI customer support platform. Build an AI chatbot for customer service, train it on your website, help center and documents, and run it as live chat on your site, WhatsApp, Instagram, Messenger, Slack and email, or as a voice agent on the phone. Claude can set it up and run it with you.
+Chatbase is an AI customer support platform. Build one AI chatbot for customer service, train it on your site, help center and documents, and run it on every channel: website, mobile app, WhatsApp, Messenger, Instagram, SMS, email, phone, Slack and Microsoft Teams. Claude can set it up and run it with you.
 
 Ask Claude to:
 - "Set up a customer service chatbot for mysite.com."
@@ -36,13 +36,13 @@ Ask Claude to:
 - "Write this week's support report."
 
 Tools by job:
-- Agents: create a chatbot from a website, clone one per store, brand or client, change instructions, tone and branding, test it in chat, see where it's deployed.
+- Agents: create a chatbot from a website, clone one per store, brand or client, change instructions, tone and branding, test it in chat, see which channels it's live on.
 - Knowledge base: add, edit and remove links, text and Q&A, then retrain.
 - Conversations: search and export chat logs, find unanswered questions, fix wrong answers.
 - Help desk: search, read, create, assign and close support tickets, reply to customers, add internal notes.
 - Help desk migration: import tickets, contacts, macros and tags from Zendesk, Intercom or another help desk.
 - Leads: read captured leads and collected customer data.
-- Analytics and reports: conversation volume, topics, sentiment, escalations and help desk activity, plus scheduled reports and a report of bugs and feature requests customers raised.
+- Analytics and reports: conversation volume, topics, sentiment, escalations and help desk activity, plus scheduled reports and a report of bugs and feature requests.
 - Actions, Procedures and Widgets: let the agent look up orders, issue refunds, book meetings, follow your step-by-step policies and show interactive cards.
 - Integrations: check which tools, such as Shopify, Stripe or HubSpot, are connected.
 
@@ -109,7 +109,7 @@ The description makes these claims. Each maps to a page, and any bullet the live
 | Actions, Procedures and Widgets | Their tools in `docs/developer-guides/mcp`; orders, refunds and bookings in `docs/user-guides/chatbot/actions` |
 | Which integrations are connected | `chatbase_list_integrations` (connecting one happens in the dashboard) |
 | Permissions per resource; read-only; delete and export off by default; Basic plan or higher | `docs/developer-guides/mcp` (How sign-in works, Permissions, Limits) |
-| Channels: website, WhatsApp, Instagram, Messenger, Slack, email, phone | `docs/user-guides/chatbot/channels`, `docs/user-guides/chatbot/voice`, `docs/user-guides/integrations` |
+| Channels: website, mobile app (iOS and Android SDKs), WhatsApp, Messenger, Instagram, SMS, email, phone, Slack, Microsoft Teams | `docs/user-guides/chatbot/channels` |
 | An Owner adds it on Claude Team and Enterprise | <https://claude.com/docs/connectors/directory> |
 
 Do not add a free plan, "best" wording or other assistants' names to the listing.
