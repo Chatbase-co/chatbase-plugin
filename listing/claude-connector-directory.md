@@ -38,7 +38,7 @@ Ask Claude to:
 Tools by job:
 - Agents: create a chatbot from a website, clone one per store, brand or client, change instructions, tone and branding, test it in chat, see which channels it's live on.
 - Knowledge base: add, edit and remove links, text and Q&A, then retrain.
-- Conversations: search and export chat logs, find unanswered questions, fix wrong answers.
+- Conversations: search and export chat logs and phone call transcripts, find unanswered questions, fix wrong answers.
 - Help desk: search, read, create, assign and close support tickets, reply to customers, add internal notes.
 - Help desk migration: import tickets, contacts, macros and tags from Zendesk, Intercom or another help desk.
 - Leads: read captured leads and collected customer data.
@@ -103,7 +103,7 @@ The description makes these claims. Each maps to a page, and any bullet the live
 | Create an agent from a website, clone, update, style, test in chat | `chatbase_create_agent` (takes a URL), `chatbase_clone_agent`, `chatbase_update_agent`, `chatbase_update_agent_styles`, `chatbase_chat` |
 | Tickets: search, read, create, assign, close, reply, internal notes | Helpdesk tools in `docs/developer-guides/mcp` |
 | Import tickets, contacts, macros and tags | `chatbase_import_tickets`, `chatbase_import_contacts`, `chatbase_create_macros`, `chatbase_create_ticket_tags` |
-| Search and export conversations | Conversations tools in `docs/developer-guides/mcp` |
+| Search and export conversations, phone call transcripts included | Conversations tools in `docs/developer-guides/mcp`. `chatbase_export_conversations` returns the transcripts |
 | Leads and collected data | `chatbase_list_leads`, `chatbase_list_collected_data` (both need `leads:read`) |
 | Conversations, sentiment, escalations, help desk activity | `chatbase_get_agent_analytics`, `chatbase_list_activity_segments`. Leave topics out: they need the Business plan |
 | Scheduled reports | `chatbase_save_routine`. Leave the bugs and feature requests report out: it starts from an MCP event subscription, which claude.ai connectors don't support yet |
