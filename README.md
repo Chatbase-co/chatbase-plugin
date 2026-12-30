@@ -92,11 +92,11 @@ Claude and ChatGPT connect to Chatbase in one click ([add it to Claude](https://
 
 ### Which Chatbase plan do I need?
 
-The workspace needs the Hobby plan or higher. The help desk tools need Basic or higher. Without a paid plan, and on trials that signed up with a personal email address, most tools return an error. Each connection can make 1,000 requests every 10 seconds.
+The workspace needs the Hobby plan or higher. The help desk tools need Basic or higher. Without a paid plan, most tools return an error. You can make 1,000 requests every 10 seconds in each workspace, shared by all your connections to it.
 
 ### What permissions does the assistant get?
 
-Only what you approve on the consent screen, covering AI agents, sources, conversations, help desk, analytics and leads. Delete and export permissions are shown but not selected by default. Approve read permissions alone for read-only access. Revoke any app under Settings, General, Connected apps.
+Only what you approve on the consent screen, covering AI agents, sources, conversations, help desk, analytics and leads. Delete permissions are shown but not selected by default. Every other permission starts selected, including conversation export, so clear the ones you don't want to grant. Approve read permissions alone for read-only access. Revoke any app under Settings, General, Connected apps.
 
 ### Can the assistant react to new tickets?
 

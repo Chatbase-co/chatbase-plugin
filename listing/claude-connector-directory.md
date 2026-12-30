@@ -42,11 +42,11 @@ Tools by job:
 - Help desk: search, read, create, assign and close support tickets, reply to customers, add internal notes.
 - Help desk migration: import tickets, contacts, macros and tags from Zendesk, Intercom or another help desk.
 - Leads: read captured leads and collected customer data.
-- Analytics and reports: conversation volume, sentiment, escalations and help desk activity, plus scheduled reports and a report of bugs and feature requests.
+- Analytics and reports: conversation volume, sentiment, escalations and help desk activity, plus scheduled reports.
 - Actions, Procedures and Widgets: let the agent look up orders, issue refunds, book meetings, follow your step-by-step policies and show interactive cards.
 - Integrations: check which tools, such as Shopify, Stripe or HubSpot, are connected.
 
-Setup: nothing to install and no API key. Sign in with Chatbase and choose what Claude can access. Needs a Chatbase workspace on the Hobby plan or higher. Phone, SMS and help desk tools need Basic or higher.
+Setup: nothing to install and no API key. Sign in with Chatbase and choose what Claude can access. Needs a Chatbase workspace on the Hobby plan or higher. Phone, SMS, Stripe, HubSpot and help desk tools need Basic or higher.
 ```
 
 The detail page renders Markdown, so the lists use `- `. Without it the lines run together.
@@ -106,11 +106,11 @@ The description makes these claims. Each maps to a page, and any bullet the live
 | Search and export conversations | Conversations tools in `docs/developer-guides/mcp` |
 | Leads and collected data | `chatbase_list_leads`, `chatbase_list_collected_data` (both need `leads:read`) |
 | Conversations, sentiment, escalations, help desk activity | `chatbase_get_agent_analytics`, `chatbase_list_activity_segments`. Leave topics out: they need the Business plan |
-| Scheduled reports; bugs and feature requests | `chatbase_save_routine`, `chatbase_get_product_report` |
+| Scheduled reports | `chatbase_save_routine`. Leave the bugs and feature requests report out: it starts from an MCP event subscription, which claude.ai connectors don't support yet |
 | Actions, Procedures and Widgets | Their tools in `docs/developer-guides/mcp`; orders, refunds and bookings in `docs/user-guides/chatbot/actions` |
 | Which integrations are connected | `chatbase_list_integrations` (connecting one happens in the dashboard) |
 | You choose what Claude can access | `docs/developer-guides/mcp` (How sign-in works, Permissions) |
-| Hobby plan or higher; Basic or higher for phone, SMS and the help desk | The API's plan errors: `SUBSCRIPTION_API_RESTRICTED_PLAN` and `SUBSCRIPTION_HELPDESK_RESTRICTED_PLAN`. Phone and SMS: the plan's channel list |
+| Hobby plan or higher; Basic or higher for phone, SMS, Stripe, HubSpot and the help desk | The API's plan errors: `SUBSCRIPTION_API_RESTRICTED_PLAN` and `SUBSCRIPTION_HELPDESK_RESTRICTED_PLAN`. Phone and SMS: the plan's channel list. Stripe and HubSpot: `docs/user-guides/integrations` |
 | Channels: website, mobile app (iOS and Android SDKs), WhatsApp, Messenger, Instagram, SMS, email, phone, Slack, Microsoft Teams | `docs/user-guides/chatbot/channels` |
 
 Do not add a free plan, "best" wording or other assistants' names to the listing.
