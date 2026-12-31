@@ -1,7 +1,7 @@
 {
   "name": "chatbase",
   "displayName": "Chatbase",
-  "version": "1.0.39",
+  "version": "1.0.40",
   "description": "Set up and run an AI customer service chatbot from Claude for your website, mobile app, WhatsApp, Messenger, Instagram, SMS, email, phone, Slack and Microsoft Teams: train it on your docs, fix wrong answers, work help desk tickets, follow up on leads, and switch over from Zendesk or Intercom.",
   "author": { "name": "Chatbase", "url": "https://www.chatbase.co" },
   "homepage": "https://www.chatbase.co",
