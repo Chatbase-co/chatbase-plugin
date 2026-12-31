@@ -2,7 +2,7 @@
   "name": "chatbase-sales",
   "displayName": "Sales Skills by Chatbase",
   "version": "1.0.40",
-  "description": "Turn your Chatbase website agent into a pipeline from Claude: a daily digest of new leads with what they asked, hot leads handed to your CRM and reps, call prep and follow-ups from the chat, buying signals, objections the bot handles badly, and a weekly pipeline report.",
+  "description": "Turn your Chatbase agent into a pipeline from Claude: a daily digest of new leads with what they asked, hot leads handed to your CRM and reps, call prep and follow-ups from the chat, buying signals, objections the bot handles badly, and a weekly pipeline report.",
   "author": { "name": "Chatbase", "url": "https://www.chatbase.co" },
   "homepage": "https://www.chatbase.co",
   "repository": "https://github.com/Chatbase-co/chatbase-plugin",

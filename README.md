@@ -2,7 +2,7 @@
 
 Chatbase is a platform for building AI agents that answer customer questions, take actions, and hand conversations to your team. The Chatbase MCP server is an MCP server for customer support. It lets Claude, ChatGPT, Claude Code, Codex, Cursor and other MCP clients manage your Chatbase AI agents, the sources they are trained on, conversations and help-desk tickets, without leaving your editor or chat.
 
-This repository holds the Chatbase MCP plugin for Claude Code, Codex and Cursor. It adds the server and ready-made skills for support and sales work. The server runs at `https://mcp.chatbase.co/api/mcp` and signs you in with OAuth, so there is nothing to host and no API key to paste. It needs a Chatbase workspace on the Basic plan or higher. Full reference: [Chatbase MCP docs](https://www.chatbase.co/docs/developer-guides/mcp).
+This repository holds the Chatbase MCP plugin for Claude Code, Codex and Cursor. It adds the server and ready-made skills for support and sales work. The server runs at `https://mcp.chatbase.co/api/mcp` and signs you in with OAuth, so there is nothing to host and no API key to paste. It needs a Chatbase workspace on the Hobby plan or higher, and the help desk tools need Basic or higher. Full reference: [Chatbase MCP docs](https://www.chatbase.co/docs/developer-guides/mcp).
 
 ## Plugins
 
@@ -32,6 +32,10 @@ The skills are generated in the chatbase repo (`docs/mcp/skills/`, with the plug
 `scripts/skill-sync/plugins.ts`) and synced here; edit them there, not in `plugins/*/skills/`.
 
 ## Install
+
+### Claude (web, desktop and mobile)
+
+Open [Chatbase in the Claude Marketplace](https://claude.com/marketplace/plugins/chatbase), select **Add to Claude** and sign in to Chatbase. On a Claude Team or Enterprise plan, an Owner adds Chatbase for the organization first, in [Organization settings > Connectors](https://claude.ai/admin-settings/connectors). Claude only suggests connectors your organization has added.
 
 ### Claude Code
 
@@ -84,15 +88,15 @@ Run `/plugin marketplace add Chatbase-co/chatbase-plugin`, then `/plugin install
 
 ### Which AI assistants and editors work with it?
 
-Claude and ChatGPT connect to Chatbase as a connector. Claude Code, Codex and Cursor have installable plugins here. Any other client that supports remote MCP servers over HTTP can use the same endpoint. Do not add an `Authorization` header, because the client handles OAuth itself.
+Claude and ChatGPT connect to Chatbase in one click ([add it to Claude](https://claude.com/marketplace/plugins/chatbase)). Claude Code, Codex and Cursor have installable plugins here. Any other client that supports remote MCP servers over HTTP can use the same endpoint. Do not add an `Authorization` header, because the client handles OAuth itself.
 
 ### Which Chatbase plan do I need?
 
-The workspace needs the Basic plan or higher. Without a paid plan, and on trials that signed up with a personal email address, every tool except `chatbase_whoami` returns an error. Each connection can make 1,000 requests every 10 seconds.
+The workspace needs the Hobby plan or higher. The help desk tools need Basic or higher. Without a paid plan, most tools return an error. You can make 1,000 requests every 10 seconds in each workspace, shared by all your connections to it.
 
 ### What permissions does the assistant get?
 
-Only what you approve on the consent screen, covering AI agents, sources, conversations, help desk, analytics and leads. Delete and export permissions are shown but not selected by default. Approve read permissions alone for read-only access. Revoke any app under Settings, General, Connected apps.
+Only what you approve on the consent screen, covering AI agents, sources, conversations, help desk, analytics and leads. Delete permissions are shown but not selected by default. Every other permission starts selected, including conversation export, so clear the ones you don't want to grant. Approve read permissions alone for read-only access. Revoke any app under Settings, General, Connected apps.
 
 ### Can the assistant react to new tickets?
 

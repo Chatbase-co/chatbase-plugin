@@ -41,7 +41,7 @@ codex plugin add chatbase-sales@chatbase
 
 ## Sign in
 
-The plugin connects to Chatbase's MCP server (`https://mcp.chatbase.co/api/mcp`) with OAuth. The first time a Chatbase tool runs you sign in to your Chatbase account and choose what the connection may do. There is no API key, and none is stored in this repository. The tools need a Chatbase plan of Basic or higher. For lead data, grant the leads permission when you connect.
+The plugin connects to Chatbase's MCP server (`https://mcp.chatbase.co/api/mcp`) with OAuth. The first time a Chatbase tool runs you sign in to your Chatbase account and choose what the connection may do. There is no API key, and none is stored in this repository. The tools need a Chatbase plan of Hobby or higher, and the help desk tools need Basic or higher. For lead data, grant the leads permission when you connect.
 
 ## Data
 

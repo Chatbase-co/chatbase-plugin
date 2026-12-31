@@ -21,7 +21,7 @@ Replies to customers are sent one at a time, each after you approve it. Deletes 
 
 ## Install
 
-In Claude (claude.ai, desktop, Cowork): find **Chatbase** in the plugin directory and install it.
+In Claude (claude.ai, desktop, Cowork): open [Chatbase in the Claude Marketplace](https://claude.com/marketplace/plugins/chatbase) and select **Add to Claude**. This adds the Chatbase connector and its tools. To get the skills above too, install the plugin in Claude Code, Codex or Cursor. On a Team or Enterprise plan, an Owner adds it for the organization first.
 
 In Claude Code:
 
@@ -43,7 +43,7 @@ If you already added a server named `chatbase` by hand, remove that entry before
 
 ## Sign in
 
-The plugin connects to Chatbase's MCP server (`https://mcp.chatbase.co/api/mcp`) with OAuth. The first time a Chatbase tool runs you sign in to your Chatbase account and choose what the connection may do. There is no API key, and none is stored in this repository. The tools need a Chatbase plan of Basic or higher.
+The plugin connects to Chatbase's MCP server (`https://mcp.chatbase.co/api/mcp`) with OAuth. The first time a Chatbase tool runs you sign in to your Chatbase account and choose what the connection may do. There is no API key, and none is stored in this repository. The tools need a Chatbase plan of Hobby or higher, and the help desk tools need Basic or higher.
 
 ## Data
 

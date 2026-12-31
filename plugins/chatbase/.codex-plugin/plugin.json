@@ -36,7 +36,7 @@
   "interface": {
     "displayName": "Chatbase",
     "shortDescription": "AI agents for support & sales",
-    "longDescription": "Chatbase builds AI agents that run your customer experience end to end: answering support questions, capturing and qualifying leads, and helping visitors buy, 24/7 on your website, WhatsApp, Messenger, Instagram and Slack. Agents learn from your help center, docs, website, product pages and policies, take action for customers, and hand off to your team in a built-in helpdesk when a human is needed.\n\nFrom ChatGPT, you can run your customer experience in plain language:\n- Build a new AI agent, or clone one, for support, sales or both, and train it on your docs, website, product info and FAQs\n- Update what the agent knows the moment a policy, price or product changes\n- See the leads your agent captured and what prospects are asking before they buy\n- Find the questions customers ask most, and the ones the agent couldn't answer\n- Work your support inbox: search tickets, reply to customers, assign, and change status\n- Set up actions and procedures so the agent follows your playbooks, from handling a refund to booking a demo\n- Review conversations and analytics across support and sales\n- Change your agent's instructions, tone, branding and where it's deployed\n\nChatbase works inside your own Chatbase workspace. Changes follow your workspace permissions, and changes to the agent's knowledge take effect immediately. Requires a Chatbase account.",
+    "longDescription": "Chatbase builds AI agents that run your customer experience end to end: answering support questions, capturing and qualifying leads, and helping visitors buy, 24/7 on your website, mobile app, WhatsApp, Messenger, Instagram, SMS, email, phone, Slack and Microsoft Teams. Agents learn from your help center, docs, website, product pages and policies, take action for customers, and hand off to your team in a built-in helpdesk when a human is needed.\n\nFrom ChatGPT, you can run your customer experience in plain language:\n- Build a new AI agent, or clone one, for support, sales or both, and train it on your docs, website, product info and FAQs\n- Update what the agent knows the moment a policy, price or product changes\n- See the leads your agent captured and what prospects are asking before they buy\n- Find the questions customers ask most, and the ones the agent couldn't answer\n- Work your support inbox: search tickets, reply to customers, assign, and change status\n- Set up actions and procedures so the agent follows your playbooks, from handling a refund to booking a demo\n- Review conversations and analytics across support and sales\n- Change your agent's instructions, tone, branding and where it's deployed\n\nChatbase works inside your own Chatbase workspace. Changes follow your workspace permissions, and changes to the agent's knowledge take effect immediately. Requires a Chatbase account.",
     "developerName": "Chatbase, Inc.",
     "category": "Business & Operations",
     "capabilities": [
@@ -47,9 +47,9 @@
       "Search, reply to, assign and resolve helpdesk support tickets",
       "Search and export customer conversations across support and sales",
       "Set up actions and procedures so your AI agent follows your support and sales playbooks",
-      "Review customer experience analytics: conversation volume, trends and topics",
+      "Review customer experience analytics: conversation volume, sentiment and escalations",
       "Change your AI agent's instructions, tone and branding",
-      "See where your AI agent is deployed: website chat widget, WhatsApp, Messenger, Instagram, Slack"
+      "See where your AI agent is deployed: website, mobile app, WhatsApp, Messenger, Instagram, SMS, email, phone, Slack, Microsoft Teams"
     ],
     "defaultPrompt": [
       "Add our new refund policy to the agent",

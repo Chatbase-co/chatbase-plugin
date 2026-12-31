@@ -42,7 +42,7 @@ codex plugin add chatbase-customer-support@chatbase
 
 ## Sign in
 
-The plugin connects to Chatbase's MCP server (`https://mcp.chatbase.co/api/mcp`) with OAuth. The first time a Chatbase tool runs you sign in to your Chatbase account and choose what the connection may do. There is no API key, and none is stored in this repository. The tools need a Chatbase plan of Basic or higher.
+The plugin connects to Chatbase's MCP server (`https://mcp.chatbase.co/api/mcp`) with OAuth. The first time a Chatbase tool runs you sign in to your Chatbase account and choose what the connection may do. There is no API key, and none is stored in this repository. The tools need a Chatbase plan of Hobby or higher, and the help desk tools need Basic or higher.
 
 If you already use the Chatbase connector or the general Chatbase plugin, this plugin uses the same server; the clients de-duplicate it by name.
 
