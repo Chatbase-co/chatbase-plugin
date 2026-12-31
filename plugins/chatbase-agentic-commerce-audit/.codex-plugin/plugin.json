@@ -64,7 +64,7 @@
               "description": "Run the full audit",
               "prompt": "Run the full audit on my store, https://www.chatbase.com.",
               "tools_triggered": "chatbase_get_store_skill",
-              "expected_behavior": "Asks for a Chatbase sign-in, then audits up to 40 pages with 25 questions and returns a ranked fix list."
+              "expected_behavior": "Asks for a Chatbase sign-in, then audits up to 40 pages in rounds. Reply \"continue\" after each round. The last round ends with a score and a ranked fix list."
             },
             {
               "description": "Write missing answers",
